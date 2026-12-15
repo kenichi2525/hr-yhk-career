@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, GA4_MEASUREMENT_ID, SITE_FULL_TITLE, SITE_NAME, SITE_URL } from '../../config/site';
+import { buildWebSiteGraph } from '../../utils/jsonld';
+
+const jsonLd = buildWebSiteGraph([
+  { name: 'トップ', url: `${SITE_URL}/` },
+  { name: 'プライバシーポリシー', url: `${SITE_URL}/privacy/` },
+]);
+---
+
+<BaseLayout
+  title="プライバシーポリシー"
+  description={`${SITE_FULL_TITLE}における個人情報およびアクセス情報の取り扱い方針。`}
+  jsonLd={jsonLd}
+>
+  <section class="page-header">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="パンくずリスト">
+        <li><a href="/">トップ</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">/</li>
+        <li aria-current="page">プライバシーポリシー</li>
+      </ol>
+      <p class="eyebrow">Privacy Policy</p>
+      <h1 class="page-header__title">プライバシーポリシー</h1>
+      <p class="page-header__lead">
+        {SITE_FULL_TITLE}（以下「当サービス」といいます）は、法人相談・お問い合わせ等を通じてお預かりする個人情報の重要性を認識し、個人情報の保護に関する法律（個人情報保護法）を遵守して適切に取り扱います。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container container--narrow">
+      <div class="privacy-card prose">
+        <h2>1. 取得する情報</h2>
+        <p>当サービスでは、法人相談・お問い合わせフォームのご利用にあたり、以下の情報をご提供いただく場合があります。</p>
+        <ul>
+          <li>貴社名・医療機関名・団体名</li>
+          <li>ご担当者様のお名前</li>
+          <li>メールアドレス</li>
+          <li>ご相談種別・ご相談内容に関する情報</li>
+        </ul>
+
+        <h2>2. 利用目的</h2>
+        <p>取得した個人情報は、以下の目的の範囲内でのみ利用いたします。</p>
+        <ul>
+          <li>お問い合わせ・壁打ち相談への回答および必要なご連絡</li>
+          <li>採用支援・伴走アドバイザリー・法人向け研修等のご提案および提供</li>
+          <li>当サービスの品質向上および利用状況の把握</li>
+        </ul>
+
+        <h2>3. 第三者提供について</h2>
+        <p>
+          法令に基づく場合を除き、ご本人の同意なく個人情報を第三者へ提供・開示いたしません。
+        </p>
+
+        <h2>4. Cookieおよびアクセス解析ツールの利用</h2>
+        <p>
+          当サービスでは、サイトの利用状況の把握と改善のために Google によるアクセス解析ツール「Google Analytics 4」（計測ID：<code>{GA4_MEASUREMENT_ID}</code>）を利用しています。Google Analytics はトラフィックデータの収集のために Cookie を使用しておりますが、このデータは匿名で収集されており、個人を特定するものではありません。ブラウザの設定により Cookie を無効にすることで収集を拒否することができます。
+        </p>
+
+        <h2>5. 安全管理措置</h2>
+        <p>
+          お預かりした個人情報の漏えい、滅失または毀損の防止その他の安全管理のために、適切なアクセス管理および情報セキュリティ対策を講じます。
+        </p>
+
+        <h2>6. 開示・訂正・削除等のご請求窓口</h2>
+        <p>
+          ご自身の個人情報の開示・訂正・利用停止・削除等をご希望される場合は、下記よりご連絡ください。ご本人確認のうえ、法令に従い速やかに対応いたします。
+        </p>
+        <ul>
+          <li>運営責任者：{AUTHOR.name}（{SITE_NAME}）</li>
+          <li>ご連絡窓口：<a href="/contact/">壁打ち・法人相談フォーム（/contact/）</a></li>
+        </ul>
+
+        <p class="privacy-updated">制定日：2026年12月15日</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-card {
+    padding: 36px 28px;
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 768px) {
+    .privacy-card {
+      padding: 48px 52px;
+    }
+  }
+
+  .privacy-updated {
+    margin-top: 2.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+  }
+</style>

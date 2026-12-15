@@ -1,0 +1,754 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  AUTHOR,
+  GAS_CONTACT_ENDPOINT,
+  INQUIRY_CATEGORIES,
+  PRIVACY_POLICY_URL,
+  SITE_URL,
+} from '../../config/site';
+import { buildWebSiteGraph } from '../../utils/jsonld';
+
+const jsonLd = buildWebSiteGraph([
+  { name: 'トップ', url: `${SITE_URL}/` },
+  { name: '法人相談・お問い合わせ', url: `${SITE_URL}/contact/` },
+]);
+---
+
+<BaseLayout
+  title="壁打ち・法人相談"
+  description="採用ペンギンへの法人相談フォーム。看護師・保健師・助産師を中心とした医療職の母集団形成・採用設計・定着支援、月額伴走アドバイザリーや法人研修についてご相談いただけます。"
+  jsonLd={jsonLd}
+>
+  <section class="page-header">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="パンくずリスト">
+        <li><a href="/">トップ</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">/</li>
+        <li aria-current="page">壁打ち・法人相談</li>
+      </ol>
+      <p class="eyebrow">Contact</p>
+      <h1 class="page-header__title">壁打ち・法人相談</h1>
+      <p class="page-header__lead">
+        看護師・保健師・助産師を中心とした医療職の母集団形成、求人票・スカウトの改善、選考・定着設計、法人研修についてお気軽にご相談ください。通常2営業日以内に代表の{AUTHOR.name}よりご連絡いたします。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-main">
+        <div id="attribution-banner" class="attribution-banner" hidden>
+          <span class="attribution-banner__badge">参照記事</span>
+          <p class="attribution-banner__text">
+            「<span id="attribution-label"></span>」をご覧いただいた上でのご相談として送信されます。
+          </p>
+        </div>
+
+        <div id="contact-success" class="result-panel result-panel--success" hidden>
+          <p class="result-panel__eyebrow">Submitted</p>
+          <h2 class="result-panel__title">お問い合わせを受け付けました</h2>
+          <p class="result-panel__body">
+            ご連絡ありがとうございます。ご入力いただいたメールアドレス宛に自動返信メールをお送りしております（迷惑メールフォルダに入る場合もございますのでご確認ください）。内容を確認の上、2営業日以内にご返信いたします。
+          </p>
+          <div class="result-panel__actions">
+            <a href="/" class="btn btn--black">トップページへ戻る</a>
+            <a href="/articles/" class="btn btn--secondary">ノウハウ記事一覧へ</a>
+          </div>
+        </div>
+
+        <form id="hr-contact-form" class="contact-form" novalidate>
+          <!-- Bot対策ハニーポット（仕様書2-②準拠：通常は空文字を送信） -->
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="website_url">Website URL（入力しないでください）</label>
+            <input
+              type="text"
+              id="website_url"
+              name="website_url"
+              tabindex="-1"
+              autocomplete="off"
+              value=""
+            />
+          </div>
+
+          <fieldset class="form-group">
+            <legend class="form-label">
+              ご相談種別 <span class="form-note-inline">（複数選択可）</span>
+            </legend>
+            <div class="checkbox-list">
+              {
+                INQUIRY_CATEGORIES.map((category, index) => (
+                  <label class="checkbox-item" for={`cat-${index}`}>
+                    <input
+                      type="checkbox"
+                      id={`cat-${index}`}
+                      name="inquiryCategory"
+                      value={category}
+                    />
+                    <span>{category}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label class="form-label" for="company">
+              貴社名・医療機関名・団体名 <span class="form-note-inline">（任意）</span>
+            </label>
+            <input
+              type="text"
+              id="company"
+              name="company"
+              class="form-input"
+              maxlength="150"
+              placeholder="例：株式会社〇〇ヘルスケア"
+              autocomplete="organization"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">
+                お名前 <span class="form-required">必須</span>
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-input"
+                maxlength="100"
+                required
+                placeholder="例：山田 太郎"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">
+                メールアドレス <span class="form-required">必須</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                maxlength="254"
+                required
+                placeholder="例：taro@example.co.jp"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="message">
+                ご相談内容 <span class="form-required">必須</span>
+              </label>
+              <span class="char-counter" id="message-counter">0 / 3000</span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              class="form-textarea"
+              rows="7"
+              maxlength="3000"
+              required
+              placeholder="現在の採用状況、募集職種、課題に感じている点やご希望の時期などをお知らせください。まだ整理しきれていない段階でも構いません。"
+            ></textarea>
+          </div>
+
+          <div class="form-group form-group--consent">
+            <label class="consent-box" for="privacy-consent">
+              <input
+                type="checkbox"
+                id="privacy-consent"
+                name="privacyConsent"
+                required
+              />
+              <span>
+                <a
+                  href={PRIVACY_POLICY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  プライバシーポリシー
+                </a>
+                を確認し、個人情報の取り扱いに同意する
+              </span>
+            </label>
+          </div>
+
+          <div
+            id="form-error-box"
+            class="form-error"
+            role="alert"
+            aria-live="polite"
+            hidden
+          ></div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              id="submit-btn"
+              class="btn btn--black form-submit"
+            >
+              上記の内容で相談を送信する →
+            </button>
+            <p class="form-note">
+              ※ 同一メールアドレスからの連続送信は10分間の制限があります。
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="contact-aside" aria-label="ご相談にあたって">
+        <div class="aside-card">
+          <div class="aside-block">
+            <h2 class="aside-block__title">ご相談時のスタンス</h2>
+            <p class="aside-block__body">
+              当窓口は<strong>人材紹介（送客）の営業窓口ではありません</strong>。表では握手をするような体温のある対話を大切にしつつ、裏側ではAIと一次情報を活用して、人材紹介やスカウトとも併用できる「採用・定着の土台」をご一緒に整理します。
+            </p>
+          </div>
+
+          <div class="aside-block">
+            <h2 class="aside-block__title">ご連絡までの目安</h2>
+            <p class="aside-block__body">
+              当窓口は法人・採用ご担当者様向けのご相談窓口です。お送りいただいた内容を確認のうえ、通常2営業日以内に担当よりご連絡いたします。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  is:inline
+  define:vars={{ gasEndpoint: GAS_CONTACT_ENDPOINT, siteUrl: SITE_URL }}
+>
+  (function () {
+    var form = document.getElementById('hr-contact-form');
+    var successBox = document.getElementById('contact-success');
+    var errorBox = document.getElementById('form-error-box');
+    var submitBtn = document.getElementById('submit-btn');
+    var messageEl = document.getElementById('message');
+    var counterEl = document.getElementById('message-counter');
+    var attributionBanner = document.getElementById('attribution-banner');
+    var attributionLabel = document.getElementById('attribution-label');
+
+    if (!form || !submitBtn) return;
+
+    function normalizeSourceUrl(rawFrom) {
+      if (!rawFrom) return '';
+      var trimmed = String(rawFrom).trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) {
+        return trimmed.slice(0, 500);
+      }
+      if (trimmed.startsWith('/')) {
+        return (siteUrl + trimmed).slice(0, 500);
+      }
+      return (siteUrl + '/articles/' + trimmed.replace(/^\/+|\/+$/g, '') + '/').slice(0, 500);
+    }
+
+    function resolveAttribution() {
+      var params = new URLSearchParams(window.location.search);
+      var queryFrom = params.get('from');
+      var queryLabel = params.get('label');
+
+      var sourceUrl = normalizeSourceUrl(queryFrom);
+      var sourceLabel = queryLabel ? String(queryLabel).trim().slice(0, 200) : '';
+      var isFromArticle = Boolean(sourceUrl);
+
+      if (!sourceUrl || !sourceLabel) {
+        try {
+          var rawStored = sessionStorage.getItem('hr_last_article');
+          if (rawStored) {
+            var parsed = JSON.parse(rawStored);
+            if (!sourceUrl && parsed && parsed.url) {
+              sourceUrl = normalizeSourceUrl(parsed.url);
+              isFromArticle = true;
+            }
+            if (!sourceLabel && parsed && parsed.label) {
+              sourceLabel = String(parsed.label).trim().slice(0, 200);
+            }
+          }
+        } catch (e) {
+          // Ignore storage read errors.
+        }
+      }
+
+      if (!sourceUrl) {
+        sourceUrl = window.location.href.slice(0, 500);
+      }
+      if (!sourceLabel) {
+        sourceLabel = document.title.slice(0, 200);
+      }
+
+      return {
+        sourceUrl: sourceUrl,
+        sourceLabel: sourceLabel,
+        isFromArticle: isFromArticle,
+      };
+    }
+
+    var attribution = resolveAttribution();
+    if (
+      attribution.isFromArticle &&
+      attribution.sourceLabel &&
+      attributionBanner &&
+      attributionLabel
+    ) {
+      attributionLabel.textContent = attribution.sourceLabel;
+      attributionBanner.hidden = false;
+    }
+
+    if (messageEl && counterEl) {
+      var updateCounter = function () {
+        counterEl.textContent = messageEl.value.length + ' / 3000';
+      };
+      messageEl.addEventListener('input', updateCounter);
+      updateCounter();
+    }
+
+    function showError(msg) {
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    }
+
+    function clearError() {
+      if (!errorBox) return;
+      errorBox.textContent = '';
+      errorBox.hidden = true;
+    }
+
+    var isSubmitting = false;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (isSubmitting) return;
+      clearError();
+
+      var companyInput = form.querySelector('#company');
+      var nameInput = form.querySelector('#name');
+      var emailInput = form.querySelector('#email');
+      var messageInput = form.querySelector('#message');
+      var consentInput = form.querySelector('#privacy-consent');
+      var honeypotInput = form.querySelector('#website_url');
+
+      var selectedCategories = Array.prototype.slice
+        .call(form.querySelectorAll('input[name="inquiryCategory"]:checked'))
+        .map(function (el) {
+          return el.value;
+        });
+
+      var inquiryCategory = selectedCategories.join('、').slice(0, 300);
+      var company = companyInput ? companyInput.value.trim().slice(0, 150) : '';
+      var name = nameInput ? nameInput.value.trim().slice(0, 100) : '';
+      var email = emailInput ? emailInput.value.trim().slice(0, 254) : '';
+      var message = messageInput ? messageInput.value.trim().slice(0, 3000) : '';
+      var websiteUrl = honeypotInput ? honeypotInput.value : '';
+
+      if (!name) {
+        showError('お名前をご入力ください。');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('有効なメールアドレスをご入力ください。');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      if (!message) {
+        showError('ご相談内容をご入力ください。');
+        if (messageInput) messageInput.focus();
+        return;
+      }
+      if (!consentInput || !consentInput.checked) {
+        showError('プライバシーポリシーへの同意にチェックを入れてください。');
+        if (consentInput) consentInput.focus();
+        return;
+      }
+
+      var sourceSite = window.location.hostname || 'hr.yhk-career.com';
+      var payload = {
+        formType: 'business',
+        company: company,
+        name: name,
+        email: email,
+        inquiryCategory: inquiryCategory,
+        message: message,
+        sourceSite: sourceSite,
+        sourceUrl: attribution.sourceUrl,
+        sourceLabel: attribution.sourceLabel,
+        website_url: websiteUrl,
+      };
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      var originalBtnText = submitBtn.textContent;
+      submitBtn.textContent = '送信中です…';
+
+      try {
+        var response = await fetch(gasEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        var rawText = await response.text();
+        var parsed = null;
+        var parseSyntaxError = false;
+
+        try {
+          parsed = JSON.parse(rawText);
+        } catch (err) {
+          if (err instanceof SyntaxError) {
+            parseSyntaxError = true;
+          }
+        }
+
+        if (parsed && parsed.ok === false) {
+          showError(
+            parsed.error ||
+              '送信に失敗しました。時間をおいて再度お試しください。'
+          );
+          return;
+        }
+
+        if (response.ok && ((parsed && parsed.ok === true) || parseSyntaxError)) {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', {
+              service_name: 'hr_adoption_support',
+              source_site: sourceSite,
+              inquiry_category: inquiryCategory,
+            });
+            window.gtag('event', 'business_contact_complete', {
+              source_site: sourceSite,
+              inquiry_category: inquiryCategory,
+              page_path: window.location.pathname,
+              source_article: attribution.sourceLabel || attribution.sourceUrl,
+            });
+          }
+
+          form.hidden = true;
+          if (attributionBanner) attributionBanner.hidden = true;
+          if (successBox) {
+            successBox.hidden = false;
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+
+        showError(
+          '送信処理中にエラーが発生しました（HTTP ' +
+            response.status +
+            '）。お手数ですが時間をおいて再度お試しください。'
+        );
+      } catch (networkErr) {
+        showError(
+          '通信エラーが発生しました。インターネット接続をご確認の上、再度お試しください。'
+        );
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  @media (min-width: 920px) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1.45fr) 0.85fr;
+      gap: 56px;
+    }
+  }
+
+  .attribution-banner {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .attribution-banner__badge {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--color-teal-dark);
+  }
+
+  .attribution-banner__text {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .contact-form {
+    position: relative;
+    padding: 36px 28px;
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 640px) {
+    .contact-form {
+      padding: 44px 48px;
+    }
+  }
+
+  .honeypot-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-group {
+    margin: 0 0 28px;
+    padding: 0;
+    border: 0;
+  }
+
+  .form-group--consent {
+    margin-top: 28px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .form-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.90625rem;
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .form-note-inline {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-text-subtle);
+  }
+
+  .form-required {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber-dark);
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+
+  .char-counter {
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-subtle);
+  }
+
+  .checkbox-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 560px) {
+    .checkbox-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    background-color: #f7f8f9;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .checkbox-item:has(input:checked) {
+    background-color: var(--color-teal-soft);
+    border-color: var(--color-teal-border);
+    color: var(--color-teal-dark);
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--color-text);
+    background-color: #f7f8f9;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .form-input:focus,
+  .form-textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--color-teal);
+  }
+
+  .consent-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .consent-box input {
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .form-error {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background-color: var(--color-danger-soft);
+    border: 1px solid var(--color-danger-border);
+    border-radius: 8px;
+    color: var(--color-danger);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 0.96875rem;
+  }
+
+  .form-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .form-note {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-subtle);
+  }
+
+  .result-panel {
+    padding: 40px 32px;
+    border-radius: var(--radius-lg);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .result-panel__eyebrow {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-teal-dark);
+  }
+
+  .result-panel__title {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-text);
+  }
+
+  .result-panel__body {
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  .result-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .aside-card {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 36px 32px;
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .aside-block__title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .aside-block__body {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  .aside-block__body a {
+    color: var(--color-teal-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

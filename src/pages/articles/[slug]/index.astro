@@ -1,0 +1,556 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AuthorBox from '../../../components/AuthorBox.astro';
+import ContactCtaBand from '../../../components/ContactCtaBand.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import { SITE_URL } from '../../../config/site';
+import { buildArticleGraph } from '../../../utils/jsonld';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, allArticles: articles },
+  }));
+}
+
+const { article, allArticles } = Astro.props;
+const { Content, headings } = await render(article);
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const hasFaq = Boolean(article.data.faq && article.data.faq.length > 0);
+const tocCount = tocHeadings.length + (hasFaq ? 1 : 0);
+const articleUrl = `${SITE_URL}/articles/${article.id}/`;
+
+const getAudienceScore = (relAudience: string) => {
+  if (relAudience === article.data.audience) return 2;
+  if (relAudience === '共通・ビジョン') return 1;
+  return 0;
+};
+
+const relatedArticles = [...allArticles]
+  .filter((a) => a.id !== article.id)
+  .sort((a, b) => {
+    const scoreDiff =
+      getAudienceScore(b.data.audience) - getAudienceScore(a.data.audience);
+    if (scoreDiff !== 0) return scoreDiff;
+    return b.data.publishedAt.localeCompare(a.data.publishedAt);
+  })
+  .slice(0, 2);
+
+const contactParams = new URLSearchParams({
+  from: articleUrl,
+  label: article.data.title,
+});
+const sidebarContactHref = `/contact/?${contactParams.toString()}`;
+
+const jsonLd = buildArticleGraph({
+  url: articleUrl,
+  title: article.data.title,
+  description: article.data.description,
+  publishedAt: article.data.publishedAt,
+  updatedAt: article.data.updatedAt,
+  category: article.data.category,
+  audience: article.data.audience,
+  tags: article.data.tags,
+  keyTakeaways: article.data.keyTakeaways,
+  faq: article.data.faq,
+  breadcrumbs: [
+    { name: 'トップ', url: `${SITE_URL}/` },
+    { name: 'ノウハウ記事', url: `${SITE_URL}/articles/` },
+    { name: article.data.title, url: articleUrl },
+  ],
+});
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="article-page">
+    <header class="article-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="パンくずリスト">
+          <li><a href="/">トップ</a></li>
+          <li class="breadcrumb__sep" aria-hidden="true">/</li>
+          <li><a href="/articles/">ノウハウ記事</a></li>
+          <li class="breadcrumb__sep" aria-hidden="true">/</li>
+          <li aria-current="page">{article.data.category}</li>
+        </ol>
+
+        <div class="article-hero__meta">
+          <span
+            class:list={[
+              'badge',
+              article.data.audience === '医療機関向け'
+                ? 'badge--amber'
+                : 'badge--neutral',
+            ]}
+          >
+            {article.data.audience}
+          </span>
+          <span class="badge">{article.data.category}</span>
+          <span class="article-hero__date">
+            公開：<time datetime={article.data.publishedAt}>{article.data.publishedAt}</time>
+          </span>
+          {
+            article.data.updatedAt && (
+              <span class="article-hero__date">
+                更新：<time datetime={article.data.updatedAt}>{article.data.updatedAt}</time>
+              </span>
+            )
+          }
+          <span class="article-hero__read">読了目安：約{article.data.readingMinutes}分</span>
+        </div>
+
+        <h1 class="article-hero__title">{article.data.title}</h1>
+        <p class="article-hero__desc">{article.data.description}</p>
+
+        <ul class="article-hero__tags" aria-label="記事タグ">
+          {article.data.tags.map((tag) => <li>#{tag}</li>)}
+        </ul>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <div class="article-main">
+        {
+          article.data.keyTakeaways && article.data.keyTakeaways.length > 0 && (
+            <section class="takeaways" aria-label="この記事の要点">
+              <p class="takeaways__title">この記事の要点</p>
+              <ul class="takeaways__list">
+                {article.data.keyTakeaways.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          tocCount > 0 && (
+            <details class="toc-mobile">
+              <summary class="toc-mobile__summary">目次を見る（{tocCount}項目）</summary>
+              <nav aria-label="目次">
+                <ul class="toc-list">
+                  {tocHeadings.map((h) => (
+                    <li class:list={['toc-list__item', { 'is-sub': h.depth === 3 }]}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                  {hasFaq && (
+                    <li class="toc-list__item">
+                      <a href="#faq">よくある質問（FAQ）</a>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            </details>
+          )
+        }
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          hasFaq && article.data.faq && (
+            <section class="article-faq" id="faq" aria-labelledby="faq-heading">
+              <p class="article-faq__eyebrow">FAQ</p>
+              <h2 class="article-faq__title" id="faq-heading">
+                よくある質問
+              </h2>
+              <dl class="article-faq__list">
+                {article.data.faq.map((item) => (
+                  <div class="article-faq__item">
+                    <dt class="article-faq__q">Q. {item.question}</dt>
+                    <dd class="article-faq__a">{item.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        <div class="article-after">
+          <AuthorBox />
+        </div>
+      </div>
+
+      <aside class="article-sidebar" aria-label="記事ナビゲーションと相談窓口">
+        <div class="sidebar-sticky">
+          {
+            tocCount > 0 && (
+              <nav class="toc-section" aria-label="目次">
+                <p class="toc-section__title">目次</p>
+                <ul class="toc-list">
+                  {tocHeadings.map((h) => (
+                    <li class:list={['toc-list__item', { 'is-sub': h.depth === 3 }]}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                  {hasFaq && (
+                    <li class="toc-list__item">
+                      <a href="#faq">よくある質問（FAQ）</a>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            )
+          }
+
+          <div class="sidebar-cta">
+            <p class="sidebar-cta__title">この記事のテーマで相談する</p>
+            <a
+              href={sidebarContactHref}
+              class="btn btn--black btn--sm sidebar-cta__btn"
+              data-ga-cta-location="article_sidebar_cta"
+              data-ga-article-slug={article.id}
+            >
+              壁打ち・法人相談へ →
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <ContactCtaBand
+      ctaLocation="article_bottom_cta"
+      articleSlug={article.id}
+      articleTitle={article.data.title}
+    />
+
+    {
+      relatedArticles.length > 0 && (
+        <section class="section">
+          <div class="container">
+            <div class="related-head">
+              <p class="eyebrow">Related Articles</p>
+              <h2 class="section-title">あわせて読まれているノウハウ記事</h2>
+            </div>
+            <div class="article-list">
+              {relatedArticles.map((rel) => (
+                <ArticleCard
+                  slug={rel.id}
+                  title={rel.data.title}
+                  description={rel.data.description}
+                  category={rel.data.category}
+                  audience={rel.data.audience}
+                  publishedAt={rel.data.publishedAt}
+                  readingMinutes={rel.data.readingMinutes}
+                  tags={rel.data.tags}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<script
+  is:inline
+  define:vars={{ articleTitle: article.data.title, articleSlug: article.id }}
+>
+  (function () {
+    try {
+      sessionStorage.setItem(
+        'hr_last_article',
+        JSON.stringify({
+          url: window.location.href,
+          label: articleTitle,
+          slug: articleSlug,
+        })
+      );
+    } catch (e) {
+      // Ignore storage errors in restricted browsing contexts.
+    }
+  })();
+</script>
+
+<style>
+  .article-hero {
+    padding-block: 56px 56px;
+    background-color: var(--color-surface-subtle);
+  }
+
+  @media (min-width: 768px) {
+    .article-hero {
+      padding-block: 76px 72px;
+    }
+  }
+
+  .article-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .article-hero__title {
+    margin: 0 0 18px;
+    max-width: 880px;
+    font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+    font-weight: 900;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .article-hero__desc {
+    margin: 0 0 18px;
+    max-width: 780px;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--color-text-muted);
+  }
+
+  .article-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-teal-dark);
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-block: 64px 88px;
+  }
+
+  @media (min-width: 980px) {
+    .article-layout {
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 64px;
+      align-items: start;
+    }
+  }
+
+  .article-main {
+    min-width: 0;
+  }
+
+  .takeaways {
+    margin-bottom: 40px;
+    padding: 28px 30px;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .takeaways__title {
+    margin: 0 0 12px;
+    font-size: 0.84375rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--color-teal-dark);
+  }
+
+  .takeaways__list {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  .takeaways__list li {
+    margin-bottom: 6px;
+  }
+
+  .toc-mobile {
+    margin-bottom: 36px;
+    padding: 18px 22px;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .toc-mobile__summary {
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .toc-mobile .toc-list {
+    margin-top: 14px;
+    padding-top: 8px;
+  }
+
+  @media (min-width: 980px) {
+    .toc-mobile {
+      display: none;
+    }
+  }
+
+  .article-sidebar {
+    display: none;
+  }
+
+  @media (min-width: 980px) {
+    .article-sidebar {
+      display: block;
+    }
+  }
+
+  .sidebar-sticky {
+    position: sticky;
+    top: calc(var(--header-height) + 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .toc-section {
+    padding: 26px 24px;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .toc-section__title {
+    margin: 0 0 14px;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--color-teal-dark);
+  }
+
+  .toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toc-list__item a {
+    display: block;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .toc-list__item a:hover {
+    color: var(--color-teal-dark);
+    text-decoration: underline;
+  }
+
+  .toc-list__item.is-sub {
+    padding-left: 14px;
+    font-size: 0.8rem;
+  }
+
+  .sidebar-cta {
+    padding: 22px 24px;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .sidebar-cta__title {
+    margin: 0 0 14px;
+    font-size: 0.9375rem;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+
+  .sidebar-cta__btn {
+    width: 100%;
+  }
+
+  .article-after {
+    margin-top: 64px;
+  }
+
+  .article-faq {
+    margin-top: 56px;
+    padding: 32px 28px;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    scroll-margin-top: 104px;
+  }
+
+  @media (min-width: 768px) {
+    .article-faq {
+      padding: 36px 40px;
+    }
+  }
+
+  .article-faq__eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--color-teal);
+  }
+
+  .article-faq__title {
+    margin: 0 0 24px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .article-faq__list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .article-faq__item {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article-faq__item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .article-faq__q {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.55;
+    color: var(--color-teal-dark);
+  }
+
+  .article-faq__a {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  .related-head {
+    margin-bottom: 28px;
+  }
+
+  .article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+</style>

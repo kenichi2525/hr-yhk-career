@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ページが見つかりません" noindex={true}>
+  <section class="section not-found-section">
+    <div class="container container--narrow not-found">
+      <p class="eyebrow">404 Not Found</p>
+      <h1 class="section-title">お探しのページが見つかりませんでした</h1>
+      <p class="not-found__desc">
+        URLが変更されたか、削除された可能性があります。トップページやノウハウ記事一覧から目的の情報をお探しください。
+      </p>
+      <div class="not-found__actions">
+        <a href="/" class="btn btn--black">トップページへ戻る</a>
+        <a href="/articles/" class="btn btn--secondary">ノウハウ記事一覧</a>
+        <a
+          href="/contact/"
+          class="btn btn--teal"
+          data-ga-cta-location="not_found_cta"
+        >
+          法人相談・お問い合わせ
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-section {
+    padding-block: 88px 104px;
+  }
+
+  .not-found__desc {
+    margin: 0 0 28px;
+    color: var(--color-text-muted);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

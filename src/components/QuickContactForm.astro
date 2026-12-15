@@ -1,0 +1,498 @@
+---
+import {
+  GAS_CONTACT_ENDPOINT,
+  INQUIRY_CATEGORIES,
+  PRIVACY_POLICY_URL,
+  SITE_URL,
+} from '../config/site';
+
+interface Props {
+  formId: string;
+  sourceLabel: string;
+  ctaLocation: string;
+  heading?: string;
+  compact?: boolean;
+}
+
+const {
+  formId,
+  sourceLabel,
+  ctaLocation,
+  heading = 'まずは壁打ちから、お気軽にご相談ください',
+  compact = false,
+} = Astro.props;
+---
+
+<div class:list={['quick-form-wrap', { 'quick-form-wrap--compact': compact }]}>
+  <p class="quick-form-heading">{heading}</p>
+
+  <div class="quick-form-success" data-quick-success hidden>
+    <p class="quick-form-success__badge">SENT</p>
+    <h3 class="quick-form-success__title">ご相談を受け付けました</h3>
+    <p class="quick-form-success__body">
+      自動返信メールをお送りしております。内容を確認の上、通常2営業日以内にご連絡いたします。
+    </p>
+  </div>
+
+  <form
+    class="quick-form"
+    id={formId}
+    data-hr-quick-form
+    data-gas-endpoint={GAS_CONTACT_ENDPOINT}
+    data-site-url={SITE_URL}
+    data-source-label={sourceLabel}
+    novalidate
+  >
+    <!-- Bot対策ハニーポット（仕様書2-②準拠） -->
+    <div class="qf-honeypot" aria-hidden="true">
+      <label for={`${formId}-website`}>Website URL</label>
+      <input
+        type="text"
+        id={`${formId}-website`}
+        name="website_url"
+        tabindex="-1"
+        autocomplete="off"
+        value=""
+      />
+    </div>
+
+    <div class="qf-row">
+      <label class="qf-label" for={`${formId}-company`}>
+        会社名 <span class="qf-opt">任意</span>
+      </label>
+      <input
+        type="text"
+        id={`${formId}-company`}
+        name="company"
+        class="qf-input"
+        maxlength="150"
+        placeholder="例：株式会社〇〇ヘルスケア"
+        autocomplete="organization"
+      />
+    </div>
+
+    <div class="qf-row">
+      <label class="qf-label" for={`${formId}-name`}>
+        お名前 <span class="qf-req">*</span>
+      </label>
+      <input
+        type="text"
+        id={`${formId}-name`}
+        name="name"
+        class="qf-input"
+        maxlength="100"
+        required
+        placeholder="例：山田 太郎"
+        autocomplete="name"
+      />
+    </div>
+
+    <div class="qf-row">
+      <label class="qf-label" for={`${formId}-email`}>
+        メール <span class="qf-req">*</span>
+      </label>
+      <input
+        type="email"
+        id={`${formId}-email`}
+        name="email"
+        class="qf-input"
+        maxlength="254"
+        required
+        placeholder="例：taro@example.co.jp"
+        autocomplete="email"
+      />
+    </div>
+
+    <div class="qf-row">
+      <label class="qf-label" for={`${formId}-category`}>テーマ</label>
+      <select id={`${formId}-category`} name="inquiryCategory" class="qf-input qf-select">
+        {INQUIRY_CATEGORIES.map((cat) => <option value={cat}>{cat}</option>)}
+      </select>
+    </div>
+
+    <div class="qf-row qf-row--textarea">
+      <label class="qf-label qf-label--top" for={`${formId}-message`}>
+        相談内容 <span class="qf-req">*</span>
+      </label>
+      <textarea
+        id={`${formId}-message`}
+        name="message"
+        class="qf-input qf-textarea"
+        rows={compact ? 2 : 3}
+        maxlength="3000"
+        required
+        placeholder="現在の課題やご相談したい内容をご記入ください"
+      ></textarea>
+    </div>
+
+    <label class="qf-consent" for={`${formId}-consent`}>
+      <input type="checkbox" id={`${formId}-consent`} name="privacyConsent" required />
+      <span>
+        <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">
+          個人情報の取り扱い
+        </a>
+        に同意します
+      </span>
+    </label>
+
+    <div class="qf-error" data-quick-error role="alert" aria-live="polite" hidden></div>
+
+    <button
+      type="submit"
+      class="btn btn--black qf-submit"
+      data-quick-submit
+      data-ga-cta-location={ctaLocation}
+    >
+      法人相談を送信する
+    </button>
+
+    <p class="qf-sublink">
+      詳細なチェック選択・長文入力は
+      <a href="/contact/">専用フォームページ →</a>
+    </p>
+  </form>
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__hrQuickFormsInitialized) return;
+    window.__hrQuickFormsInitialized = true;
+
+    function normalizeUrl(rawFrom, siteUrl) {
+      if (!rawFrom) return '';
+      var trimmed = String(rawFrom).trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed.slice(0, 500);
+      if (trimmed.startsWith('/')) return (siteUrl + trimmed).slice(0, 500);
+      return (siteUrl + '/articles/' + trimmed.replace(/^\/+|\/+$/g, '') + '/').slice(0, 500);
+    }
+
+    var forms = document.querySelectorAll('[data-hr-quick-form]');
+    forms.forEach(function (form) {
+      var wrap = form.closest('.quick-form-wrap');
+      var successBox = wrap ? wrap.querySelector('[data-quick-success]') : null;
+      var errorBox = form.querySelector('[data-quick-error]');
+      var submitBtn = form.querySelector('[data-quick-submit]');
+      var isSubmitting = false;
+
+      function showErr(msg) {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.hidden = false;
+      }
+
+      function clearErr() {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.hidden = true;
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (isSubmitting || !submitBtn) return;
+        clearErr();
+
+        var endpoint = form.getAttribute('data-gas-endpoint') || '';
+        var siteUrl = form.getAttribute('data-site-url') || 'https://hr.yhk-career.com';
+        var defaultLabel = form.getAttribute('data-source-label') || document.title;
+
+        var companyEl = form.querySelector('[name="company"]');
+        var nameEl = form.querySelector('[name="name"]');
+        var emailEl = form.querySelector('[name="email"]');
+        var categoryEl = form.querySelector('[name="inquiryCategory"]');
+        var messageEl = form.querySelector('[name="message"]');
+        var consentEl = form.querySelector('[name="privacyConsent"]');
+        var honeypotEl = form.querySelector('[name="website_url"]');
+
+        var company = companyEl ? companyEl.value.trim().slice(0, 150) : '';
+        var name = nameEl ? nameEl.value.trim().slice(0, 100) : '';
+        var email = emailEl ? emailEl.value.trim().slice(0, 254) : '';
+        var inquiryCategory = categoryEl ? String(categoryEl.value).trim().slice(0, 300) : '';
+        var message = messageEl ? messageEl.value.trim().slice(0, 3000) : '';
+        var websiteUrl = honeypotEl ? honeypotEl.value : '';
+
+        if (!name) {
+          showErr('お名前をご入力ください。');
+          if (nameEl) nameEl.focus();
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showErr('有効なメールアドレスをご入力ください。');
+          if (emailEl) emailEl.focus();
+          return;
+        }
+        if (!message) {
+          showErr('ご相談内容をご入力ください。');
+          if (messageEl) messageEl.focus();
+          return;
+        }
+        if (!consentEl || !consentEl.checked) {
+          showErr('個人情報の取り扱いに同意してください。');
+          if (consentEl) consentEl.focus();
+          return;
+        }
+
+        var sourceUrl = window.location.href.slice(0, 500);
+        var sourceLabel = defaultLabel.slice(0, 200);
+        try {
+          var rawStored = sessionStorage.getItem('hr_last_article');
+          if (rawStored) {
+            var stored = JSON.parse(rawStored);
+            if (stored && stored.url) sourceUrl = normalizeUrl(stored.url, siteUrl);
+            if (stored && stored.label) {
+              sourceLabel = (defaultLabel + '（直前閲覧：' + stored.label + '）').slice(0, 200);
+            }
+          }
+        } catch (e) {}
+
+        var sourceSite = window.location.hostname || 'hr.yhk-career.com';
+        var payload = {
+          formType: 'business',
+          company: company,
+          name: name,
+          email: email,
+          inquiryCategory: inquiryCategory,
+          message: message,
+          sourceSite: sourceSite,
+          sourceUrl: sourceUrl,
+          sourceLabel: sourceLabel,
+          website_url: websiteUrl,
+        };
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        var originalText = submitBtn.textContent;
+        submitBtn.textContent = '送信中…';
+
+        try {
+          var res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          var rawText = await res.text();
+          var parsed = null;
+          var parseSyntaxError = false;
+          try {
+            parsed = JSON.parse(rawText);
+          } catch (err) {
+            if (err instanceof SyntaxError) parseSyntaxError = true;
+          }
+
+          if (parsed && parsed.ok === false) {
+            showErr(parsed.error || '送信に失敗しました。時間をおいて再度お試しください。');
+            return;
+          }
+
+          if (res.ok && ((parsed && parsed.ok === true) || parseSyntaxError)) {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'generate_lead', {
+                service_name: 'hr_adoption_support',
+                source_site: sourceSite,
+                inquiry_category: inquiryCategory,
+              });
+              window.gtag('event', 'business_contact_complete', {
+                source_site: sourceSite,
+                inquiry_category: inquiryCategory,
+                page_path: window.location.pathname,
+                source_article: sourceLabel || sourceUrl,
+              });
+            }
+
+            form.hidden = true;
+            if (successBox) successBox.hidden = false;
+            return;
+          }
+
+          showErr('送信エラーが発生しました（HTTP ' + res.status + '）。');
+        } catch (err) {
+          showErr('通信エラーが発生しました。接続をご確認の上再度お試しください。');
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .quick-form-wrap {
+    width: 100%;
+  }
+
+  .quick-form-heading {
+    margin: 0 0 22px;
+    font-size: 1.125rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+  }
+
+  .quick-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .qf-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Clean Stacked Label + Subtle Gray Input */
+  .qf-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .qf-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .qf-label--top {
+    padding-top: 0;
+  }
+
+  .qf-opt {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-text-subtle);
+  }
+
+  .qf-req {
+    color: var(--color-amber-dark);
+    font-weight: 900;
+  }
+
+  .qf-input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--color-text);
+    background-color: #f7f8f9;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .qf-input::placeholder {
+    color: #9aa5b1;
+  }
+
+  .qf-input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--color-teal);
+  }
+
+  .qf-select {
+    cursor: pointer;
+  }
+
+  .qf-textarea {
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .qf-consent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .qf-consent a {
+    color: var(--color-teal-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .qf-error {
+    padding: 10px 14px;
+    background-color: var(--color-danger-soft);
+    border: 1px solid var(--color-danger-border);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-danger);
+  }
+
+  .qf-submit {
+    width: 100%;
+    margin-top: 4px;
+    padding: 14px 20px;
+    font-size: 0.9375rem;
+  }
+
+  .qf-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .qf-sublink {
+    margin: 4px 0 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--color-text-subtle);
+  }
+
+  .qf-sublink a {
+    color: var(--color-teal-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .quick-form-success {
+    padding: 28px 24px;
+    background-color: var(--color-surface-subtle);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .quick-form-success__badge {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-teal-soft);
+    color: var(--color-teal-dark);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .quick-form-success__title {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .quick-form-success__body {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+</style>

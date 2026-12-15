@@ -1,0 +1,71 @@
+:root {
+  /* Colors: Neutral Gray Base / Pure White Surfaces / Slate Navy & Calm Teal & Warm Amber */
+  --color-bg: #f5f6f7;
+  --color-surface: #ffffff;
+  --color-surface-warm: #f5f6f7;
+  --color-surface-subtle: #eff1f3;
+  --color-surface-mint: #eff1f3;
+  --color-surface-mint-soft: #f5f6f7;
+  --color-surface-cyan: #eff1f3;
+  --color-surface-muted: #ebedf0;
+  --color-surface-navy: #1b2e40;
+  --color-surface-black: #1b2e40;
+  --color-surface-charcoal: #243b50;
+
+  --gradient-mint: #eff1f3;
+  --gradient-mint-vivid: #eef0f2;
+  --gradient-teal-panel: #1f5f61;
+
+  --color-text: #1b2e40;
+  --color-text-muted: #52606d;
+  --color-text-subtle: #707d8a;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #1b2e40;
+  --color-primary-hover: #28425a;
+  --color-teal: #2c7a7b;
+  --color-teal-dark: #1f5f61;
+  --color-teal-soft: #e6f2f1;
+  --color-teal-border: #c5dedc;
+  --color-accent: #1f5f61;
+  --color-accent-hover: #17494b;
+
+  --color-amber: #df9248;
+  --color-amber-soft: #fdf3e7;
+  --color-amber-dark: #a65f1e;
+
+  --color-border: #e3e6ea;
+  --color-border-strong: #cdd3da;
+
+  --color-danger: #c62828;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-success: #1f5f61;
+  --color-success-soft: #eff6f5;
+  --color-success-border: #b8dad8;
+
+  /* Typography */
+  --font-sans: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  --font-display: 'Inter', 'Noto Sans JP', sans-serif;
+
+  /* Layout */
+  --container-max: 1120px;
+  --container-narrow: 780px;
+  --header-height: 74px;
+
+  /* Radii: Clean, refined corners */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Shadows: Ultra-subtle depth instead of heavy borders */
+  --shadow-float: 0 2px 14px rgba(27, 46, 64, 0.05);
+  --shadow-soft: 0 2px 16px rgba(27, 46, 64, 0.045);
+  --shadow-mock: 0 8px 28px rgba(27, 46, 64, 0.08);
+
+  /* Transitions */
+  --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 260ms cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,169 @@
+---
+import { SITE_URL } from '../config/site';
+
+interface Props {
+  ctaLocation: string;
+  heading?: string;
+  description?: string;
+  articleSlug?: string;
+  articleTitle?: string;
+}
+
+const {
+  ctaLocation,
+  heading = '看護職を中心とした医療職の採用・定着について、まずは壁打ちからご相談ください',
+  description = '人材紹介（送客）前提ではなく、人材紹介やスカウトとも併用できる「採用と定着の土台」を、看護職のキャリア一次情報と事業企画・AI活用で伴走設計します。初期の現状整理からお気軽にお話しください。',
+  articleSlug,
+  articleTitle,
+} = Astro.props;
+
+let contactHref = '/contact/';
+if (articleSlug && articleTitle) {
+  const fromUrl = `${SITE_URL}/articles/${articleSlug}/`;
+  const params = new URLSearchParams({
+    from: fromUrl,
+    label: articleTitle,
+  });
+  contactHref = `/contact/?${params.toString()}`;
+}
+---
+
+<section class="cta-band" aria-label="法人向け採用相談">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-card__content">
+        <p class="cta-card__eyebrow">Consultation</p>
+        <h2 class="cta-card__title">{heading}</h2>
+        <p class="cta-card__desc">{description}</p>
+        <ul class="cta-card__points">
+          <li>初回壁打ち・現状整理から歓迎</li>
+          <li>月額伴走・法人向け研修・講演のご相談可</li>
+          <li>紹介・スカウトと併用できる採用土台づくり</li>
+        </ul>
+      </div>
+      <div class="cta-card__actions">
+        <a
+          href={contactHref}
+          class="btn btn--black cta-card__btn"
+          data-ga-cta-location={ctaLocation}
+          data-ga-article-slug={articleSlug || undefined}
+        >
+          壁打ち・法人相談へ進む →
+        </a>
+        <a href="/services/" class="cta-card__sublink">支援内容・関わり方を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background-color: var(--color-surface-subtle);
+    padding-block: 72px 84px;
+  }
+
+  @media (min-width: 768px) {
+    .cta-band {
+      padding-block: 88px 104px;
+    }
+  }
+
+  .cta-card {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 36px 28px;
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 860px) {
+    .cta-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 48px 52px;
+    }
+  }
+
+  .cta-card__content {
+    max-width: 640px;
+  }
+
+  .cta-card__eyebrow {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-teal-dark);
+  }
+
+  .cta-card__title {
+    margin: 0 0 14px;
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1.42;
+    color: var(--color-text);
+  }
+
+  .cta-card__desc {
+    margin: 0 0 20px;
+    font-size: 0.9375rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  .cta-card__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.84375rem;
+    font-weight: 700;
+    color: var(--color-teal-dark);
+  }
+
+  .cta-card__points li::before {
+    content: '✓ ';
+    font-weight: 900;
+    color: var(--color-amber-dark);
+  }
+
+  .cta-card__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 860px) {
+    .cta-card__actions {
+      min-width: 256px;
+      align-items: center;
+    }
+  }
+
+  .cta-card__btn {
+    width: 100%;
+    padding: 16px 28px;
+  }
+
+  .cta-card__sublink {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .cta-card__sublink:hover {
+    color: var(--color-teal-dark);
+  }
+</style>

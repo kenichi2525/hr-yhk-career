@@ -1,0 +1,175 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  audience?: string;
+  publishedAt: string;
+  readingMinutes: number;
+  tags?: string[];
+}
+
+const {
+  slug,
+  title,
+  description,
+  category,
+  audience = '企業・ヘルステック向け',
+  publishedAt,
+  readingMinutes,
+  tags = [],
+} = Astro.props;
+const href = `/articles/${slug}/`;
+---
+
+<article class="article-row" data-category={category} data-audience={audience}>
+  <div class="article-row__meta">
+    <time datetime={publishedAt} class="article-row__date">{publishedAt}</time>
+    <span
+      class:list={[
+        'badge',
+        audience === '医療機関向け' ? 'badge--amber' : 'badge--neutral',
+      ]}
+    >
+      {audience}
+    </span>
+    <span class="badge">{category}</span>
+    <span class="article-row__read">読了 約{readingMinutes}分</span>
+  </div>
+
+  <div class="article-row__body">
+    <h3 class="article-row__title">
+      <a href={href} class="article-row__link">{title}</a>
+    </h3>
+    <p class="article-row__desc">{description}</p>
+    {
+      tags.length > 0 && (
+        <ul class="article-row__tags" aria-label="タグ">
+          {tags.slice(0, 4).map((tag) => (
+            <li>#{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  <div class="article-row__arrow" aria-hidden="true">→</div>
+</article>
+
+<style>
+  .article-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px 24px;
+    padding: 32px 24px;
+    border-bottom: 1px solid rgba(27, 46, 64, 0.06);
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast);
+  }
+
+  @media (min-width: 768px) {
+    .article-row {
+      grid-template-columns: 200px minmax(0, 1fr) 28px;
+      align-items: start;
+      gap: 28px;
+    }
+  }
+
+  .article-row:hover {
+    background-color: #ffffff;
+  }
+
+  .article-row:hover .article-row__title {
+    color: var(--color-teal-dark);
+  }
+
+  .article-row:hover .article-row__arrow {
+    color: var(--color-teal-dark);
+    transform: translateX(4px);
+  }
+
+  .article-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-size: 0.8125rem;
+    color: var(--color-text-subtle);
+  }
+
+  @media (min-width: 768px) {
+    .article-row__meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding-top: 2px;
+    }
+  }
+
+  .article-row__date {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+
+  .article-row__read {
+    font-size: 0.78rem;
+    color: var(--color-text-subtle);
+  }
+
+  .article-row__title {
+    margin: 0 0 8px;
+    font-size: clamp(1.0625rem, 1.8vw, 1.22rem);
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--color-text);
+    transition: color var(--transition-fast);
+  }
+
+  .article-row__link {
+    color: inherit;
+  }
+
+  .article-row__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .article-row__desc {
+    margin: 0 0 10px;
+    font-size: 0.90625rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+  }
+
+  .article-row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-teal-dark);
+  }
+
+  .article-row__arrow {
+    display: none;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--color-teal);
+    padding-top: 2px;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  @media (min-width: 768px) {
+    .article-row__arrow {
+      display: block;
+      text-align: right;
+    }
+  }
+</style>

@@ -1,0 +1,184 @@
+---
+import PenguinLogo from './PenguinLogo.astro';
+import {
+  AUTHOR,
+  PRIVACY_POLICY_URL,
+  SITE_ENGLISH_NAME,
+  SITE_NAME,
+  SITE_SUBTITLE,
+} from '../config/site';
+
+const year = new Date().getFullYear();
+
+const mainLinks = [
+  { label: '代表の想い', href: '/articles/why-saiyo-penguin/' },
+  { label: 'ノウハウ記事', href: '/articles/' },
+  { label: '支援内容', href: '/services/' },
+  { label: '壁打ち・法人相談', href: '/contact/' },
+];
+
+const quietLinks = [
+  { label: 'プライバシーポリシー', href: PRIVACY_POLICY_URL },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <a href="/" class="site-footer__brand">
+        <PenguinLogo size={30} variant="light" />
+        <span class="site-footer__brand-text">
+          <span class="site-footer__logo">{SITE_NAME}</span>
+          <span class="site-footer__sub">{SITE_SUBTITLE}</span>
+        </span>
+      </a>
+
+      <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+        <ul>
+          {
+            mainLinks.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">
+        © {year} {SITE_ENGLISH_NAME} / {AUTHOR.name}
+      </p>
+
+      <ul class="site-footer__quiet" aria-label="ポリシー">
+        {
+          quietLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-surface-navy);
+    color: #d8e3e9;
+    padding-block: 44px 28px;
+  }
+
+  .site-footer__top {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  @media (min-width: 780px) {
+    .site-footer__top {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+  }
+
+  .site-footer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #ffffff;
+  }
+
+  .site-footer__brand:hover {
+    color: #ffffff;
+    opacity: 0.9;
+  }
+
+  .site-footer__brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .site-footer__logo {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .site-footer__sub {
+    margin-top: 2px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #a9c4cc;
+  }
+
+  .site-footer__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__nav a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #e6eef2;
+  }
+
+  .site-footer__nav a:hover {
+    color: #f3b577;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+  }
+
+  @media (min-width: 780px) {
+    .site-footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+  }
+
+  .site-footer__copy {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #93a8b4;
+  }
+
+  .site-footer__quiet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__quiet a {
+    font-size: 0.76rem;
+    color: #9bb1bd;
+  }
+
+  .site-footer__quiet a:hover {
+    color: #d8e3e9;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

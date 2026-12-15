@@ -1,0 +1,74 @@
+---
+import { AUTHOR } from '../config/site';
+---
+
+<aside class="author-box" aria-label="運営者プロフィール">
+  <div class="author-box__head">
+    <p class="author-box__label">OPERATOR / AUTHOR</p>
+    <p class="author-box__name">{AUTHOR.name}</p>
+    <p class="author-box__role">{AUTHOR.role}</p>
+  </div>
+  <p class="author-box__bio">{AUTHOR.bio}</p>
+  <div class="author-box__links">
+    <a
+      href="/articles/why-saiyo-penguin/"
+      class="btn btn--outline-teal btn--sm"
+    >
+      代表の想いを読む →
+    </a>
+  </div>
+</aside>
+
+<style>
+  .author-box {
+    padding: 32px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 768px) {
+    .author-box {
+      padding: 36px 40px;
+    }
+  }
+
+  .author-box__head {
+    margin-bottom: 14px;
+  }
+
+  .author-box__label {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--color-teal);
+  }
+
+  .author-box__name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--color-text);
+  }
+
+  .author-box__role {
+    margin: 4px 0 0;
+    font-size: 0.84375rem;
+    font-weight: 700;
+    color: var(--color-teal-dark);
+  }
+
+  .author-box__bio {
+    margin: 0 0 22px;
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  .author-box__links {
+    display: flex;
+    align-items: center;
+  }
+</style>

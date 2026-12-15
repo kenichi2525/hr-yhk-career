@@ -1,0 +1,278 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ContactCtaBand from '../../components/ContactCtaBand.astro';
+import { ARTICLE_CATEGORIES, SITE_URL } from '../../config/site';
+import { buildWebSiteGraph } from '../../utils/jsonld';
+
+const allArticles = await getCollection('articles');
+const sortedArticles = [...allArticles].sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt)
+);
+
+const jsonLd = buildWebSiteGraph([
+  { name: 'トップ', url: `${SITE_URL}/` },
+  { name: 'ノウハウ記事一覧', url: `${SITE_URL}/articles/` },
+]);
+---
+
+<BaseLayout
+  title="医療職採用ノウハウ記事一覧"
+  description="病院・クリニック・訪問看護などの医療機関（事務長・採用担当）およびヘルステック・一般企業向けに、AIを活用した看護師採用プロセス改善・母集団形成・定着の実践ノウハウをまとめています。"
+  jsonLd={jsonLd}
+>
+  <section class="page-header">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="パンくずリスト">
+        <li><a href="/">トップ</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">/</li>
+        <li aria-current="page">ノウハウ記事</li>
+      </ol>
+      <p class="eyebrow">Knowledge Base</p>
+      <h1 class="page-header__title">医療職の採用・定着ノウハウ記事</h1>
+      <p class="page-header__lead">
+        病院・クリニック・訪問看護などの医療機関（事務長・採用担当）と、ヘルステック・一般企業の双方に向けて、看護職キャリア支援の一次情報とAI活用をベースにした実践的な採用・定着ノウハウをまとめています。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-controls" role="region" aria-label="記事絞り込み">
+        <div class="filter-group">
+          <span class="filter-group__label">対象読者：</span>
+          <div class="filter-tabs" role="tablist" aria-label="対象読者">
+            <button
+              type="button"
+              class="filter-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-filter-audience="all"
+            >
+              すべて（{sortedArticles.length}）
+            </button>
+            {
+              (['医療機関向け', '企業・ヘルステック向け'] as const).map((aud) => {
+                const count = sortedArticles.filter(
+                  (a) => a.data.audience === aud
+                ).length;
+                return (
+                  <button
+                    type="button"
+                    class="filter-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-filter-audience={aud}
+                  >
+                    {aud}（{count}）
+                  </button>
+                );
+              })
+            }
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-group__label">カテゴリ：</span>
+            <div class="filter-tabs" role="tablist" aria-label="記事カテゴリ">
+              <button
+                type="button"
+                class="filter-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-filter-category="all"
+              >
+                すべて（{sortedArticles.length}）
+              </button>
+              {
+                ARTICLE_CATEGORIES.map((category) => {
+                  const count = sortedArticles.filter(
+                    (a) => a.data.category === category
+                  ).length;
+                  return (
+                    <button
+                      type="button"
+                      class="filter-tab"
+                      role="tab"
+                      aria-selected="false"
+                      data-filter-category={category}
+                    >
+                      {category}（{count}）
+                    </button>
+                  );
+                })
+              }
+            </div>
+          </div>
+          <p class="filter-count" id="article-filter-count">
+            表示中：{sortedArticles.length}件
+          </p>
+        </div>
+      </div>
+
+      <div class="article-list" id="articles-grid">
+        {
+          sortedArticles.map((article) => (
+            <ArticleCard
+              slug={article.id}
+              title={article.data.title}
+              description={article.data.description}
+              category={article.data.category}
+              audience={article.data.audience}
+              publishedAt={article.data.publishedAt}
+              readingMinutes={article.data.readingMinutes}
+              tags={article.data.tags}
+            />
+          ))
+        }
+      </div>
+
+      <p class="empty-state" id="articles-empty" hidden>
+        選択した条件に該当する記事は準備中です。
+      </p>
+    </div>
+  </section>
+
+  <ContactCtaBand ctaLocation="articles_index_cta" />
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var audTabs = document.querySelectorAll('[data-filter-audience]');
+    var catTabs = document.querySelectorAll('[data-filter-category]');
+    var cards = document.querySelectorAll('#articles-grid [data-category]');
+    var countEl = document.getElementById('article-filter-count');
+    var emptyEl = document.getElementById('articles-empty');
+
+    if (!catTabs.length || !cards.length) return;
+
+    var selectedAudience = 'all';
+    var selectedCategory = 'all';
+
+    function applyFilters() {
+      var visibleCount = 0;
+      cards.forEach(function (card) {
+        var aud = card.getAttribute('data-audience') || '';
+        var cat = card.getAttribute('data-category') || '';
+        var matchAud = selectedAudience === 'all' || aud === selectedAudience;
+        var matchCat = selectedCategory === 'all' || cat === selectedCategory;
+        var show = matchAud && matchCat;
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = '表示中：' + visibleCount + '件';
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
+    }
+
+    audTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        selectedAudience = tab.getAttribute('data-filter-audience') || 'all';
+        audTabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        applyFilters();
+      });
+    });
+
+    catTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        selectedCategory = tab.getAttribute('data-filter-category') || 'all';
+        catTabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        applyFilters();
+      });
+    });
+  })();
+</script>
+
+<style>
+  .filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .filter-group__label {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-tab {
+    padding: 9px 18px;
+    background-color: #ffffff;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: 0.84375rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .filter-tab:hover {
+    color: var(--color-text);
+  }
+
+  .filter-tab.is-active {
+    background-color: var(--color-surface-navy);
+    color: #ffffff;
+  }
+
+  .filter-count {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-text-subtle);
+  }
+
+  .article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .empty-state {
+    padding: 40px 0;
+    color: var(--color-text-muted);
+  }
+</style>
