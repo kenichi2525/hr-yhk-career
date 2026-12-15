@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PenguinLogo from '../../components/PenguinLogo.astro';
 import {
   AUTHOR,
   GAS_CONTACT_ENDPOINT,
@@ -11,7 +12,7 @@ import { buildWebSiteGraph } from '../../utils/jsonld';
 
 const jsonLd = buildWebSiteGraph([
   { name: 'トップ', url: `${SITE_URL}/` },
-  { name: '法人相談・お問い合わせ', url: `${SITE_URL}/contact/` },
+  { name: '壁打ち・法人相談', url: `${SITE_URL}/contact/` },
 ]);
 ---
 
@@ -20,24 +21,22 @@ const jsonLd = buildWebSiteGraph([
   description="採用ペンギンへの法人相談フォーム。看護師・保健師・助産師を中心とした医療職の母集団形成・採用設計・定着支援、月額伴走アドバイザリーや法人研修についてご相談いただけます。"
   jsonLd={jsonLd}
 >
-  <section class="page-header">
+  <section class="contact-page">
     <div class="container">
-      <ol class="breadcrumb" aria-label="パンくずリスト">
-        <li><a href="/">トップ</a></li>
-        <li class="breadcrumb__sep" aria-hidden="true">/</li>
-        <li aria-current="page">壁打ち・法人相談</li>
-      </ol>
-      <p class="eyebrow">Contact</p>
-      <h1 class="page-header__title">壁打ち・法人相談</h1>
-      <p class="page-header__lead">
-        看護師・保健師・助産師を中心とした医療職の母集団形成、求人票・スカウトの改善、選考・定着設計、法人研修についてお気軽にご相談ください。通常2営業日以内に代表の{AUTHOR.name}よりご連絡いたします。
-      </p>
-    </div>
-  </section>
+      <div class="contact-shell">
+        <header class="contact-intro">
+          <p class="eyebrow">Contact</p>
+          <h1 class="contact-intro__title">壁打ち・法人相談</h1>
+          <p class="contact-intro__lead">
+            採用の課題がまだ整理しきれていない段階からでも、お気軽にご相談ください。
+          </p>
+          <ul class="trust-bar" aria-label="ご相談の安心ポイント">
+            <li>入力目安 1分</li>
+            <li>人材紹介の営業なし</li>
+            <li>2営業日以内に代表・{AUTHOR.name}が返信</li>
+          </ul>
+        </header>
 
-  <section class="section">
-    <div class="container contact-layout">
-      <div class="contact-main">
         <div id="attribution-banner" class="attribution-banner" hidden>
           <span class="attribution-banner__badge">参照記事</span>
           <p class="attribution-banner__text">
@@ -46,10 +45,11 @@ const jsonLd = buildWebSiteGraph([
         </div>
 
         <div id="contact-success" class="result-panel result-panel--success" hidden>
+          <PenguinLogo kind="character" size={64} class="result-panel__penguin" />
           <p class="result-panel__eyebrow">Submitted</p>
           <h2 class="result-panel__title">お問い合わせを受け付けました</h2>
           <p class="result-panel__body">
-            ご連絡ありがとうございます。ご入力いただいたメールアドレス宛に自動返信メールをお送りしております（迷惑メールフォルダに入る場合もございますのでご確認ください）。内容を確認の上、2営業日以内にご返信いたします。
+            ご連絡ありがとうございます。ご入力いただいたメールアドレス宛に自動返信メールをお送りしております（迷惑メールフォルダに入る場合もございますのでご確認ください）。内容を確認の上、2営業日以内に代表の{AUTHOR.name}よりご連絡いたします。
           </p>
           <div class="result-panel__actions">
             <a href="/" class="btn btn--black">トップページへ戻る</a>
@@ -71,41 +71,32 @@ const jsonLd = buildWebSiteGraph([
             />
           </div>
 
+          <p class="form-guide">
+            必須項目は<strong>お名前・メールアドレス・ご相談内容の3点のみ</strong>です。
+          </p>
+
           <fieldset class="form-group">
             <legend class="form-label">
-              ご相談種別 <span class="form-note-inline">（複数選択可）</span>
+              ご相談テーマ <span class="form-note-inline">（任意・複数選択可）</span>
             </legend>
-            <div class="checkbox-list">
+            <div class="chip-list">
               {
                 INQUIRY_CATEGORIES.map((category, index) => (
-                  <label class="checkbox-item" for={`cat-${index}`}>
+                  <label class="chip-item" for={`cat-${index}`}>
                     <input
                       type="checkbox"
                       id={`cat-${index}`}
                       name="inquiryCategory"
                       value={category}
+                      class="chip-item__input"
                     />
-                    <span>{category}</span>
+                    <span class="chip-item__check" aria-hidden="true"></span>
+                    <span class="chip-item__text">{category}</span>
                   </label>
                 ))
               }
             </div>
           </fieldset>
-
-          <div class="form-group">
-            <label class="form-label" for="company">
-              貴社名・医療機関名・団体名 <span class="form-note-inline">（任意）</span>
-            </label>
-            <input
-              type="text"
-              id="company"
-              name="company"
-              class="form-input"
-              maxlength="150"
-              placeholder="例：株式会社〇〇ヘルスケア"
-              autocomplete="organization"
-            />
-          </div>
 
           <div class="form-row">
             <div class="form-group">
@@ -142,6 +133,21 @@ const jsonLd = buildWebSiteGraph([
           </div>
 
           <div class="form-group">
+            <label class="form-label" for="company">
+              貴社名・医療機関名・団体名 <span class="form-note-inline">（任意）</span>
+            </label>
+            <input
+              type="text"
+              id="company"
+              name="company"
+              class="form-input"
+              maxlength="150"
+              placeholder="例：〇〇クリニック／株式会社〇〇"
+              autocomplete="organization"
+            />
+          </div>
+
+          <div class="form-group">
             <div class="form-label-row">
               <label class="form-label" for="message">
                 ご相談内容 <span class="form-required">必須</span>
@@ -152,10 +158,10 @@ const jsonLd = buildWebSiteGraph([
               id="message"
               name="message"
               class="form-textarea"
-              rows="7"
+              rows="5"
               maxlength="3000"
               required
-              placeholder="現在の採用状況、募集職種、課題に感じている点やご希望の時期などをお知らせください。まだ整理しきれていない段階でも構いません。"
+              placeholder="例：現在の求人票を見てほしい／まずは壁打ちから相談したい など、1〜2行のメモ書きでも大丈夫です。"
             ></textarea>
           </div>
 
@@ -194,32 +200,14 @@ const jsonLd = buildWebSiteGraph([
               id="submit-btn"
               class="btn btn--black form-submit"
             >
-              上記の内容で相談を送信する →
+              無料で壁打ち・相談を送信する →
             </button>
             <p class="form-note">
-              ※ 同一メールアドレスからの連続送信は10分間の制限があります。
+              ※ 人材紹介の勧誘・営業電話は一切行いません。同一アドレスからの連続送信は10分間の制限があります。
             </p>
           </div>
         </form>
       </div>
-
-      <aside class="contact-aside" aria-label="ご相談にあたって">
-        <div class="aside-card">
-          <div class="aside-block">
-            <h2 class="aside-block__title">ご相談時のスタンス</h2>
-            <p class="aside-block__body">
-              当窓口は<strong>人材紹介（送客）の営業窓口ではありません</strong>。表では握手をするような体温のある対話を大切にしつつ、裏側ではAIと一次情報を活用して、人材紹介やスカウトとも併用できる「採用・定着の土台」をご一緒に整理します。
-            </p>
-          </div>
-
-          <div class="aside-block">
-            <h2 class="aside-block__title">ご連絡までの目安</h2>
-            <p class="aside-block__body">
-              当窓口は法人・採用ご担当者様向けのご相談窓口です。お送りいただいた内容を確認のうえ、通常2営業日以内に担当よりご連絡いたします。
-            </p>
-          </div>
-        </div>
-      </aside>
     </div>
   </section>
 </BaseLayout>
@@ -313,17 +301,54 @@ const jsonLd = buildWebSiteGraph([
       updateCounter();
     }
 
-    function showError(msg) {
+    function clearFieldInvalid(el) {
+      if (!el) return;
+      el.classList.remove('is-invalid');
+      var consentWrap = el.closest('.consent-box');
+      if (consentWrap) consentWrap.classList.remove('is-invalid');
+    }
+
+    function markFieldInvalid(el) {
+      if (!el) return;
+      var consentWrap = el.closest('.consent-box');
+      if (consentWrap) {
+        consentWrap.classList.add('is-invalid');
+      } else {
+        el.classList.add('is-invalid');
+      }
+    }
+
+    function showError(msg, targetEl) {
+      if (targetEl) markFieldInvalid(targetEl);
       if (!errorBox) return;
       errorBox.textContent = msg;
       errorBox.hidden = false;
     }
 
     function clearError() {
+      Array.prototype.forEach.call(
+        form.querySelectorAll('.is-invalid'),
+        function (el) {
+          el.classList.remove('is-invalid');
+        }
+      );
       if (!errorBox) return;
       errorBox.textContent = '';
       errorBox.hidden = true;
     }
+
+    ['input', 'change'].forEach(function (evtName) {
+      form.addEventListener(evtName, function (evt) {
+        var t = evt.target;
+        if (t instanceof Element) {
+          clearFieldInvalid(t);
+        }
+        if (errorBox && !errorBox.hidden) {
+          errorBox.textContent = '';
+          errorBox.hidden = true;
+        }
+      });
+    });
 
     var isSubmitting = false;
 
@@ -353,22 +378,22 @@ const jsonLd = buildWebSiteGraph([
       var websiteUrl = honeypotInput ? honeypotInput.value : '';
 
       if (!name) {
-        showError('お名前をご入力ください。');
+        showError('お名前をご入力ください。', nameInput);
         if (nameInput) nameInput.focus();
         return;
       }
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('有効なメールアドレスをご入力ください。');
+        showError('有効なメールアドレスをご入力ください。', emailInput);
         if (emailInput) emailInput.focus();
         return;
       }
       if (!message) {
-        showError('ご相談内容をご入力ください。');
+        showError('ご相談内容をご入力ください。', messageInput);
         if (messageInput) messageInput.focus();
         return;
       }
       if (!consentInput || !consentInput.checked) {
-        showError('プライバシーポリシーへの同意にチェックを入れてください。');
+        showError('プライバシーポリシーへの同意にチェックを入れてください。', consentInput);
         if (consentInput) consentInput.focus();
         return;
       }
@@ -464,31 +489,83 @@ const jsonLd = buildWebSiteGraph([
 </script>
 
 <style>
-  .contact-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 44px;
-    align-items: start;
+  .contact-page {
+    padding-block: 44px 84px;
   }
 
-  @media (min-width: 920px) {
-    .contact-layout {
-      grid-template-columns: minmax(0, 1.45fr) 0.85fr;
-      gap: 56px;
+  @media (min-width: 768px) {
+    .contact-page {
+      padding-block: 56px 104px;
     }
   }
 
-  .attribution-banner {
-    margin-bottom: 24px;
-    padding: 16px 20px;
+  .contact-shell {
+    max-width: 660px;
+    margin-inline: auto;
+  }
+
+  .contact-intro {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .contact-intro__title {
+    margin: 0 0 10px;
+    font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .contact-intro__lead {
+    margin: 0 0 18px;
+    font-size: 0.96875rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+  }
+
+  .trust-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trust-bar li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
     background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-teal-dark);
+  }
+
+  .trust-bar li::before {
+    content: '✓';
+    font-weight: 900;
+    color: var(--color-teal);
+  }
+
+  .attribution-banner {
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    background-color: #ffffff;
+    border-left: 3px solid var(--color-teal);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-soft);
   }
 
   .attribution-banner__badge {
     display: inline-block;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -504,7 +581,7 @@ const jsonLd = buildWebSiteGraph([
 
   .contact-form {
     position: relative;
-    padding: 36px 28px;
+    padding: 30px 22px;
     background-color: #ffffff;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-soft);
@@ -512,7 +589,7 @@ const jsonLd = buildWebSiteGraph([
 
   @media (min-width: 640px) {
     .contact-form {
-      padding: 44px 48px;
+      padding: 40px 44px;
     }
   }
 
@@ -524,25 +601,40 @@ const jsonLd = buildWebSiteGraph([
     overflow: hidden;
   }
 
+  .form-guide {
+    margin: 0 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.84375rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .form-guide strong {
+    color: var(--color-teal-dark);
+  }
+
   .form-group {
-    margin: 0 0 28px;
+    margin: 0 0 22px;
     padding: 0;
     border: 0;
   }
 
   .form-group--consent {
-    margin-top: 28px;
+    margin-top: 24px;
+    margin-bottom: 22px;
   }
 
   .form-row {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
   }
 
   @media (min-width: 640px) {
     .form-row {
       grid-template-columns: 1fr 1fr;
+      gap: 18px;
     }
   }
 
@@ -556,14 +648,14 @@ const jsonLd = buildWebSiteGraph([
     display: inline-flex;
     align-items: baseline;
     gap: 8px;
-    margin-bottom: 10px;
-    font-size: 0.90625rem;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
     font-weight: 800;
     color: var(--color-text);
   }
 
   .form-note-inline {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 500;
     color: var(--color-text-subtle);
   }
@@ -573,61 +665,116 @@ const jsonLd = buildWebSiteGraph([
     border-radius: var(--radius-pill);
     background-color: var(--color-amber-soft);
     color: var(--color-amber-dark);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
   }
 
   .char-counter {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     color: var(--color-text-subtle);
   }
 
-  .checkbox-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  @media (min-width: 560px) {
-    .checkbox-list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .checkbox-item {
+  /* Compact Chip Toggles for Inquiry Categories */
+  .chip-list {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip-item {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 13px 15px;
+    gap: 7px;
+    padding: 9px 14px;
     background-color: #f7f8f9;
-    border-radius: 8px;
-    font-size: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-text);
     cursor: pointer;
-    border: 1px solid transparent;
-    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
-  .checkbox-item:has(input:checked) {
-    background-color: var(--color-teal-soft);
+  .chip-item:hover {
     border-color: var(--color-teal-border);
+    background-color: var(--color-surface-subtle);
+  }
+
+  .chip-item__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .chip-item__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-border-strong);
+    background-color: #ffffff;
+    flex-shrink: 0;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .chip-item__check::after {
+    content: '';
+    width: 6px;
+    height: 4px;
+    border-left: 1.8px solid #ffffff;
+    border-bottom: 1.8px solid #ffffff;
+    transform: rotate(-45deg) translateY(-1px);
+    opacity: 0;
+  }
+
+  .chip-item:has(.chip-item__input:focus-visible) {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  .chip-item:has(.chip-item__input:checked) {
+    background-color: var(--color-teal-soft);
+    border-color: var(--color-teal);
     color: var(--color-teal-dark);
+    font-weight: 700;
+  }
+
+  .chip-item:has(.chip-item__input:checked) .chip-item__check {
+    background-color: var(--color-teal);
+    border-color: var(--color-teal);
+  }
+
+  .chip-item:has(.chip-item__input:checked) .chip-item__check::after {
+    opacity: 1;
   }
 
   .form-input,
   .form-textarea {
     width: 100%;
-    padding: 13px 16px;
+    padding: 13px 15px;
     font-family: var(--font-sans);
     font-size: 0.95rem;
     line-height: 1.65;
     color: var(--color-text);
     background-color: #f7f8f9;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast);
   }
 
   .form-input:focus,
@@ -635,30 +782,54 @@ const jsonLd = buildWebSiteGraph([
     outline: none;
     background-color: #ffffff;
     border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(44, 122, 123, 0.12);
+  }
+
+  .form-input.is-invalid,
+  .form-textarea.is-invalid {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-soft);
   }
 
   .consent-box {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
-    font-size: 0.875rem;
+    padding: 12px 14px;
+    background-color: #f7f8f9;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 0.84375rem;
     color: var(--color-text-muted);
     cursor: pointer;
   }
 
+  .consent-box.is-invalid {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-soft);
+  }
+
   .consent-box input {
-    margin-top: 4px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-teal);
     flex-shrink: 0;
   }
 
+  .consent-box a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .form-error {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     padding: 12px 16px;
     background-color: var(--color-danger-soft);
     border: 1px solid var(--color-danger-border);
-    border-radius: 8px;
+    border-radius: 10px;
     color: var(--color-danger);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 600;
   }
 
@@ -670,8 +841,10 @@ const jsonLd = buildWebSiteGraph([
 
   .form-submit {
     width: 100%;
+    min-height: 56px;
     padding: 16px 24px;
-    font-size: 0.96875rem;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
   }
 
   .form-submit:disabled {
@@ -681,7 +854,9 @@ const jsonLd = buildWebSiteGraph([
 
   .form-note {
     margin: 0;
-    font-size: 0.8rem;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.65;
     color: var(--color-text-subtle);
   }
 
@@ -690,6 +865,11 @@ const jsonLd = buildWebSiteGraph([
     border-radius: var(--radius-lg);
     background-color: #ffffff;
     box-shadow: var(--shadow-soft);
+    text-align: center;
+  }
+
+  .result-panel :global(.result-panel__penguin) {
+    margin: 0 auto 16px;
   }
 
   .result-panel__eyebrow {
@@ -714,41 +894,13 @@ const jsonLd = buildWebSiteGraph([
     font-size: 0.95rem;
     line-height: 1.85;
     color: var(--color-text);
+    text-align: left;
   }
 
   .result-panel__actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
-  }
-
-  .aside-card {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding: 36px 32px;
-    background-color: #ffffff;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .aside-block__title {
-    margin: 0 0 10px;
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: var(--color-text);
-  }
-
-  .aside-block__body {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.85;
-    color: var(--color-text-muted);
-  }
-
-  .aside-block__body a {
-    color: var(--color-teal-dark);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 </style>
