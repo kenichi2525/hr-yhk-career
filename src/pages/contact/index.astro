@@ -32,13 +32,6 @@ const jsonLd = buildWebSiteGraph([
           </p>
         </header>
 
-        <div id="attribution-banner" class="attribution-banner" hidden>
-          <span class="attribution-banner__badge">参照記事</span>
-          <p class="attribution-banner__text">
-            「<span id="attribution-label"></span>」をご覧いただいた上でのご相談として送信されます。
-          </p>
-        </div>
-
         <div id="contact-success" class="result-panel result-panel--success" hidden>
           <PenguinLogo kind="character" size={64} class="result-panel__penguin" />
           <p class="result-panel__eyebrow">Submitted</p>
@@ -218,8 +211,6 @@ const jsonLd = buildWebSiteGraph([
     var submitBtn = document.getElementById('submit-btn');
     var messageEl = document.getElementById('message');
     var counterEl = document.getElementById('message-counter');
-    var attributionBanner = document.getElementById('attribution-banner');
-    var attributionLabel = document.getElementById('attribution-label');
 
     if (!form || !submitBtn) return;
 
@@ -278,15 +269,6 @@ const jsonLd = buildWebSiteGraph([
     }
 
     var attribution = resolveAttribution();
-    if (
-      attribution.isFromArticle &&
-      attribution.sourceLabel &&
-      attributionBanner &&
-      attributionLabel
-    ) {
-      attributionLabel.textContent = attribution.sourceLabel;
-      attributionBanner.hidden = false;
-    }
 
     if (messageEl && counterEl) {
       var updateCounter = function () {
@@ -457,7 +439,6 @@ const jsonLd = buildWebSiteGraph([
           }
 
           form.hidden = true;
-          if (attributionBanner) attributionBanner.hidden = true;
           if (successBox) {
             successBox.hidden = false;
             successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -518,31 +499,6 @@ const jsonLd = buildWebSiteGraph([
     font-size: 0.96875rem;
     line-height: 1.75;
     color: var(--color-text-muted);
-  }
-
-  .attribution-banner {
-    margin-bottom: 18px;
-    padding: 14px 18px;
-    background-color: #ffffff;
-    border-left: 3px solid var(--color-teal);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .attribution-banner__badge {
-    display: inline-block;
-    margin-bottom: 2px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--color-teal-dark);
-  }
-
-  .attribution-banner__text {
-    margin: 0;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--color-text);
   }
 
   .contact-form {
