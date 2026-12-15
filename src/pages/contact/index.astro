@@ -30,11 +30,6 @@ const jsonLd = buildWebSiteGraph([
           <p class="contact-intro__lead">
             採用の課題がまだ整理しきれていない段階からでも、お気軽にご相談ください。
           </p>
-          <ul class="trust-bar" aria-label="ご相談の安心ポイント">
-            <li>入力目安 1分</li>
-            <li>人材紹介の営業なし</li>
-            <li>2営業日以内に代表・{AUTHOR.name}が返信</li>
-          </ul>
         </header>
 
         <div id="attribution-banner" class="attribution-banner" hidden>
@@ -519,39 +514,10 @@ const jsonLd = buildWebSiteGraph([
   }
 
   .contact-intro__lead {
-    margin: 0 0 18px;
+    margin: 0;
     font-size: 0.96875rem;
     line-height: 1.75;
     color: var(--color-text-muted);
-  }
-
-  .trust-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 18px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .trust-bar li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    background-color: #ffffff;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--color-teal-dark);
-  }
-
-  .trust-bar li::before {
-    content: '✓';
-    font-weight: 900;
-    color: var(--color-teal);
   }
 
   .attribution-banner {
