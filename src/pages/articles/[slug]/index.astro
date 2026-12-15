@@ -185,7 +185,10 @@ const jsonLd = buildArticleGraph({
           {
             tocCount > 0 && (
               <nav class="toc-section" aria-label="目次">
-                <p class="toc-section__title">目次</p>
+                <div class="toc-section__head">
+                  <p class="toc-section__title">目次</p>
+                  <span class="toc-section__count">{tocCount}項目</span>
+                </div>
                 <ul class="toc-list">
                   {tocHeadings.map((h) => (
                     <li class:list={['toc-list__item', { 'is-sub': h.depth === 3 }]}>
@@ -203,7 +206,11 @@ const jsonLd = buildArticleGraph({
           }
 
           <div class="sidebar-cta">
+            <p class="sidebar-cta__eyebrow">CONSULTATION</p>
             <p class="sidebar-cta__title">この記事のテーマで相談する</p>
+            <p class="sidebar-cta__desc">
+              採用設計・求人見直し・定着の壁打ちから承ります。人材紹介の営業は行いません。
+            </p>
             <a
               href={sidebarContactHref}
               class="btn btn--black btn--sm sidebar-cta__btn"
@@ -269,6 +276,80 @@ const jsonLd = buildArticleGraph({
     } catch (e) {
       // Ignore storage errors in restricted browsing contexts.
     }
+
+    var tocList = document.querySelector('.article-sidebar .toc-list');
+    if (!tocList) return;
+    var links = Array.prototype.slice.call(
+      tocList.querySelectorAll('a[href^="#"]')
+    );
+    if (!links.length) return;
+
+    var items = links
+      .map(function (link) {
+        var rawHash = link.getAttribute('href') || '';
+        var id = rawHash.slice(1);
+        if (!id) return null;
+        try {
+          id = decodeURIComponent(id);
+        } catch (e) {}
+        var target = document.getElementById(id);
+        return target ? { link: link, target: target } : null;
+      })
+      .filter(Boolean);
+
+    if (!items.length) return;
+
+    var activeLink = null;
+    var ticking = false;
+
+    function updateActiveToc() {
+      ticking = false;
+      var headerEl = document.querySelector('header');
+      var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 74;
+      var offset = headerHeight + 48;
+
+      var current = items[0];
+      for (var i = 0; i < items.length; i++) {
+        var rect = items[i].target.getBoundingClientRect();
+        if (rect.top <= offset) {
+          current = items[i];
+        } else {
+          break;
+        }
+      }
+
+      if (current && current.link !== activeLink) {
+        if (activeLink) activeLink.classList.remove('is-active');
+        activeLink = current.link;
+        activeLink.classList.add('is-active');
+
+        if (tocList.scrollHeight > tocList.clientHeight) {
+          var linkRect = activeLink.getBoundingClientRect();
+          var listRect = tocList.getBoundingClientRect();
+
+          if (linkRect.top < listRect.top + 8) {
+            tocList.scrollTop = Math.max(
+              0,
+              tocList.scrollTop + (linkRect.top - listRect.top) - 12
+            );
+          } else if (linkRect.bottom > listRect.bottom - 8) {
+            tocList.scrollTop =
+              tocList.scrollTop + (linkRect.bottom - listRect.bottom) + 12;
+          }
+        }
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveToc);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateActiveToc();
   })();
 </script>
 
@@ -334,9 +415,9 @@ const jsonLd = buildArticleGraph({
 
   @media (min-width: 980px) {
     .article-layout {
-      grid-template-columns: minmax(0, 1fr) 280px;
-      gap: 64px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 56px;
+      align-items: stretch;
     }
   }
 
@@ -405,30 +486,53 @@ const jsonLd = buildArticleGraph({
   @media (min-width: 980px) {
     .article-sidebar {
       display: block;
+      min-height: 0;
     }
   }
 
   .sidebar-sticky {
     position: sticky;
-    top: calc(var(--header-height) + 28px);
+    top: calc(var(--header-height) + 24px);
+    max-height: calc(100vh - var(--header-height) - 44px);
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
 
   .toc-section {
-    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 0 1 auto;
+    padding: 20px 18px 20px 22px;
     background-color: #ffffff;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-soft);
   }
 
+  .toc-section__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+  }
+
   .toc-section__title {
-    margin: 0 0 14px;
+    margin: 0;
     font-size: 0.8125rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--color-teal-dark);
+  }
+
+  .toc-section__count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-text-subtle);
   }
 
   .toc-list {
@@ -437,39 +541,90 @@ const jsonLd = buildArticleGraph({
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 4px;
+  }
+
+  .article-sidebar .toc-list {
+    position: relative;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  .article-sidebar .toc-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .article-sidebar .toc-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 9999px;
   }
 
   .toc-list__item a {
     display: block;
-    font-size: 0.84rem;
-    line-height: 1.55;
+    padding: 5px 8px 5px 10px;
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
     color: var(--color-text-muted);
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
   }
 
   .toc-list__item a:hover {
     color: var(--color-teal-dark);
-    text-decoration: underline;
+    background-color: var(--color-surface-mint-soft);
   }
 
-  .toc-list__item.is-sub {
-    padding-left: 14px;
-    font-size: 0.8rem;
+  .article-sidebar .toc-list__item a.is-active {
+    color: var(--color-teal-dark);
+    font-weight: 700;
+    border-left-color: var(--color-teal);
+    background-color: var(--color-teal-soft);
+  }
+
+  .toc-list__item.is-sub a {
+    padding-left: 20px;
+    font-size: 0.775rem;
   }
 
   .sidebar-cta {
-    padding: 22px 24px;
+    flex-shrink: 0;
+    padding: 20px 22px 22px;
     background-color: #ffffff;
     border-radius: var(--radius-md);
+    border-top: 3px solid var(--color-teal);
     box-shadow: var(--shadow-soft);
   }
 
-  .sidebar-cta__title {
-    margin: 0 0 14px;
-    font-size: 0.9375rem;
+  .sidebar-cta__eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
     font-weight: 800;
-    line-height: 1.5;
+    letter-spacing: 0.14em;
+    color: var(--color-teal);
+  }
+
+  .sidebar-cta__title {
+    margin: 0 0 8px;
+    font-size: 0.96875rem;
+    font-weight: 800;
+    line-height: 1.45;
     color: var(--color-text);
+  }
+
+  .sidebar-cta__desc {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
   }
 
   .sidebar-cta__btn {
