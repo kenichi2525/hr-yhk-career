@@ -20,7 +20,7 @@ export const BRAND_POLICY_SHORT =
 /** 計測・API連携定数 */
 export const GA4_MEASUREMENT_ID = 'G-FE1TVR31XT';
 export const GAS_CONTACT_ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbwi_N3YVQzV1jy_Cu3A9q5xv8gm_l0pXpPZB_AIT6EtQdYsyRJFdQtp5oxLrG4RVzo/exec';
+  'https://script.google.com/macros/s/AKfycbxM7RU-_gtGyAh6hVrf_-QKRTCHMrRdsIwCt4avPFR5zjnkxbDCkhWRZgLLy4HLFFVn/exec';
 
 export const PRIVACY_POLICY_URL = '/privacy/';
 
