@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { AUTHOR, GA4_MEASUREMENT_ID, SITE_FULL_TITLE, SITE_NAME, SITE_URL } from '../../config/site';
+import { AUTHOR, SITE_FULL_TITLE, SITE_NAME, SITE_URL } from '../../config/site';
 import { buildWebSiteGraph } from '../../utils/jsonld';
 
 const jsonLd = buildWebSiteGraph([
@@ -56,7 +56,7 @@ const jsonLd = buildWebSiteGraph([
 
         <h2>4. Cookieおよびアクセス解析ツールの利用</h2>
         <p>
-          当サービスでは、サイトの利用状況の把握と改善のために Google によるアクセス解析ツール「Google Analytics 4」（計測ID：<code>{GA4_MEASUREMENT_ID}</code>）を利用しています。Google Analytics はトラフィックデータの収集のために Cookie を使用しておりますが、このデータは匿名で収集されており、個人を特定するものではありません。ブラウザの設定により Cookie を無効にすることで収集を拒否することができます。
+          当サービスでは、サイトの利用状況の把握と改善のために Google によるアクセス解析ツール「Google Analytics 4」を利用しています。Google Analytics はトラフィックデータの収集のために Cookie を使用しておりますが、このデータは匿名で収集されており、個人を特定するものではありません。ブラウザの設定により Cookie を無効にすることで収集を拒否することができます。
         </p>
 
         <h2>5. 安全管理措置</h2>
@@ -70,7 +70,7 @@ const jsonLd = buildWebSiteGraph([
         </p>
         <ul>
           <li>運営責任者：{AUTHOR.name}（{SITE_NAME}）</li>
-          <li>ご連絡窓口：<a href="/contact/">壁打ち・法人相談フォーム（/contact/）</a></li>
+          <li>ご連絡窓口：<a href="/contact/">壁打ち・法人相談フォーム</a></li>
         </ul>
 
         <p class="privacy-updated">制定日：2026年12月15日</p>

@@ -97,21 +97,18 @@ const jsonLd = buildArticleGraph({
             公開：<time datetime={article.data.publishedAt}>{article.data.publishedAt}</time>
           </span>
           {
-            article.data.updatedAt && (
-              <span class="article-hero__date">
-                更新：<time datetime={article.data.updatedAt}>{article.data.updatedAt}</time>
-              </span>
-            )
+            article.data.updatedAt &&
+              article.data.updatedAt !== article.data.publishedAt && (
+                <span class="article-hero__date">
+                  更新：<time datetime={article.data.updatedAt}>{article.data.updatedAt}</time>
+                </span>
+              )
           }
           <span class="article-hero__read">読了目安：約{article.data.readingMinutes}分</span>
         </div>
 
         <h1 class="article-hero__title">{article.data.title}</h1>
         <p class="article-hero__desc">{article.data.description}</p>
-
-        <ul class="article-hero__tags" aria-label="記事タグ">
-          {article.data.tags.map((tag) => <li>#{tag}</li>)}
-        </ul>
       </div>
     </header>
 
@@ -355,62 +352,52 @@ const jsonLd = buildArticleGraph({
 
 <style>
   .article-hero {
-    padding-block: 56px 56px;
+    padding-block: 28px 32px;
     background-color: var(--color-surface-subtle);
   }
 
   @media (min-width: 768px) {
     .article-hero {
-      padding-block: 76px 72px;
+      padding-block: 36px 40px;
     }
+  }
+
+  .article-hero .breadcrumb {
+    margin-bottom: 12px;
   }
 
   .article-hero__meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 16px;
-    margin-bottom: 18px;
+    gap: 8px 12px;
+    margin-bottom: 12px;
     font-size: 0.84rem;
     color: var(--color-text-muted);
     font-weight: 600;
   }
 
   .article-hero__title {
-    margin: 0 0 18px;
-    max-width: 880px;
-    font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+    margin: 0 0 10px;
+    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
     font-weight: 900;
-    line-height: 1.4;
+    line-height: 1.38;
     letter-spacing: -0.02em;
     color: var(--color-text);
   }
 
   .article-hero__desc {
-    margin: 0 0 18px;
-    max-width: 780px;
-    font-size: 1rem;
-    line-height: 1.9;
-    color: var(--color-text-muted);
-  }
-
-  .article-hero__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
     margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--color-teal-dark);
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: var(--color-text-muted);
   }
 
   .article-layout {
     display: grid;
     grid-template-columns: 1fr;
     gap: 44px;
-    padding-block: 64px 88px;
+    padding-block: 32px 64px;
   }
 
   @media (min-width: 980px) {
@@ -418,6 +405,7 @@ const jsonLd = buildArticleGraph({
       grid-template-columns: minmax(0, 1fr) 300px;
       gap: 56px;
       align-items: stretch;
+      padding-block: 36px 76px;
     }
   }
 

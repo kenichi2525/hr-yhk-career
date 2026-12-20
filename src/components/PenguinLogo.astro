@@ -1,48 +1,46 @@
 ---
+export type PenguinKind = 'emblem' | 'profile' | 'character';
+
 interface Props {
+  kind?: PenguinKind;
   size?: number;
   variant?: 'dark' | 'light';
+  alt?: string;
+  class?: string;
 }
 
-const { size = 38, variant = 'dark' } = Astro.props;
-const bodyColor = variant === 'light' ? '#F8FAF9' : '#1B2E40';
-const badgeBg = variant === 'light' ? 'rgba(255, 255, 255, 0.14)' : '#EAF4F3';
-const wingStroke = variant === 'light' ? '#2C7A7B' : '#2C7A7B';
+const {
+  kind = 'emblem',
+  size = 38,
+  alt = '',
+  class: className = '',
+} = Astro.props;
+
+const srcMap: Record<PenguinKind, string> = {
+  emblem: '/images/penguin-emblem.png',
+  profile: '/images/penguin-profile.png',
+  character: '/images/penguin-character.png',
+};
+
+const src = srcMap[kind];
+const isDecorative = alt === '';
 ---
 
-<svg
+<img
+  src={src}
   width={size}
   height={size}
-  viewBox="0 0 48 48"
-  fill="none"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
-  class="penguin-logo-mark"
->
-  <rect width="48" height="48" rx="14" fill={badgeBg} />
-  <!-- Penguin silhouette -->
-  <path
-    d="M24 9C16.8 9 12.2 15.2 12.2 24.4C12.2 31.8 15.9 37.8 24 37.8C32.1 37.8 35.8 31.8 35.8 24.4C35.8 15.2 31.2 9 24 9Z"
-    fill={bodyColor}
-  />
-  <!-- Gentle teal scarf / collar accent -->
-  <path
-    d="M15.8 24.8C18.2 26.8 21.1 27.6 24 27.6C26.9 27.6 29.8 26.8 32.2 24.8"
-    stroke={wingStroke}
-    stroke-width="2.2"
-    stroke-linecap="round"
-  />
-  <!-- Belly -->
-  <path
-    d="M24 12.4C19.3 12.4 16.5 16.4 16.5 22.8C16.5 29.4 19.3 35.2 24 35.2C28.7 35.2 31.5 29.4 31.5 22.8C31.5 16.4 28.7 12.4 24 12.4Z"
-    fill="#FFFFFF"
-  />
-  <!-- Eyes -->
-  <circle cx="20.6" cy="18.2" r="1.5" fill="#1B2E40" />
-  <circle cx="27.4" cy="18.2" r="1.5" fill="#1B2E40" />
-  <!-- Beak -->
-  <path d="M21.4 20.9H26.6L24 24.8L21.4 20.9Z" fill="#DF9248" />
-  <!-- Feet -->
-  <path d="M18.2 38.4C19.5 36.8 21.8 36.9 22.6 38.6H18.2V38.4Z" fill="#DF9248" />
-  <path d="M25.4 38.6C26.2 36.9 28.5 36.8 29.8 38.4V38.6H25.4Z" fill="#DF9248" />
-</svg>
+  alt={alt}
+  aria-hidden={isDecorative ? 'true' : undefined}
+  decoding="async"
+  class:list={['penguin-logo-mark', className]}
+/>
+
+<style>
+  .penguin-logo-mark {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 22%;
+    object-fit: cover;
+  }
+</style>

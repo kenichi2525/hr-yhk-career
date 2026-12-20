@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PenguinLogo from '../components/PenguinLogo.astro';
 ---
 
 <BaseLayout title="ページが見つかりません" noindex={true}>
   <section class="section not-found-section">
     <div class="container container--narrow not-found">
+      <PenguinLogo kind="character" size={88} class="not-found__penguin" />
       <p class="eyebrow">404 Not Found</p>
       <h1 class="section-title">お探しのページが見つかりませんでした</h1>
       <p class="not-found__desc">
@@ -28,6 +30,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <style>
   .not-found-section {
     padding-block: 88px 104px;
+  }
+
+  .not-found :global(.not-found__penguin) {
+    margin-bottom: 20px;
   }
 
   .not-found__desc {

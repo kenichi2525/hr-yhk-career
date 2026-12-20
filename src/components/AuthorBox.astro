@@ -1,12 +1,16 @@
 ---
+import PenguinLogo from './PenguinLogo.astro';
 import { AUTHOR } from '../config/site';
 ---
 
 <aside class="author-box" aria-label="運営者プロフィール">
   <div class="author-box__head">
-    <p class="author-box__label">OPERATOR / AUTHOR</p>
-    <p class="author-box__name">{AUTHOR.name}</p>
-    <p class="author-box__role">{AUTHOR.role}</p>
+    <PenguinLogo kind="profile" size={64} />
+    <div class="author-box__meta">
+      <p class="author-box__label">OPERATOR / AUTHOR</p>
+      <p class="author-box__name">{AUTHOR.name}</p>
+      <p class="author-box__role">{AUTHOR.role}</p>
+    </div>
   </div>
   <p class="author-box__bio">{AUTHOR.bio}</p>
   <div class="author-box__links">
@@ -34,7 +38,14 @@ import { AUTHOR } from '../config/site';
   }
 
   .author-box__head {
-    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+  }
+
+  .author-box__meta {
+    min-width: 0;
   }
 
   .author-box__label {

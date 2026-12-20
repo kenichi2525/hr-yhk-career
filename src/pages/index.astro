@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PenguinLogo from '../components/PenguinLogo.astro';
 import QuickContactForm from '../components/QuickContactForm.astro';
 import { AUTHOR, SITE_NAME } from '../config/site';
 import { buildWebSiteGraph } from '../utils/jsonld';
@@ -243,12 +244,17 @@ const styles = [
   <section class="section section--surface" id="operator">
     <div class="container container--narrow">
       <div class="operator-box">
-        <p class="eyebrow">Operator</p>
-        <h2 class="operator-box__name">{AUTHOR.name}</h2>
-        <p class="operator-box__role">国家資格キャリアコンサルタント ／ 採用ペンギン代表</p>
-        <p class="operator-box__bio">
-          看護師の人材紹介や2020年から続く医療職キャリア支援を通じて、10年以上一次情報に向き合ってきました。医療職側と企業側の両軸から、選ばれ定着する採用土台を伴走設計しています。
-        </p>
+        <div class="operator-box__layout">
+          <PenguinLogo kind="profile" size={76} class="operator-box__penguin" />
+          <div class="operator-box__content">
+            <p class="eyebrow">Operator</p>
+            <h2 class="operator-box__name">{AUTHOR.name}</h2>
+            <p class="operator-box__role">国家資格キャリアコンサルタント ／ 採用ペンギン代表</p>
+            <p class="operator-box__bio">
+              看護師の人材紹介や2020年から続く医療職キャリア支援を通じて、10年以上一次情報に向き合ってきました。医療職側と企業側の両軸から、選ばれ定着する採用土台を伴走設計しています。
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -258,7 +264,13 @@ const styles = [
     <div class="container">
       <div class="contact-band">
         <div class="contact-band__left">
-          <p class="eyebrow">Contact</p>
+          <div class="contact-band__intro">
+            <PenguinLogo kind="character" size={60} />
+            <div>
+              <p class="eyebrow">Contact</p>
+              <p class="contact-band__kicker">壁打ち・ご相談窓口</p>
+            </div>
+          </div>
           <h2 class="section-title">
             まずは壁打ちから、<br />お気軽にご相談ください。
           </h2>
@@ -700,6 +712,25 @@ const styles = [
     }
   }
 
+  .operator-box__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .operator-box__layout {
+      flex-direction: row;
+      gap: 28px;
+      align-items: flex-start;
+    }
+  }
+
+  .operator-box__content {
+    min-width: 0;
+  }
+
   .operator-box__name {
     margin: 0 0 6px;
     font-size: 1.5rem;
@@ -734,6 +765,24 @@ const styles = [
       grid-template-columns: 1fr 0.95fr;
       gap: 56px;
     }
+  }
+
+  .contact-band__intro {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .contact-band__intro .eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .contact-band__kicker {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
   }
 
   .contact-band__checks {

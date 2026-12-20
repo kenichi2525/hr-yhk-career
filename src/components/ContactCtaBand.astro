@@ -1,4 +1,5 @@
 ---
+import PenguinLogo from './PenguinLogo.astro';
 import { SITE_URL } from '../config/site';
 
 interface Props {
@@ -32,7 +33,13 @@ if (articleSlug && articleTitle) {
   <div class="container">
     <div class="cta-card">
       <div class="cta-card__content">
-        <p class="cta-card__eyebrow">Consultation</p>
+        <div class="cta-card__head">
+          <PenguinLogo kind="character" size={62} />
+          <div class="cta-card__head-text">
+            <p class="cta-card__eyebrow">Consultation</p>
+            <p class="cta-card__kicker">貴社の採用・定着を伴走サポート</p>
+          </div>
+        </div>
         <h2 class="cta-card__title">{heading}</h2>
         <p class="cta-card__desc">{description}</p>
         <ul class="cta-card__points">
@@ -92,14 +99,32 @@ if (articleSlug && articleTitle) {
     max-width: 640px;
   }
 
+  .cta-card__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .cta-card__head-text {
+    min-width: 0;
+  }
+
   .cta-card__eyebrow {
-    margin: 0 0 10px;
+    margin: 0 0 4px;
     font-family: var(--font-display);
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-teal-dark);
+  }
+
+  .cta-card__kicker {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
   }
 
   .cta-card__title {
