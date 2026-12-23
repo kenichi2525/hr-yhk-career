@@ -9,146 +9,132 @@ const jsonLd = buildWebSiteGraph([
   { name: '支援内容', url: `${SITE_URL}/services/` },
 ]);
 
-const styles = [
+const coreServices = [
   {
-    badge: 'STYLE 01',
-    title: '月額伴走アドバイザリー',
-    subtitle: '採用と定着の土台を継続的に整えるパートナー伴走',
-    desc: '定例ミーティングでの対話と、裏側でのAIを活用した設計・添削サポートを組み合わせ、母集団形成から90日オンボーディングまで一貫して伴走します。',
+    code: 'SERVICE 01',
+    role: 'つくる',
+    tone: 'teal',
+    title: '採用の土台・採用サイトをつくる',
+    desc: '「誰に、何を、どう伝えるか」という上流・採用ジャーニーを整え、候補者が安心して応募できる採用サイト・LPとして形にします。',
     points: [
-      '求人票（JD）・採用広報・スカウト文面の作成と継続改善',
-      'カジュアル面談台本・面接評価軸・オファー面談設計',
-      '入社後90日オンボーディングと受け入れ体制の整備',
-      'チャット・ドキュメントでの随時壁打ち＆AI活用支援',
+      '採用ターゲットと「選ばれる理由」の言語化・上流設計',
+      '求人票〜面談〜入社までの採用ジャーニー設計',
+      '採用サイト・職種別採用LPの構成・取材・ライティング・制作',
     ],
+    note: 'つくった言葉とページは、そのまま貴社の採用資産として社内に残ります。',
   },
   {
-    badge: 'STYLE 02',
-    title: '法人向け研修・ワークショップ・講演',
-    subtitle: '看護職との相互理解と採用リテラシーを組織に根づかせる',
-    desc: '受け入れ側のマネージャー・人事向け研修から、医療職メンバーのキャリア自律ワークショップまで、貴社の課題に合わせてオーダーメイドで実施します。',
+    code: 'SERVICE 02',
+    role: '動く',
+    tone: 'amber',
+    title: '採用の現場・面談を代行する',
+    desc: '人事や現場に人手が足りない時期に、貴社の採用チームの一員として実務を担いながら、再現できる型とノウハウを社内へ残します。',
     points: [
-      '医療職を受け入れるマネージャー・人事向けマネジメント研修',
-      '「臨床文化」と「事業・スタートアップ文化」のギャップ理解WS',
-      '看護職メンバー向けのキャリア自律・強み言語化ワークショップ',
-      '医療職採用・人的資本経営をテーマとした法人向け講演',
+      'スカウト運用・初期連絡などの応募者対応代行',
+      'カジュアル面談・一次面接の代行（評価コメント整理まで）',
+      '入社1・2・3ヶ月目の外部キャリア面談と組織フィードバック',
     ],
+    note: '最終的な合否判断・採用決定は貴社にお任せし、ずっと外注に依存しない運用を目指します。',
   },
 ];
 
-const positioningPillars = [
+const processSteps = [
   {
     num: '01',
-    title: '人材紹介・スカウトの「効き目」を高める',
-    desc: '人材紹介やダイレクトリクルーティングを否定するのではなく、それらを活かすための「求人票の解像度」と「選ばれる情報開示」を整えます。結果として、紹介経由・直接応募のどちらでもマッチした母集団に出会いやすくなります。',
+    phase: '知ってもらう',
+    sub: '母集団形成',
+    challenge:
+      '人材紹介に頼りきりで自社で出会えない／求人票やスカウト文がテンプレート通りで反応が出ない',
+    support:
+      '採用ターゲットと訴求の整理、求人票の見直し、スカウト文面の作成・運用代行',
+    asset: '自社で書ける求人票・スカウトの型',
   },
   {
     num: '02',
-    title: '医療職側と企業側の「両軸」を知る翻訳力',
-    desc: '看護師の人材紹介の経験と、2020年から続ける看護職向けキャリア支援の一次情報、さらに事業企画・マーケティング視点を掛け合わせ、「事業の言葉」と「医療職の本音」を丁寧につなぎます。',
+    phase: '応募・面談へ進む',
+    sub: 'エントリー',
+    challenge:
+      '情報不足や不安から応募前に離脱される／現場のリアルが伝わらず返信遅れで他社・他院へ流れる',
+    support:
+      '医療職目線での採用サイト・職種別LPの企画制作、応募導線設計、初期連絡・日程調整代行',
+    asset: '候補者の不安を先回り解消する採用サイト',
   },
   {
     num: '03',
-    title: '表は握手と体温、裏はAIでスピード実装',
-    desc: '表面的な条件合わせではなく「採用を通じて何を成したいのか」を語り合う体温のある対話を大切にしながら、裏側ではAIを徹底駆使して調査・たたき台作成・構造化を高速化し、実務負荷を最小限にします。',
+    phase: '面談・面接',
+    sub: '選考・相互理解',
+    challenge:
+      '人事や現場に時間がなく面談・一次面接が回らない／臨床経験から適性を見極められず評価がバラつく',
+    support:
+      'カジュアル面談・一次面接の代行（評価コメント整理）、面接台本・評価軸の整備',
+    asset: '属人化しない面接台本・評価基準',
+  },
+  {
+    num: '04',
+    phase: '内定・承諾',
+    sub: '意思決定',
+    challenge:
+      '条件面（給与・働き方）の伝え方で迷われる／引き止めや最後の懸念を解消できず辞退される',
+    support:
+      'オファー面談の構成設計・伝え方の壁打ち、内定〜入社前のフォロー連絡代行',
+    asset: '承諾率を高めるオファー・フォロー手順',
+  },
+  {
+    num: '05',
+    phase: '入社・定着',
+    sub: 'オンボーディング',
+    challenge:
+      '入社前のイメージと現場のギャップで早期離職が起きる／入社後の本音を丁寧に聞く時間がない',
+    support:
+      '外部キャリアコンサルタントとして入社1・2・3ヶ月目に各1回面談し、改善示唆を組織へフィードバック',
+    asset: '受け入れ改善と次の採用に効く一次情報',
   },
 ];
 
-const domains = [
-  {
-    code: '01',
-    title: '医療職の採用戦略・求人設計',
-    lead: '「事業が求める人物像」と「看護職が選びたい仕事」の重なりを言語化し、マッチした母集団形成の軸をつくります。',
-    items: [
-      '必要な臨床経験・資格要件（看護師・保健師・助産師等）の棚卸しと緩和余地の整理',
-      'ヘルステックならではの事業価値（社会貢献・成長・働き方）の言語化',
-      '応募前の不安を先回りして解消する求人票（JD）のリライト・構造化',
-    ],
-  },
-  {
-    code: '02',
-    title: 'スカウト・採用広報の改善',
-    lead: '企業への転職に慎重な潜在層にも届く、誠実で具体性の高いメッセージを作ります。',
-    items: [
-      '「なぜあなたに声をかけたか」が伝わる個別スカウト文面テンプレート設計',
-      '採用ページ・note・社員インタビューの構成設計および医療職目線での監修',
-      '比較検討時に候補者が確認するポイントを踏まえた情報開示の最適化',
-    ],
-  },
-  {
-    code: '03',
-    title: '選考プロセス・面接設計',
-    lead: 'ビジネス経験の少ない医療職候補者を適切に見極め、腹落ち感を持って惹きつけます。',
-    items: [
-      'カジュアル面談の進行台本・医療職特有の質問への回答ガイド整備',
-      '臨床経験から「汎用ポータブルスキル」を見極める面接質問集の作成',
-      'オファー面談〜承諾までの懸念解消フォロー設計',
-    ],
-  },
-  {
-    code: '04',
-    title: 'オンボーディング・定着支援',
-    lead: '入社後「3ヶ月の壁」による早期離職を防ぎ、個人のウェルビーイングと戦力化を両立します。',
-    items: [
-      '臨床文化とビジネス文化のギャップを踏まえた初期90日オンボーディング設計',
-      '医療職メンバーを受け入れるマネージャー・周囲社員向けのマネジメント整理',
-      '0か100ではない柔軟なキャリアパス提示と1on1運用設計',
-    ],
-  },
-];
-
-const steps = [
+const workSteps = [
   {
     step: 'STEP 01',
-    title: '壁打ち・現状の対話',
-    desc: '採用を通じて成したいことや、現在の求人・母集団形成・定着の課題を、握手をするような丁寧な対話で整理します。',
+    title: '現状の壁打ち',
+    desc: '①〜⑤のどこで詰まっているか、どこに人手が足りないかを対話で特定します。',
   },
   {
     step: 'STEP 02',
-    title: '課題診断・方針のご提案',
-    desc: '看護職の一次情報と事業企画視点をもとに、貴社のフェーズに合った関わり方（月額伴走・研修等）をご提案します。',
+    title: '必要な工程だけ設計',
+    desc: '上流・採用サイトづくりから入るか、面談代行から入るかを貴社のフェーズに合わせてご提案します。',
   },
   {
     step: 'STEP 03',
-    title: 'AI活用×対話で実装伴走',
-    desc: '定例MTGで方向性をすり合わせつつ、裏側ではAIも駆使して求人票・スカウト・面接・オンボーディング資産を形にします。',
-  },
-  {
-    step: 'STEP 04',
-    title: '検証・社内への自走定着',
-    desc: '応募・通過・承諾・定着の変化を確認しながら微調整を重ね、貴社社内に再現可能な採用・受け入れ文化を残します。',
+    title: '実行・社内へのノウハウ還元',
+    desc: '制作・面談代行・入社後1〜3ヶ月面談を回しながら、社内に型と知見を残し内製化へつなげます。',
   },
 ];
 
 const faqs = [
   {
-    q: '人材紹介（候補者の紹介・送客）と併用できますか？',
-    a: 'はい、もちろんです。採用ペンギンは人材紹介（送客）を行いませんが、人材紹介と対立するものではありません。自社で「看護職に選ばれる求人設計・情報開示・面接体験・受け入れ体制」を整えることで、人材紹介経由でもスカウト経由でもマッチング精度と定着率が大きく向上します。',
+    q: '人材紹介会社と併用できますか？',
+    a: 'はい、併用を前提としています。採用ペンギンは候補者の送客を行う人材紹介ではなく、自社にノウハウが溜まり内製化へ近づく採用をご支援します。貴社自身の言葉・採用サイト・面接の型が整うことで、紹介経由と直接応募のどちらでもマッチ度が高まります。',
   },
   {
-    q: '主な対象職種や企業規模を教えてください。',
-    a: '主にヘルステック企業・医療系スタートアップにおいて、看護師・保健師・助産師（看護職）を中心とした医療職を「事業人材」として採用したい企業様をご支援しています。なお、医療職のキャリアインサイトに基づく考え方は一般企業の産業保健師採用や医療機関にも共通するため、状況に応じてご相談を承っています。',
+    q: '一部の工程だけ（例：採用サイト制作だけ、面談代行だけ）でも相談できますか？',
+    a: 'はい、可能です。①〜⑤のすべてを一括で進める必要はありません。「まずは採用サイトだけ整えたい」「人手が足りない間だけ一次面接・面談を代行してほしい」といったように、今の課題に直結する工程から小さく始めていただけます。',
   },
   {
-    q: 'まだ採用要件が固まっていない段階でも相談できますか？',
-    a: 'はい、可能です。「そもそも今、常勤の看護職を採用すべきか／業務委託や複業など0か100ではない関わり方から始めるべきか」といった要件整理の段階から壁打ちにお応えしています。',
+    q: '一次面接を代行してもらう場合、合否は誰が決めますか？',
+    a: '最終的な合否判断と採用決定は、すべて貴社にお任せします。カジュアル面談・一次面接を実施したうえで、候補者の強み・懸念点・志向性・臨床経験の見立てなどを評価コメントとして整理してお渡しし、貴社が自信を持って判断できるよう支えます。',
   },
   {
-    q: '費用や契約期間はどのように決まりますか？',
-    a: '貴社の現在のフェーズやご要望範囲（月額伴走アドバイザリーか、研修・ワークショップ単発か等）によって最適な進め方が異なるため、まずは壁打ちで現状をお伺いした上で個別にお見積もりをご提示しています。無理なご提案はいたしませんのでご安心ください。',
-  },
-  {
-    q: '「裏でAIを徹底駆使する」とは具体的にどのような支援ですか？',
-    a: '求人票の論点整理、ターゲット医療職のインサイト調査、スカウト文面やカジュアル面談台本のバリエーション作成などをAIで高速化・構造化します。その分、人間にしかできない「経営や事業への腹落ち」「候補者への誠実な対話」に時間と熱量を集中できるのが特徴です。',
+    q: '入社1・2・3ヶ月目の外部面談では、どんな内容をフィードバックしてもらえますか？',
+    a: '国家資格キャリアコンサルタントとして守秘義務に配慮し、ご本人の同意を得た範囲・個人を特定しない傾向として、受け入れ体制や業務理解のつまずき、入社前イメージとのギャップなどの改善示唆を組織へ共有します。その一次情報を、そのまま①〜③（求人票・採用サイト・面接）の改善へ活かすことで、早期離職の予防と採用精度の向上につなげます。',
   },
 ];
 ---
 
 <BaseLayout
   title="支援内容・進め方"
-  description="採用ペンギンの法人向け支援内容。看護師・保健師・助産師を中心とした医療職の母集団形成から定着まで、人材紹介と併用できる採用の土台を月額伴走アドバイザリー・法人研修でご支援します。"
+  description="人材紹介だけに頼りきらず、自社にノウハウが溜まり内製化されていく医療職採用をご支援。採用の土台・採用サイトづくりと、面談・一次面接・入社後1〜3ヶ月面談の現場代行を、採用プロセス別（5ステップ）でご案内します。"
   jsonLd={jsonLd}
 >
+  <!-- 1. ページヘッダー（ファーストビュー） -->
   <section class="page-header">
     <div class="container">
       <ol class="breadcrumb" aria-label="パンくずリスト">
@@ -157,91 +143,42 @@ const faqs = [
         <li aria-current="page">支援内容</li>
       </ol>
       <p class="eyebrow">Services</p>
-      <h1 class="page-header__title">看護職を中心とした医療職の<br />採用・定着土台を伴走設計</h1>
-      <p class="page-header__lead">
-        「個人のウェルビーイング → 企業の経営 → 社会全体」という循環を大切に、ヘルステック・医療系スタートアップが「マッチした母集団」と出会い、健やかに定着するための採用基盤を一緒に築きます。
+      <h1 class="page-header__title">
+        人材紹介だけに頼りきらない、<br class="br-pc" />自社にノウハウが溜まる採用へ。
+      </h1>
+      <p class="page-header__lead services-hero__lead">
+        看護職を中心とした医療職採用において、母集団形成から応募・面接・承諾・入社後の定着まで。外注し続けるのではなく、貴社の中に仕組みと知見が残る「内製化」を見据えて伴走します。
       </p>
     </div>
   </section>
 
-  <!-- 2つの関わり方 -->
+  <!-- 2. できることは大きく2つだけ -->
   <section class="section section--white">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Engagement Styles</p>
-        <h2 class="section-title">2つの関わり方</h2>
+        <p class="eyebrow">Core Services</p>
+        <h2 class="section-title">できることは、大きく2つだけです。</h2>
         <p class="section-lead">
-          貴社の課題やフェーズに合わせ、継続的な採用基盤づくりに伴走する「月額伴走アドバイザリー」と、組織の受け入れ力・理解を深める「法人向け研修・ワークショップ・講演」をご用意しています。
+          採用の「つくる」と「動く」に絞り、必要な方だけ・両方セットでもご相談いただけます。
         </p>
       </div>
 
-      <div class="styles-grid">
+      <div class="services-grid">
         {
-          styles.map((style) => (
-            <article class="style-card">
-              <span class="style-card__badge">{style.badge}</span>
-              <h3 class="style-card__title">{style.title}</h3>
-              <p class="style-card__sub">{style.subtitle}</p>
-              <p class="style-card__desc">{style.desc}</p>
-              <ul class="style-card__list">
-                {style.points.map((pt) => (
-                  <li>{pt}</li>
-                ))}
-              </ul>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 採用ペンギンの立ち位置 -->
-  <section class="section section--surface">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Positioning</p>
-        <h2 class="section-title">人材紹介・スカウトとも併用できる「土台」づくり</h2>
-        <p class="section-lead">
-          誰かとの対立ではなく、今お使いの採用チャネルの成果を底上げするパートナーとして伴走します。
-        </p>
-      </div>
-
-      <div class="pillars-grid">
-        {
-          positioningPillars.map((pillar) => (
-            <article class="pillar-card">
-              <span class="pillar-card__num">{pillar.num}</span>
-              <h3 class="pillar-card__title">{pillar.title}</h3>
-              <p class="pillar-card__desc">{pillar.desc}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 4つの支援領域 -->
-  <section class="section section--white">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Support Domains</p>
-        <h2 class="section-title">4つの支援領域</h2>
-      </div>
-
-      <div class="domain-rows">
-        {
-          domains.map((domain) => (
-            <article class="domain-row">
-              <div class="domain-row__left">
-                <span class="domain-row__code">DOMAIN {domain.code}</span>
-                <h3 class="domain-row__title">{domain.title}</h3>
-                <p class="domain-row__lead">{domain.lead}</p>
+          coreServices.map((service) => (
+            <article class={`service-card service-card--${service.tone}`}>
+              <div class="service-card__top">
+                <span class="service-card__code">{service.code}</span>
+                <span class="service-card__role">{service.role}</span>
               </div>
-              <ul class="domain-row__list">
-                {domain.items.map((item) => (
-                  <li>{item}</li>
+              <h3 class="service-card__title">{service.title}</h3>
+              <p class="service-card__desc">{service.desc}</p>
+              <ul class="service-card__list">
+                {service.points.map((point) => (
+                  <li>{point}</li>
                 ))}
               </ul>
+              <p class="service-card__note">{service.note}</p>
             </article>
           ))
         }
@@ -249,30 +186,140 @@ const faqs = [
     </div>
   </section>
 
-  <!-- ご支援の進め方 -->
+  <!-- 3. 採用プロセス別の支援マップ（MECE・5ステップ＋循環） -->
   <section class="section section--surface">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Process</p>
-        <h2 class="section-title">ご支援の進め方</h2>
+        <p class="eyebrow">Hiring Process Map</p>
+        <h2 class="section-title">採用プロセスごとに、必要なところだけ。</h2>
+        <p class="section-lead">
+          母集団形成から入社・定着までの5つの工程で、「今どこが詰まっているか」を見ながら支援を組み立てます。
+        </p>
       </div>
 
-      <div class="steps-grid">
+      <div class="process-map">
         {
-          steps.map((s) => (
-            <div class="step-item">
-              <span class="step-item__label">{s.step}</span>
-              <h3 class="step-item__title">{s.title}</h3>
-              <p class="step-item__desc">{s.desc}</p>
+          processSteps.map((step, index) => (
+            <div class="process-step-wrap">
+              <article class="process-card">
+                <header class="process-card__head">
+                  <span class="process-card__num" aria-hidden="true">{step.num}</span>
+                  <div class="process-card__heading">
+                    <h3 class="process-card__title">
+                      <span class="sr-only">ステップ{step.num}：</span>
+                      {step.phase}
+                    </h3>
+                    <span class="process-card__sub">{step.sub}</span>
+                  </div>
+                </header>
+
+                <div class="process-card__cols">
+                  <div class="process-col process-col--challenge">
+                    <p class="process-col__label">よくある課題</p>
+                    <p class="process-col__text">{step.challenge}</p>
+                  </div>
+
+                  <div class="process-col process-col--support">
+                    <p class="process-col__label">手伝えること</p>
+                    <p class="process-col__text">{step.support}</p>
+                  </div>
+
+                  <div class="process-col process-col--asset">
+                    <p class="process-col__label">自社に残るノウハウ</p>
+                    <p class="process-col__text process-col__text--asset">{step.asset}</p>
+                  </div>
+                </div>
+              </article>
+
+              {index < processSteps.length - 1 && (
+                <div class="process-connector" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 3v13m0 0-4.5-4.5M10 16l4.5-4.5"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              )}
             </div>
           ))
         }
       </div>
+
+      <!-- 循環コールアウト -->
+      <aside class="loop-callout" aria-label="入社後の声を次の採用改善へ還流させる仕組み">
+        <div class="loop-callout__badge">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M16.5 10a6.5 6.5 0 0 1-11.2 4.5M3.5 10a6.5 6.5 0 0 1 11.2-4.5m0 0V2.5m0 3h-3M5.3 14.5v3m0-3h3"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>内製化を加速する循環</span>
+        </div>
+
+        <h3 class="loop-callout__title">
+          ⑤のリアルな声が、①〜③の採用力を育てます。
+        </h3>
+
+        <div class="loop-flow" role="list" aria-label="フィードバック循環の流れ">
+          <div class="loop-flow__node" role="listitem">
+            <span class="loop-flow__tag">05</span>
+            <p class="loop-flow__text">入社1〜3ヶ月目の<br />外部キャリア面談</p>
+          </div>
+
+          <span class="loop-flow__arrow" aria-hidden="true">→</span>
+
+          <div class="loop-flow__node" role="listitem">
+            <span class="loop-flow__tag loop-flow__tag--amber">還元</span>
+            <p class="loop-flow__text">守秘義務・同意に配慮した<br />組織フィードバック</p>
+          </div>
+
+          <span class="loop-flow__arrow" aria-hidden="true">→</span>
+
+          <div class="loop-flow__node loop-flow__node--accent" role="listitem">
+            <span class="loop-flow__tag loop-flow__tag--teal">01〜03</span>
+            <p class="loop-flow__text">求人票・採用サイト・<br />面接の言葉へ反映</p>
+          </div>
+        </div>
+
+        <p class="loop-callout__desc">
+          ⑤の面談で得た声は、<strong>守秘義務と本人の同意に配慮したうえで組織へフィードバックし、そのまま①〜③（求人票・採用サイト・面接）の改善へ還元</strong>します。この循環を重ねることで、人材紹介だけに依存しない採用力が貴社の中に育ちます。
+        </p>
+      </aside>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- 4. ご支援の進め方（3ステップ） -->
   <section class="section section--white">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How We Work</p>
+        <h2 class="section-title">ご支援の進め方</h2>
+      </div>
+
+      <div class="work-grid">
+        {
+          workSteps.map((item) => (
+            <article class="work-card">
+              <span class="work-card__step">{item.step}</span>
+              <h3 class="work-card__title">{item.title}</h3>
+              <p class="work-card__desc">{item.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ（4問） -->
+  <section class="section section--surface">
     <div class="container container--narrow">
       <div class="section-head">
         <p class="eyebrow">FAQ</p>
@@ -283,7 +330,10 @@ const faqs = [
         {
           faqs.map((item) => (
             <details class="faq-item">
-              <summary class="faq-item__q">{item.q}</summary>
+              <summary class="faq-item__q">
+                <span class="faq-item__q-text">{item.q}</span>
+                <span class="faq-item__icon" aria-hidden="true" />
+              </summary>
               <p class="faq-item__a">{item.a}</p>
             </details>
           ))
@@ -292,242 +342,494 @@ const faqs = [
     </div>
   </section>
 
+  <!-- 6. 下部CTA -->
   <ContactCtaBand
     ctaLocation="services_bottom_cta"
-    heading="貴社の採用フェーズに合わせた関わり方を、壁打ちから一緒に整理します"
+    heading="①〜⑤のどこから手をつけるか、まずは壁打ちで一緒に整理しませんか？"
+    description="人材紹介に頼りきらず、自社にノウハウが溜まり内製化されていく採用に向けて。採用の土台・採用サイトづくりから、面談代行・入社後1〜3ヶ月面談まで、今のフェーズに合う進め方を初期の現状整理から一緒に考えます。"
   />
 </BaseLayout>
 
 <style>
-  .section-head {
-    margin-bottom: 44px;
+  .br-pc {
+    display: none;
   }
 
-  .styles-grid {
+  @media (min-width: 768px) {
+    .br-pc {
+      display: inline;
+    }
+  }
+
+  .services-hero__lead {
+    max-width: 720px;
+  }
+
+  .section-head {
+    max-width: 720px;
+    margin-bottom: 48px;
+  }
+
+  /* Section 2: Core Services (2 Columns) */
+  .services-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  @media (min-width: 820px) {
-    .styles-grid {
+  @media (min-width: 860px) {
+    .services-grid {
       grid-template-columns: 1fr 1fr;
+      gap: 32px;
     }
   }
 
-  .style-card {
-    padding: 36px 32px;
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 36px 28px;
     background-color: var(--color-bg);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
+    min-width: 0;
   }
 
-  .style-card__badge {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 4px 12px;
+  @media (min-width: 768px) {
+    .service-card {
+      padding: 44px 40px;
+    }
+  }
+
+  .service-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .service-card__code {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
     border-radius: var(--radius-pill);
-    background-color: var(--color-amber-soft);
-    color: var(--color-amber-dark);
     font-family: var(--font-display);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.08em;
   }
 
-  .style-card__title {
-    margin: 0 0 8px;
-    font-size: 1.35rem;
-    font-weight: 900;
-    color: var(--color-text);
-  }
-
-  .style-card__sub {
-    margin: 0 0 14px;
-    font-size: 0.875rem;
-    font-weight: 700;
+  .service-card--teal .service-card__code {
+    background-color: var(--color-teal-soft);
     color: var(--color-teal-dark);
   }
 
-  .style-card__desc {
-    margin: 0 0 22px;
+  .service-card--amber .service-card__code {
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber-dark);
+  }
+
+  .service-card__role {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--color-text-subtle);
+  }
+
+  .service-card__title {
+    margin: 0 0 14px;
+    font-size: clamp(1.3rem, 2.2vw, 1.5rem);
+    font-weight: 900;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .service-card__desc {
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  .service-card__list {
+    margin: 0 0 28px;
+    padding: 0 0 0 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  .service-card__list li {
+    margin-bottom: 10px;
+  }
+
+  .service-card__list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .service-card--teal .service-card__list li::marker {
+    color: var(--color-teal);
+  }
+
+  .service-card--amber .service-card__list li::marker {
+    color: var(--color-amber-dark);
+  }
+
+  .service-card__note {
+    margin: auto 0 0;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--color-text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .service-card--teal .service-card__note {
+    border-left: 3px solid var(--color-teal);
+  }
+
+  .service-card--amber .service-card__note {
+    border-left: 3px solid var(--color-amber);
+  }
+
+  /* Section 3: Hiring Process Map (5 Steps + Loop) */
+  .process-map {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .process-step-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .process-card {
+    padding: 28px 22px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .process-card {
+      padding: 32px 36px;
+    }
+  }
+
+  .process-card__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .process-card__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-navy);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .process-card__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    min-width: 0;
+  }
+
+  .process-card__title {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.32rem);
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+
+  .process-card__sub {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-subtle);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .process-card__cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 860px) {
+    .process-card__cols {
+      grid-template-columns: 1fr 1.15fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+  }
+
+  .process-col {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    min-width: 0;
+  }
+
+  .process-col--challenge {
+    background-color: var(--color-bg);
+  }
+
+  .process-col--support {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .process-col--asset {
+    background-color: var(--color-teal-soft);
+    border: 1px solid var(--color-teal-border);
+  }
+
+  .process-col__label {
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .process-col--challenge .process-col__label {
+    color: var(--color-text-subtle);
+  }
+
+  .process-col--support .process-col__label {
+    color: var(--color-text);
+  }
+
+  .process-col--asset .process-col__label {
+    color: var(--color-teal-dark);
+  }
+
+  .process-col__text {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.78;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .process-col--challenge .process-col__text {
+    color: var(--color-text-muted);
+  }
+
+  .process-col__text--asset {
+    font-weight: 800;
+    color: var(--color-teal-dark);
+  }
+
+  .process-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    color: var(--color-border-strong);
+  }
+
+  /* Loop Callout */
+  .loop-callout {
+    margin-top: 36px;
+    padding: 36px 26px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-navy);
+    color: #ffffff;
+  }
+
+  @media (min-width: 768px) {
+    .loop-callout {
+      padding: 44px 48px;
+    }
+  }
+
+  .loop-callout__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .loop-callout__title {
+    margin: 0 0 28px;
+    font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+    font-weight: 900;
+    line-height: 1.42;
+    color: #ffffff;
+  }
+
+  .loop-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  @media (min-width: 820px) {
+    .loop-flow {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+
+  .loop-flow__node {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    min-width: 0;
+  }
+
+  .loop-flow__node--accent {
+    background-color: rgba(44, 122, 123, 0.34);
+    border-color: rgba(197, 222, 220, 0.45);
+  }
+
+  .loop-flow__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .loop-flow__tag--amber {
+    background-color: var(--color-amber);
+    color: #1b2e40;
+  }
+
+  .loop-flow__tag--teal {
+    background-color: var(--color-teal-soft);
+    color: var(--color-teal-dark);
+  }
+
+  .loop-flow__text {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #ffffff;
+  }
+
+  .loop-flow__arrow {
+    align-self: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.65);
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+
+  @media (min-width: 820px) {
+    .loop-flow__arrow {
+      transform: none;
+    }
+  }
+
+  .loop-callout__desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.88;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 820px;
+  }
+
+  .loop-callout__desc strong {
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  /* Section 4: How We Work (3 Steps) */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 820px) {
+    .work-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+  }
+
+  .work-card {
+    padding: 34px 30px;
+    background-color: var(--color-bg);
+    border-radius: var(--radius-lg);
+    min-width: 0;
+  }
+
+  .work-card__step {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-teal-dark);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .work-card__title {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .work-card__desc {
+    margin: 0;
     font-size: 0.92rem;
     line-height: 1.85;
     color: var(--color-text-muted);
   }
 
-  .style-card__list {
-    margin: 0;
-    padding: 0 0 0 1.25rem;
-    font-size: 0.9rem;
-    line-height: 1.85;
-    color: var(--color-text);
-  }
-
-  .style-card__list li {
-    margin-bottom: 6px;
-  }
-
-  .style-card__list li::marker {
-    color: var(--color-teal);
-  }
-
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  @media (min-width: 820px) {
-    .pillars-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .pillar-card {
-    padding: 34px 28px;
-    background-color: #ffffff;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .pillar-card__num {
-    display: inline-block;
-    margin-bottom: 12px;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: var(--color-amber-dark);
-    letter-spacing: 0.08em;
-  }
-
-  .pillar-card__title {
-    margin: 0 0 12px;
-    font-size: 1.1rem;
-    font-weight: 800;
-    line-height: 1.48;
-    color: var(--color-text);
-  }
-
-  .pillar-card__desc {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.85;
-    color: var(--color-text-muted);
-  }
-
-  .domain-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .domain-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px 44px;
-    padding: 36px 30px;
-    background-color: var(--color-bg);
-    border-radius: var(--radius-md);
-  }
-
-  @media (min-width: 820px) {
-    .domain-row {
-      grid-template-columns: 0.44fr 0.56fr;
-      align-items: start;
-      gap: 48px;
-      padding: 40px 44px;
-    }
-  }
-
-  .domain-row__code {
-    display: inline-block;
-    margin-bottom: 10px;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-teal-soft);
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--color-teal-dark);
-  }
-
-  .domain-row__title {
-    margin: 0 0 12px;
-    font-size: 1.3125rem;
-    font-weight: 900;
-    color: var(--color-text);
-  }
-
-  .domain-row__lead {
-    margin: 0;
-    font-size: 0.90625rem;
-    line-height: 1.8;
-    color: var(--color-text-muted);
-  }
-
-  .domain-row__list {
-    margin: 0;
-    padding-left: 1.25rem;
-    color: var(--color-text);
-    font-size: 0.9375rem;
-    line-height: 1.9;
-  }
-
-  .domain-row__list li {
-    margin-bottom: 8px;
-  }
-
-  .domain-row__list li::marker {
-    color: var(--color-teal);
-  }
-
-  .steps-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  @media (min-width: 768px) {
-    .steps-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .step-item {
-    padding: 30px 26px;
-    background-color: #ffffff;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .step-item__label {
-    display: inline-block;
-    margin-bottom: 12px;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-teal-dark);
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #ffffff;
-  }
-
-  .step-item__title {
-    margin: 0 0 10px;
-    font-size: 1.02rem;
-    font-weight: 800;
-    color: var(--color-text);
-  }
-
-  .step-item__desc {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.8;
-    color: var(--color-text-muted);
-  }
-
+  /* Section 5: FAQ Accordion */
   .faq-list {
     display: flex;
     flex-direction: column;
@@ -535,29 +837,76 @@ const faqs = [
   }
 
   .faq-item {
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     border-radius: var(--radius-md);
-    padding: 24px 28px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
   }
 
   .faq-item__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
     cursor: pointer;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 800;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--color-text);
-    list-style-position: inside;
+    list-style: none;
+    transition: color var(--transition-fast);
+  }
+
+  .faq-item__q::-webkit-details-marker {
+    display: none;
   }
 
   .faq-item__q:hover {
     color: var(--color-teal-dark);
   }
 
+  .faq-item__q-text {
+    min-width: 0;
+  }
+
+  .faq-item__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--color-surface-subtle);
+  }
+
+  .faq-item__icon::before,
+  .faq-item__icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-teal-dark);
+    transform: translate(-50%, -50%);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .faq-item__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .faq-item[open] .faq-item__icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0;
+  }
+
   .faq-item__a {
-    margin: 14px 0 0;
-    padding-top: 12px;
+    margin: 0;
+    padding: 0 26px 24px;
     font-size: 0.92rem;
-    line-height: 1.85;
+    line-height: 1.88;
     color: var(--color-text-muted);
   }
 </style>
