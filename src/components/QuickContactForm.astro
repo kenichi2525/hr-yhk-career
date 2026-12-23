@@ -108,6 +108,17 @@ const {
       <select id={`${formId}-category`} name="inquiryCategory" class="qf-input qf-select">
         {INQUIRY_CATEGORIES.map((cat) => <option value={cat}>{cat}</option>)}
       </select>
+      <div class="qf-other-wrap" data-quick-other-wrap hidden>
+        <input
+          type="text"
+          id={`${formId}-category-other`}
+          name="inquiryCategoryOther"
+          class="qf-input"
+          maxlength="100"
+          placeholder="その他のご相談テーマをご記入ください（任意）"
+          aria-label="その他のご相談テーマ"
+        />
+      </div>
     </div>
 
     <div class="qf-row qf-row--textarea">
@@ -173,7 +184,26 @@ const {
       var successBox = wrap ? wrap.querySelector('[data-quick-success]') : null;
       var errorBox = form.querySelector('[data-quick-error]');
       var submitBtn = form.querySelector('[data-quick-submit]');
+      var categorySelect = form.querySelector('[name="inquiryCategory"]');
+      var otherWrap = form.querySelector('[data-quick-other-wrap]');
+      var otherInput = form.querySelector('[name="inquiryCategoryOther"]');
       var isSubmitting = false;
+
+      if (categorySelect && otherWrap && otherInput) {
+        var syncQuickOther = function (shouldFocus) {
+          if (categorySelect.value === 'その他') {
+            otherWrap.hidden = false;
+            if (shouldFocus) otherInput.focus();
+          } else {
+            otherWrap.hidden = true;
+            otherInput.value = '';
+          }
+        };
+        categorySelect.addEventListener('change', function () {
+          syncQuickOther(true);
+        });
+        syncQuickOther(false);
+      }
 
       function showErr(msg) {
         if (!errorBox) return;
@@ -207,7 +237,13 @@ const {
         var company = companyEl ? companyEl.value.trim().slice(0, 150) : '';
         var name = nameEl ? nameEl.value.trim().slice(0, 100) : '';
         var email = emailEl ? emailEl.value.trim().slice(0, 254) : '';
-        var inquiryCategory = categoryEl ? String(categoryEl.value).trim().slice(0, 300) : '';
+        var rawCategory = categoryEl ? String(categoryEl.value).trim() : '';
+        var otherText = otherInput ? otherInput.value.trim().slice(0, 100) : '';
+        var inquiryCategory = (
+          rawCategory === 'その他' && otherText
+            ? 'その他（' + otherText + '）'
+            : rawCategory
+        ).slice(0, 300);
         var message = messageEl ? messageEl.value.trim().slice(0, 3000) : '';
         var websiteUrl = honeypotEl ? honeypotEl.value : '';
 
@@ -404,6 +440,10 @@ const {
 
   .qf-select {
     cursor: pointer;
+  }
+
+  .qf-other-wrap {
+    margin-top: 2px;
   }
 
   .qf-textarea {

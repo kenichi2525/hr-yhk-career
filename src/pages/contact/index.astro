@@ -84,6 +84,17 @@ const jsonLd = buildWebSiteGraph([
                 ))
               }
             </div>
+            <div id="other-topic-wrap" class="other-topic-wrap" hidden>
+              <input
+                type="text"
+                id="inquiry-category-other"
+                name="inquiryCategoryOther"
+                class="form-input"
+                maxlength="100"
+                placeholder="その他のご相談テーマをご記入ください（任意）"
+                aria-label="その他のご相談テーマ"
+              />
+            </div>
           </fieldset>
 
           <div class="form-row">
@@ -190,9 +201,6 @@ const jsonLd = buildWebSiteGraph([
             >
               無料で壁打ち・相談を送信する →
             </button>
-            <p class="form-note">
-              ※ 人材紹介の勧誘・営業電話は一切行いません。同一アドレスからの連続送信は10分間の制限があります。
-            </p>
           </div>
         </form>
       </div>
@@ -213,6 +221,26 @@ const jsonLd = buildWebSiteGraph([
     var counterEl = document.getElementById('message-counter');
 
     if (!form || !submitBtn) return;
+
+    var otherCheckbox = form.querySelector('input[name="inquiryCategory"][value="その他"]');
+    var otherTopicWrap = document.getElementById('other-topic-wrap');
+    var otherTopicInput = document.getElementById('inquiry-category-other');
+
+    if (otherCheckbox && otherTopicWrap && otherTopicInput) {
+      var syncOtherTopic = function (shouldFocus) {
+        if (otherCheckbox.checked) {
+          otherTopicWrap.hidden = false;
+          if (shouldFocus) otherTopicInput.focus();
+        } else {
+          otherTopicWrap.hidden = true;
+          otherTopicInput.value = '';
+        }
+      };
+      otherCheckbox.addEventListener('change', function () {
+        syncOtherTopic(true);
+      });
+      syncOtherTopic(false);
+    }
 
     function normalizeSourceUrl(rawFrom) {
       if (!rawFrom) return '';
@@ -341,9 +369,13 @@ const jsonLd = buildWebSiteGraph([
       var consentInput = form.querySelector('#privacy-consent');
       var honeypotInput = form.querySelector('#website_url');
 
+      var otherTopicText = otherTopicInput ? otherTopicInput.value.trim().slice(0, 100) : '';
       var selectedCategories = Array.prototype.slice
         .call(form.querySelectorAll('input[name="inquiryCategory"]:checked'))
         .map(function (el) {
+          if (el.value === 'その他' && otherTopicText) {
+            return 'その他（' + otherTopicText + '）';
+          }
           return el.value;
         });
 
@@ -602,6 +634,10 @@ const jsonLd = buildWebSiteGraph([
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  .other-topic-wrap {
+    margin-top: 12px;
   }
 
   .chip-item {

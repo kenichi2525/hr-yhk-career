@@ -51,12 +51,13 @@ export const ARTICLE_AUDIENCES = [
 export type ArticleAudience = (typeof ARTICLE_AUDIENCES)[number];
 
 export const INQUIRY_CATEGORIES = [
-  '看護職・医療職の母集団形成・採用戦略',
-  '求人票・スカウト・採用広報の改善',
-  '選考・面接・90日オンボーディング設計',
-  '月額伴走アドバイザリーのご相談',
-  '法人向け研修・ワークショップ・講演',
-  'まずは壁打ち相談したい',
+  '認知・採用広報',
+  '母集団形成・応募導線',
+  '面接・選考',
+  '内定・オファー',
+  '入社・定着',
+  '採用全体の相談・壁打ち',
+  'その他',
 ] as const;
 
 export const NAV_ITEMS = [
