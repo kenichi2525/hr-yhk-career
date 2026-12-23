@@ -14,77 +14,72 @@ const knowHowArticles = [...allArticles]
 
 const jsonLd = buildWebSiteGraph();
 
-const heroPills = [
-  'マッチした母集団形成',
-  '両軸の翻訳と選考設計',
-  '入社後90日の定着伴走',
-];
-
-const facts = [
-  {
-    value: '10年+',
-    label: '医療職支援の一次情報',
-  },
-  {
-    value: '2020〜',
-    label: 'キャリア自律支援を継続',
-  },
-  {
-    value: '両軸',
-    label: '医療職×企業の翻訳力',
-  },
-  {
-    value: '対話×AI',
-    label: '対話とAI活用の両立',
-  },
-];
-
 const walls = [
   {
     code: 'Wall 01',
-    title: 'マッチした母集団形成の壁',
-    desc: 'ビジネス用語や曖昧な要件により、医療職が「自分の経験が活きる」と感じられず応募につながらない。',
+    title: '母集団形成の壁',
+    desc: '自社にマッチした医療職の母集団がなかなか集まらず、紹介会社に頼らざるを得ないまま採用コストばかりがかさんでしまう。',
   },
   {
     code: 'Wall 02',
-    title: '見極め・選考体験の壁',
-    desc: '臨床経験の評価軸が定まらず、候補者の不安にも寄り添えないまま選考辞退が起きてしまう。',
+    title: '見極め・選考体制の壁',
+    desc: '採用専属の担当者がおらず、初期対応や面接に素早く時間をかけられないことで、候補者が他社・他院へ流れたり選考辞退が起きてしまう。',
   },
   {
     code: 'Wall 03',
     title: '入社後90日・定着の壁',
-    desc: '臨床文化とスタートアップ文化のギャップで孤立し、双方が苦しい早期離職につながってしまう。',
+    desc: '入社前のイメージと現場のギャップなどから早期離職になってしまい、採用側・働く側の双方が苦しい結果になってしまう。',
   },
 ];
 
 const strengths = [
   {
     num: '01',
-    title: '医療職×企業の「両軸」翻訳力',
-    desc: '看護職キャリア支援の一次情報と事業企画視点で、すれ違いのない求人・選考へ翻訳します。',
+    title: '医療職に対する高い解像度',
+    desc: '医療職のキャリア支援を続けてきた豊富な実績があるため、どのようなことで悩んでいるかや判断軸まで深く理解しています。',
   },
   {
     num: '02',
-    title: '紹介・スカウトと併用できる土台設計',
-    desc: '既存チャネルの決定率を底上げする求人設計・面接体験・90日定着の土台を社内に築きます。',
+    title: '採用PDCAを回す土台設計',
+    desc: '事業企画やマーケティングの経験を活かし、採用のPDCAをしっかりと回すための仕組みと土台を設計できます。',
   },
   {
     num: '03',
-    title: '表は対話、裏はAIでスピード実装',
-    desc: '本質的な対話に集中しつつ、裏側ではAIを活用して調査・求人・面談設計を高速化します。',
+    title: '自社にノウハウが蓄積する再現性',
+    desc: '支援を通じて事業所内にノウハウが蓄積され、一過性ではなく採用資産として再現性を持たせることができます。',
   },
 ];
 
-const styles = [
+const serviceProcesses = [
   {
-    badge: 'STYLE 01',
-    title: '月額伴走アドバイザリー',
-    desc: '求人設計・スカウト・面接設計から入社後90日の定着まで、定例対話とAI活用で継続伴走します。',
+    num: '01',
+    id: 'step-01',
+    title: '知ってもらう',
+    items: ['採用サイト制作・改善', 'SNS・採用広報の発信設計'],
   },
   {
-    badge: 'STYLE 02',
-    title: '法人向け研修・ワークショップ・講演',
-    desc: '受け入れマネージャー向け研修や看護職向けキャリア自律WSを、貴社の課題に合わせて実施します。',
+    num: '02',
+    id: 'step-02',
+    title: '応募してもらう',
+    items: ['見学・面談の入口導線設計', '初期連絡・日程調整の代行'],
+  },
+  {
+    num: '03',
+    id: 'step-03',
+    title: '面接をする',
+    items: ['面接・見学の台本設計', '一次面接・面談の代行'],
+  },
+  {
+    num: '04',
+    id: 'step-04',
+    title: '内定承諾をもらう',
+    items: ['条件提示のスピード改善', 'オファー面談の導入・設計'],
+  },
+  {
+    num: '05',
+    id: 'step-05',
+    title: '入社・定着してもらう',
+    items: ['入社1〜3ヶ月目の外部面談', '受け入れ改善のフィードバック'],
   },
 ];
 ---
@@ -97,24 +92,13 @@ const styles = [
         <div class="hero__content">
           <p class="hero__badge">
             <span class="hero__badge-dot" aria-hidden="true"></span>
-            ヘルステック・医療系スタートアップ向け
+            医療機関・ヘルステック・医療系スタートアップ向け
           </p>
 
           <h1 class="hero__title">
             AI時代、採用は<br />
             事業の<span class="hero__title-accent">「核」</span>になる。
           </h1>
-
-          <ul class="hero__pills" aria-label="採用ペンギンの3つの提供価値">
-            {
-              heroPills.map((pill) => (
-                <li class="hero-pill">
-                  <span class="hero-pill__check" aria-hidden="true">✓</span>
-                  <span>{pill}</span>
-                </li>
-              ))
-            }
-          </ul>
 
           <p class="hero__lead">
             看護師・保健師・助産師の採用から定着まで。両軸の視点とAI活用で、選ばれる採用土台を伴走設計します。
@@ -146,17 +130,6 @@ const styles = [
           </figure>
         </div>
       </div>
-
-      <ul class="facts-strip" aria-label="採用ペンギンの背景と方針">
-        {
-          facts.map((fact) => (
-            <li class="fact-card">
-              <span class="fact-card__value">{fact.value}</span>
-              <span class="fact-card__label">{fact.label}</span>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
@@ -214,27 +187,34 @@ const styles = [
     <div class="container">
       <div class="section-head section-head--center">
         <p class="eyebrow">Services</p>
-        <h2 class="section-title">ご支援内容</h2>
+        <h2 class="section-title">サービス</h2>
         <p class="section-lead">
-          貴社のフェーズに合わせ、2つの関わり方でご支援します。
+          「知ってもらう」から「入社・定着してもらう」までの5プロセスから、今ご負担が大きい工程を選んでご依頼いただけます。
         </p>
       </div>
 
-      <div class="styles-grid">
+      <div class="process-links-grid">
         {
-          styles.map((s) => (
-            <article class="style-box">
-              <span class="style-box__badge">{s.badge}</span>
-              <h3 class="style-box__title">{s.title}</h3>
-              <p class="style-box__desc">{s.desc}</p>
-            </article>
+          serviceProcesses.map((step) => (
+            <a href={`/services/#${step.id}`} class="process-link-card">
+              <div class="process-link-card__head">
+                <span class="process-link-card__num">{step.num}</span>
+                <h3 class="process-link-card__title">{step.title}</h3>
+              </div>
+              <ul class="process-link-card__list">
+                {step.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <span class="process-link-card__more" aria-hidden="true">詳細 →</span>
+            </a>
           ))
         }
       </div>
 
       <div class="services-more">
         <a href="/services/" class="btn btn--outline-teal">
-          支援内容・進め方を詳しく見る →
+          サービス・採用PDCAを詳しく見る →
         </a>
       </div>
     </div>
@@ -251,8 +231,13 @@ const styles = [
             <h2 class="operator-box__name">{AUTHOR.name}</h2>
             <p class="operator-box__role">国家資格キャリアコンサルタント ／ 採用ペンギン代表</p>
             <p class="operator-box__bio">
-              看護師の人材紹介や2020年から続く医療職キャリア支援を通じて、10年以上一次情報に向き合ってきました。医療職側と企業側の両軸から、選ばれ定着する採用土台を伴走設計しています。
+              看護師の人材紹介や2020年から続く医療職キャリア支援を通じて、10年以上一次情報に向き合ってきました。エンジニア人材紹介事業の立ち上げ・事業部長、コメディカル求人サイトの立ち上げ経験も活かし、医療職側と企業側の両軸から採用土台を伴走設計しています。
             </p>
+            <div style="margin-top: 20px;">
+              <a href="/profile/" class="btn btn--outline-teal btn--sm">
+                詳しいプロフィールを見る →
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -412,41 +397,6 @@ const styles = [
     text-underline-offset: 6px;
   }
 
-  .hero__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 0 0 24px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 14px;
-    border-radius: var(--radius-pill);
-    background-color: #ffffff;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--color-text);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .hero-pill__check {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background-color: var(--color-teal-soft);
-    color: var(--color-teal-dark);
-    font-size: 0.7rem;
-    font-weight: 900;
-  }
-
   .hero__lead {
     margin: 0 0 30px;
     max-width: 550px;
@@ -477,48 +427,6 @@ const styles = [
     width: 100%;
     height: auto;
     object-fit: cover;
-  }
-
-  .facts-strip {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin: 56px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 820px) {
-    .facts-strip {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-  }
-
-  .fact-card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 22px 20px;
-    background-color: #ffffff;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .fact-card__value {
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--color-teal-dark);
-    line-height: 1.2;
-  }
-
-  .fact-card__label {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.55;
-    color: var(--color-text-muted);
   }
 
   /* Section Headers */
@@ -648,50 +556,96 @@ const styles = [
   }
 
   /* 4. Services */
-  .styles-grid {
+  .process-links-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 18px;
     margin-bottom: 36px;
   }
 
-  @media (min-width: 820px) {
-    .styles-grid {
-      grid-template-columns: 1fr 1fr;
+  @media (min-width: 720px) {
+    .process-links-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  .style-box {
-    padding: 34px 30px;
+  @media (min-width: 1024px) {
+    .process-links-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+  }
+
+  .process-link-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 20px;
     background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   }
 
-  .style-box__badge {
-    display: inline-block;
+  .process-link-card:hover {
+    border-color: var(--color-teal);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-soft);
+    transform: translateY(-2px);
+  }
+
+  .process-link-card__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     margin-bottom: 12px;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-amber-soft);
-    color: var(--color-amber-dark);
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
   }
 
-  .style-box__title {
-    margin: 0 0 10px;
-    font-size: 1.2rem;
+  @media (min-width: 1024px) {
+    .process-link-card__head {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+
+  .process-link-card__num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-teal-dark);
+    line-height: 1.1;
+  }
+
+  .process-link-card__title {
+    margin: 0;
+    font-size: 1rem;
     font-weight: 900;
+    line-height: 1.4;
     color: var(--color-text);
   }
 
-  .style-box__desc {
-    margin: 0;
-    font-size: 0.90625rem;
-    line-height: 1.85;
+  .process-link-card__list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    line-height: 1.5;
     color: var(--color-text-muted);
+    flex-grow: 1;
+  }
+
+  .process-link-card__list li::before {
+    content: '・';
+    color: var(--color-teal-dark);
+    font-weight: 800;
+  }
+
+  .process-link-card__more {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-teal-dark);
   }
 
   .services-more {

@@ -29,7 +29,7 @@ export const AUTHOR = {
   id: `${SITE_URL}/#person`,
   name: '成瀬 健一',
   role: '国家資格キャリアコンサルタント ／ 採用ペンギン代表 ／ 事業企画・マーケティング',
-  profileUrl: `${SITE_URL}/#operator`,
+  profileUrl: `${SITE_URL}/profile/`,
   bio: '看護師の人材紹介や2020年から継続する医療職向けキャリア自律支援を通じて、10年以上にわたり医療職のリアルな一次情報に向き合ってきました。「個人のウェルビーイング → 組織の経営 → 社会全体」という循環を大切に、看護職を中心とした医療職のキャリア支援と、医療機関（病院・クリニック・訪問看護）およびヘルステック・一般企業のAI活用・採用・定着設計の「両軸」から伴走しています。',
 } as const;
 
@@ -61,8 +61,7 @@ export const INQUIRY_CATEGORIES = [
 ] as const;
 
 export const NAV_ITEMS = [
-  { label: '代表の想い', href: '/articles/why-saiyo-penguin/' },
   { label: 'ノウハウ記事', href: '/articles/' },
-  { label: '支援内容', href: '/services/' },
-  { label: '運営者', href: '/#operator' },
+  { label: 'サービス', href: '/services/' },
+  { label: '運営者', href: '/profile/' },
 ] as const;

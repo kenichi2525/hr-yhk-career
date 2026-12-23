@@ -14,6 +14,9 @@ import { AUTHOR } from '../config/site';
   </div>
   <p class="author-box__bio">{AUTHOR.bio}</p>
   <div class="author-box__links">
+    <a href="/profile/" class="btn btn--primary btn--sm">
+      詳しいプロフィール →
+    </a>
     <a
       href="/articles/why-saiyo-penguin/"
       class="btn btn--outline-teal btn--sm"
@@ -80,6 +83,8 @@ import { AUTHOR } from '../config/site';
 
   .author-box__links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 12px;
   }
 </style>

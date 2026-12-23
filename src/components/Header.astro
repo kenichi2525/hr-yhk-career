@@ -5,10 +5,9 @@ import { SITE_NAME, SITE_SUBTITLE } from '../config/site';
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
-  { label: '代表の想い', href: '/articles/why-saiyo-penguin/' },
   { label: 'ノウハウ記事', href: '/articles/' },
-  { label: '支援内容', href: '/services/' },
-  { label: '運営者', href: '/#operator' },
+  { label: 'サービス', href: '/services/' },
+  { label: '運営者', href: '/profile/' },
 ];
 ---
 
@@ -27,15 +26,7 @@ const navLinks = [
         {
           navLinks.map((item) => {
             const isExternal = 'external' in item && Boolean(item.external);
-            const isActive =
-              !isExternal &&
-              item.href !== '/#operator' &&
-              (item.href === '/articles/why-saiyo-penguin/'
-                ? currentPath === '/articles/why-saiyo-penguin/'
-                : item.href === '/articles/'
-                  ? currentPath.startsWith('/articles/') &&
-                    currentPath !== '/articles/why-saiyo-penguin/'
-                  : currentPath.startsWith(item.href));
+            const isActive = !isExternal && currentPath.startsWith(item.href);
             return (
               <li>
                 <a

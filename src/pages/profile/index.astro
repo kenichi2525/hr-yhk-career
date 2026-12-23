@@ -1,0 +1,592 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCtaBand from '../../components/ContactCtaBand.astro';
+import { AUTHOR, SITE_URL } from '../../config/site';
+import { buildWebSiteGraph } from '../../utils/jsonld';
+
+const pageTitle = `運営者プロフィール｜${AUTHOR.name}`;
+const pageDescription =
+  '採用ペンギン代表・成瀬 健一のプロフィール。株式会社エス・エム・エスでの看護職支援・約30名組織マネジメント・マッチングプロセス改善、エンジニア人材紹介事業の事業部長、メディカル向け求人サイトの立ち上げ、事業企画・マーケティングなどの経歴をご紹介します。';
+
+const jsonLd = buildWebSiteGraph([
+  { name: 'トップ', url: `${SITE_URL}/` },
+  { name: '運営者プロフィール', url: `${SITE_URL}/profile/` },
+]);
+
+/** 顔写真ファイルを public/images/profile-photo.{jpg,jpeg,png,webp} に配置すると自動反映されます */
+const photoCandidates = [
+  'profile-photo.jpg',
+  'profile-photo.jpeg',
+  'profile-photo.png',
+  'profile-photo.webp',
+];
+const foundPhoto = photoCandidates.find((file) =>
+  fs.existsSync(path.join(process.cwd(), 'public', 'images', file))
+);
+const profileImageSrc = foundPhoto
+  ? `/images/${foundPhoto}`
+  : '/images/penguin-profile.png';
+const isFallbackIcon = !foundPhoto;
+
+const summaryBadges = [
+  '医療職支援 10年+',
+  'マッチングプロセス改善',
+  '組織マネジメント 約30名',
+  'エンジニア人材紹介 事業部長',
+  'メディカル向け求人サイト立ち上げ',
+  '医療職コミュニティ立ち上げ',
+  '国家資格キャリアコンサルタント',
+];
+
+const timeline = [
+  {
+    period: '2006年〜',
+    phase: '営業・対話の基礎',
+    title: 'トヨタ系ディーラーにて自動車営業に従事',
+    highlight: false,
+    points: [
+      'キャリアの原点として、顧客一人ひとりの背景やニーズを対話で引き出す営業の基礎を習得。',
+      '1年目に新人賞を受賞。',
+    ],
+  },
+  {
+    period: '2008年〜',
+    phase: '医療職人材支援・マネジメント・プロセス改善',
+    title: '株式会社エス・エム・エスにて約10年間、看護職支援とマネジメントに従事',
+    highlight: true,
+    points: [
+      '「ナース専科」「ナース人材バンク」などの看護職の人材紹介・キャリア支援に約10年携わる。',
+      '約30名規模の営業組織のマネジメントを経験。',
+      '採用・転職におけるマッチングのプロセス改善に大きく関わり、構造的なミスマッチや歩留まり課題の改善を推進。',
+      '現場に向き合う中で、「本人が納得して選べる『判断軸』を持つこと」と「採用側の受け入れ・理解力」の両方が不可欠だと痛感。',
+    ],
+  },
+  {
+    period: '2018年頃〜',
+    phase: 'ITベンチャー・新規事業・採用支援',
+    title: 'エンジニア人材紹介事業の事業部長 ／ メディカル向け求人サイトの立ち上げ',
+    highlight: true,
+    points: [
+      '複数社にて新規事業開発・採用支援などを経験。',
+      'IT教育系ベンチャーにて新規事業開発を担当。',
+      'エンジニアの人材紹介事業の事業部長を務める。',
+      'メディカル向け求人サイトの立ち上げを経験し、求人設計・集客導線・メディア運用の知見を獲得。',
+      'あわせて、医療職向けのコミュニティの立ち上げにも参画。',
+    ],
+  },
+  {
+    period: '2019年',
+    phase: '資格取得',
+    title: '国家資格キャリアコンサルタントを取得',
+    highlight: false,
+    points: [
+      '求人紹介の成果や斡旋といった利害関係のない立場から、個人の自律的なキャリア形成を支援するため国家資格を取得。',
+    ],
+  },
+  {
+    period: '2020年4月〜',
+    phase: '医療職キャリア自律支援',
+    title: '看護師・保健師向けキャリアコミュニティ『ArchNurse（アーチナース）』を設立',
+    highlight: false,
+    points: [
+      '「まずは多様な選択肢があることを知り、納得感を持って働ける状態をつくる」ことを目的に設立・継続運営。',
+      '医療職のリアルな悩み・キャリア観・転職時の判断軸に関する一次情報に触れ続けている。',
+    ],
+  },
+  {
+    period: '現在',
+    phase: '事業企画・マーケティング',
+    title: '事業企画・マーケティング ／ 『採用ペンギン』代表',
+    highlight: false,
+    points: [
+      '事業企画・マーケティングを担当。',
+      '並行して、医療機関・ヘルステック企業向けに、医療職の採用から定着までを伴走設計する『採用ペンギン』を運営。',
+    ],
+  },
+];
+
+const factRows = [
+  {
+    label: '氏名',
+    value: `${AUTHOR.name}（なるせ けんいち）`,
+  },
+  {
+    label: '保有資格',
+    value: '国家資格キャリアコンサルタント（2019年取得）',
+  },
+  {
+    label: '主な経歴・役職',
+    value:
+      '株式会社エス・エム・エス（約10年・約30名マネジメント・マッチングプロセス改善）／ 複数社経験（エンジニア人材紹介事業の事業部長・メディカル向け求人サイト立ち上げ・医療職向けコミュニティ立ち上げ）／ 事業企画・マーケティング ／ ArchNurse代表 ／ 採用ペンギン代表',
+  },
+  {
+    label: '得意・対応テーマ',
+    value:
+      '看護師・保健師・助産師の採用戦略・JD翻訳 ／ 求人サイト・採用広報・導線設計 ／ スカウト・カジュアル面談設計 ／ 選考・オファー体験改善 ／ 入社後90日オンボーディング設計 ／ 受け入れマネジメント研修・WS',
+  },
+  {
+    label: '人材紹介に対する立場',
+    value:
+      '人材紹介（送客）は行いません。紹介・スカウト・自社広報すべての成果を高める「自走型の採用・定着基盤」を伴走設計します。',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="profile-hero">
+    <div class="container container--narrow">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">トップ</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">運営者プロフィール</span>
+      </nav>
+
+      <div class="profile-hero__card">
+        <div class="profile-hero__photo-wrap">
+          <div
+            class:list={[
+              'profile-hero__photo-frame',
+              { 'is-fallback': isFallbackIcon },
+            ]}
+          >
+            <img
+              src={profileImageSrc}
+              alt={isFallbackIcon
+                ? `${AUTHOR.name} プロフィールアイコン`
+                : `${AUTHOR.name}のプロフィール写真`}
+              width="200"
+              height="200"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <div class="profile-hero__body">
+          <p class="eyebrow">Operator Profile</p>
+          <h1 class="profile-hero__name">
+            {AUTHOR.name}
+            <span class="profile-hero__kana">Kenichi Naruse</span>
+          </h1>
+          <p class="profile-hero__role">{AUTHOR.role}</p>
+
+          <ul class="profile-hero__badges" aria-label="主な経歴と資格">
+            {
+              summaryBadges.map((badge) => (
+                <li class="badge badge--teal">{badge}</li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Timeline -->
+  <section class="section section--white" id="career">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Career History</p>
+        <h2 class="section-title">これまでの歩み</h2>
+        <p class="section-lead">
+          営業・看護職の人材紹介・マッチングプロセス改善・組織マネジメント・複数社での事業立ち上げ（エンジニア人材紹介事業の事業部長・メディカル向け求人サイト・医療職コミュニティ）・事業企画・マーケティング。医療職と企業の双方を知る実務経験をご紹介します。
+        </p>
+      </div>
+
+      <ol class="timeline">
+        {
+          timeline.map((item) => (
+            <li
+              class:list={[
+                'timeline__item',
+                { 'timeline__item--highlight': item.highlight },
+              ]}
+            >
+              <div class="timeline__marker" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="timeline__meta">
+                  {item.period && (
+                    <span class="timeline__period">{item.period}</span>
+                  )}
+                  <span class="timeline__phase">{item.phase}</span>
+                </div>
+                <h3 class="timeline__title">{item.title}</h3>
+                <ul class="timeline__points">
+                  {item.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Facts Table -->
+  <section class="section section--surface" id="summary">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Overview</p>
+        <h2 class="section-title">プロフィール概要・対応領域</h2>
+      </div>
+
+      <div class="facts-table-card">
+        <dl class="facts-dl">
+          {
+            factRows.map((row) => (
+              <div class="facts-dl__row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="related-links">
+        <a
+          href="/articles/why-saiyo-penguin/"
+          class="related-link-card"
+        >
+          <span class="related-link-card__label">ARTICLE</span>
+          <span class="related-link-card__title">代表の想いを読む →</span>
+          <span class="related-link-card__desc">
+            なぜ「採用ペンギン」を立ち上げたのか、ビジョンや価値観はこちらにまとめています。
+          </span>
+        </a>
+        <a href="/services/" class="related-link-card">
+          <span class="related-link-card__label">SERVICES</span>
+          <span class="related-link-card__title">支援内容を見る →</span>
+          <span class="related-link-card__desc">
+            採用の5プロセス支援や月額伴走・法人向け研修の進め方をご案内しています。
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <ContactCtaBand
+    ctaLocation="profile_bottom_cta"
+    heading="まずは採用・定着の現状整理から、お気軽に壁打ちしませんか？"
+    description="要件が固まる前の段階でも歓迎です。医療職のキャリア一次情報と事業・採用立ち上げの視点から、貴社に合った打ち手を一緒に整理します。"
+  />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .profile-hero {
+    background-color: var(--color-surface-subtle);
+    padding-block: 32px 56px;
+  }
+
+  @media (min-width: 768px) {
+    .profile-hero {
+      padding-block: 40px 64px;
+    }
+  }
+
+  .profile-hero__card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 30px 24px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    align-items: center;
+  }
+
+  @media (min-width: 720px) {
+    .profile-hero__card {
+      grid-template-columns: 150px 1fr;
+      gap: 36px;
+      padding: 36px 40px;
+    }
+  }
+
+  .profile-hero__photo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-hero__photo-frame {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--color-teal-soft);
+    border: 4px solid #ffffff;
+    box-shadow: var(--shadow-mock);
+  }
+
+  @media (min-width: 720px) {
+    .profile-hero__photo-frame {
+      width: 150px;
+      height: 150px;
+    }
+  }
+
+  .profile-hero__photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .profile-hero__photo-frame.is-fallback img {
+    object-fit: contain;
+    padding: 12px;
+  }
+
+  .profile-hero__body {
+    min-width: 0;
+  }
+
+  .profile-hero__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    font-weight: 900;
+    color: var(--color-text);
+    line-height: 1.25;
+  }
+
+  .profile-hero__kana {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-text-subtle);
+  }
+
+  .profile-hero__role {
+    margin: 0 0 18px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-teal-dark);
+    line-height: 1.6;
+  }
+
+  .profile-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .badge--teal {
+    background-color: var(--color-teal-soft);
+    color: var(--color-teal-dark);
+  }
+
+  /* Section heads */
+  .section-head {
+    margin-bottom: 36px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 28px;
+    list-style: none;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 7px;
+    width: 2px;
+    background-color: var(--color-border-strong);
+  }
+
+  .timeline__item {
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  .timeline__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline__marker {
+    position: absolute;
+    top: 26px;
+    left: -28px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 3px solid var(--color-teal);
+    z-index: 1;
+  }
+
+  .timeline__item--highlight .timeline__marker {
+    border-color: var(--color-amber);
+    background-color: var(--color-amber);
+    box-shadow: 0 0 0 5px var(--color-amber-soft);
+  }
+
+  .timeline__content {
+    padding: 24px 26px;
+    background-color: var(--color-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .timeline__item--highlight .timeline__content {
+    border: 2px solid var(--color-teal);
+    background: linear-gradient(180deg, #ffffff 0%, #f6fbfa 100%);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .timeline__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+
+  .timeline__period {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--color-teal-dark);
+  }
+
+  .timeline__phase {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-text-subtle);
+  }
+
+  .timeline__title {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+
+  .timeline__points {
+    margin: 0;
+    padding-left: 1.25em;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.85;
+  }
+
+  .timeline__points li + li {
+    margin-top: 6px;
+  }
+
+  /* Facts Table */
+  .facts-table-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .facts-dl {
+    margin: 0;
+  }
+
+  .facts-dl__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .facts-dl__row:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 700px) {
+    .facts-dl__row {
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding: 22px 30px;
+    }
+  }
+
+  .facts-dl__row dt {
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--color-teal-dark);
+  }
+
+  .facts-dl__row dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  /* Related Links */
+  .related-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 32px;
+  }
+
+  @media (min-width: 700px) {
+    .related-links {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .related-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 26px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .related-link-card:hover {
+    border-color: var(--color-teal);
+    transform: translateY(-2px);
+  }
+
+  .related-link-card__label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--color-teal);
+  }
+
+  .related-link-card__title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--color-text);
+  }
+
+  .related-link-card__desc {
+    font-size: 0.84375rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+  }
+</style>
