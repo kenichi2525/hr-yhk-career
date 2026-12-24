@@ -59,6 +59,10 @@ const href = `/articles/${slug}/`;
     transition: background-color var(--transition-fast);
   }
 
+  .article-row[hidden] {
+    display: none;
+  }
+
   @media (min-width: 768px) {
     .article-row {
       grid-template-columns: 200px minmax(0, 1fr) 28px;

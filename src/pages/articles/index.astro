@@ -11,6 +11,11 @@ const sortedArticles = [...allArticles].sort((a, b) =>
   b.data.publishedAt.localeCompare(a.data.publishedAt)
 );
 
+const PRIMARY_AUDIENCES = ['医療機関向け', '企業・ヘルステック向け'] as const;
+const otherAudienceCount = sortedArticles.filter(
+  (a) => !(PRIMARY_AUDIENCES as readonly string[]).includes(a.data.audience)
+).length;
+
 const jsonLd = buildWebSiteGraph([
   { name: 'トップ', url: `${SITE_URL}/` },
   { name: 'ノウハウ記事一覧', url: `${SITE_URL}/articles/` },
@@ -53,7 +58,7 @@ const jsonLd = buildWebSiteGraph([
               すべて（{sortedArticles.length}）
             </button>
             {
-              (['医療機関向け', '企業・ヘルステック向け'] as const).map((aud) => {
+              PRIMARY_AUDIENCES.map((aud) => {
                 const count = sortedArticles.filter(
                   (a) => a.data.audience === aud
                 ).length;
@@ -69,6 +74,19 @@ const jsonLd = buildWebSiteGraph([
                   </button>
                 );
               })
+            }
+            {
+              otherAudienceCount > 0 && (
+                <button
+                  type="button"
+                  class="filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter-audience="other"
+                >
+                  その他（{otherAudienceCount}）
+                </button>
+              )
             }
           </div>
         </div>
@@ -150,13 +168,18 @@ const jsonLd = buildWebSiteGraph([
 
     var selectedAudience = 'all';
     var selectedCategory = 'all';
+    var primaryAudiences = ['医療機関向け', '企業・ヘルステック向け'];
 
     function applyFilters() {
       var visibleCount = 0;
       cards.forEach(function (card) {
         var aud = card.getAttribute('data-audience') || '';
         var cat = card.getAttribute('data-category') || '';
-        var matchAud = selectedAudience === 'all' || aud === selectedAudience;
+        var matchAud =
+          selectedAudience === 'all' ||
+          (selectedAudience === 'other'
+            ? primaryAudiences.indexOf(aud) === -1
+            : aud === selectedAudience);
         var matchCat = selectedCategory === 'all' || cat === selectedCategory;
         var show = matchAud && matchCat;
         card.hidden = !show;
