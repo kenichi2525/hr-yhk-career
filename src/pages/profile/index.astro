@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactCtaBand from '../../components/ContactCtaBand.astro';
-import { AUTHOR, SITE_URL } from '../../config/site';
+import { AUTHOR, CONTACT_EMAIL, SITE_URL } from '../../config/site';
 import { buildWebSiteGraph } from '../../utils/jsonld';
 
 const pageTitle = `運営者プロフィール｜${AUTHOR.name}`;
@@ -125,6 +125,10 @@ const factRows = [
     label: '得意・対応テーマ',
     value:
       '看護師・保健師・助産師の採用戦略・JD翻訳 ／ 求人サイト・採用広報・導線設計 ／ スカウト・カジュアル面談設計 ／ 選考・オファー体験改善 ／ 入社後90日オンボーディング設計 ／ 受け入れマネジメント研修・WS',
+  },
+  {
+    label: '連絡先メール',
+    value: CONTACT_EMAIL,
   },
   {
     label: '人材紹介に対する立場',

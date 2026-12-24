@@ -22,6 +22,7 @@ export const GA4_MEASUREMENT_ID = 'G-FE1TVR31XT';
 export const GAS_CONTACT_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxM7RU-_gtGyAh6hVrf_-QKRTCHMrRdsIwCt4avPFR5zjnkxbDCkhWRZgLLy4HLFFVn/exec';
 
+export const CONTACT_EMAIL = 'contact@yhk-career.com';
 export const PRIVACY_POLICY_URL = '/privacy/';
 export const SERVICE_GUIDE_PAGE_PATH = '/downloads/';
 export const SERVICE_GUIDE_PDF_PATH = '/downloads/saiyo-penguin-service-guide.pdf';
