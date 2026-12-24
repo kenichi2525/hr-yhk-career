@@ -162,6 +162,22 @@ const faqs = [
       <p class="page-header__lead services-hero__lead">
         貴社の採用チームの一員として、土台づくりから実務代行、振り返り・改善まで。再現性のある採用PDCAを一緒に回しながら、自走・内製化へとつなげます。
       </p>
+      <div class="services-hero__actions">
+        <a
+          href="/downloads/"
+          class="btn btn--black"
+          data-ga-cta-location="services_hero_download_guide"
+        >
+          サービス資料（PDF）をダウンロード →
+        </a>
+        <a
+          href="/contact/"
+          class="btn btn--outline-teal"
+          data-ga-cta-location="services_hero_contact"
+        >
+          まずは壁打ち相談
+        </a>
+      </div>
     </div>
   </section>
 
@@ -373,6 +389,19 @@ const faqs = [
 
   .services-hero__lead {
     max-width: 720px;
+  }
+
+  .services-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .services-hero__actions .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .section-head {

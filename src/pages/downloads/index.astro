@@ -1,0 +1,1340 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PenguinLogo from '../../components/PenguinLogo.astro';
+import {
+  AUTHOR,
+  GAS_CONTACT_ENDPOINT,
+  PRIVACY_POLICY_URL,
+  SERVICE_GUIDE_PDF_FILENAME,
+  SERVICE_GUIDE_PDF_PATH,
+  SERVICE_GUIDE_TITLE,
+  SITE_URL,
+} from '../../config/site';
+import { buildWebSiteGraph } from '../../utils/jsonld';
+
+const jsonLd = buildWebSiteGraph([
+  { name: 'トップ', url: `${SITE_URL}/` },
+  { name: 'サービス', url: `${SITE_URL}/services/` },
+  { name: 'サービス資料ダウンロード', url: `${SITE_URL}/downloads/` },
+]);
+
+const tocItems = [
+  {
+    num: '01',
+    title: 'プロセスごとの支援内容（01〜05）',
+    desc: '「知ってもらう」から「続けてもらう」までの課題・支援内容・自社に残るノウハウ。',
+  },
+  {
+    num: '02',
+    title: 'つくりっぱなしにしない『採用のPDCA』',
+    desc: '多くの現場で止まりがちな「C（分析・振り返り）」を核にした改善サイクル。',
+  },
+  {
+    num: '03',
+    title: '料金プランと追加オプション',
+    desc: 'ライト（月額5万円〜）・スタンダード（月額20万円〜）および制作・運用・面談オプション。',
+  },
+  {
+    num: '04',
+    title: 'プラン比較表',
+    desc: '定例MTG・P/D/C/A の各範囲がどちらのプランに含まれるかをひと目で比較。',
+  },
+  {
+    num: '05',
+    title: 'ご支援の進め方・よくあるご質問',
+    desc: '現状の壁打ち〜伴走スタートの流れ、人材紹介との併用や契約期間などのQ&A。',
+  },
+];
+
+const interestOptions = [
+  '採用全体の見直し・紹介会社依存の脱却',
+  '採用サイト・LP制作、SNS運用',
+  '応募導線・カジュアル面談・初期対応代行',
+  '面接・オファー設計、内定承諾率の改善',
+  '入社後1〜3ヶ月面の外部面談・定着支援',
+  'まずは料金プラン・概要を把握したい',
+];
+
+const pdfPages = [
+  { num: 1, src: '/images/service-guide/page-1.png', label: '表紙', locked: false },
+  { num: 2, src: '/images/service-guide/page-2.png', label: 'プロセス別支援', locked: false },
+  { num: 3, src: '/images/service-guide/page-3.png', label: '採用のPDCA', locked: true },
+  { num: 4, src: '/images/service-guide/page-4.png', label: '料金プラン', locked: true },
+  { num: 5, src: '/images/service-guide/page-5.png', label: '比較表', locked: true },
+  { num: 6, src: '/images/service-guide/page-6.png', label: '進め方', locked: true },
+  { num: 7, src: '/images/service-guide/page-7.png', label: 'Q&A', locked: true },
+];
+---
+
+<BaseLayout
+  title="サービス資料ダウンロード"
+  description="採用ペンギンの支援内容・料金プラン案内（PDF・全7ページ）を無料でダウンロードいただけます。医療機関・ヘルステック企業向けに、採用PDCAの進め方・料金プラン・比較表をわかりやすくまとめています。"
+  jsonLd={jsonLd}
+>
+  <section class="download-page">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="パンくずリスト">
+        <li><a href="/">トップ</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">/</li>
+        <li><a href="/services/">サービス</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">/</li>
+        <li aria-current="page">資料ダウンロード</li>
+      </ol>
+
+      <div class="download-grid">
+        <!-- Left Column: Preview & Highlights -->
+        <div class="download-info">
+          <p class="eyebrow">Service Guide</p>
+          <h1 class="download-info__title">
+            支援内容・料金プラン案内<br />
+            <span class="download-info__title-sub">サービス資料ダウンロード</span>
+          </h1>
+          <p class="download-info__lead">
+            紹介会社に依存せず、自社にノウハウが残る採用へ。採用プロセス別の支援内容、料金プラン（月額5万円〜）、プラン比較表、ご支援の進め方を1冊（全7ページ・PDF）にまとめました。
+          </p>
+
+          <!-- Actual PDF Preview (A4 Landscape / 7 Pages) -->
+          <div class="pdf-showcase" aria-label="サービス資料（PDF・全7ページ）のプレビュー">
+            <div class="pdf-stack">
+              <div class="pdf-stack__sheet pdf-stack__sheet--back2" aria-hidden="true"></div>
+              <div class="pdf-stack__sheet pdf-stack__sheet--back1" aria-hidden="true"></div>
+              <figure class="pdf-stack__main">
+                <img
+                  id="pdf-main-image"
+                  src={pdfPages[0].src}
+                  alt="採用ペンギン｜支援内容・料金プラン案内 1ページ目（表紙）"
+                  width="1280"
+                  height="720"
+                  loading="eager"
+                />
+                <div id="pdf-lock-overlay" class="pdf-lock-overlay" hidden>
+                  <div class="pdf-lock-overlay__card">
+                    <span class="pdf-lock-overlay__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                    </span>
+                    <p class="pdf-lock-overlay__title" id="pdf-lock-title">
+                      続きは資料ダウンロードでご覧いただけます
+                    </p>
+                    <p class="pdf-lock-overlay__desc">
+                      3〜7ページ（採用のPDCA・料金プラン・比較表・進め方・Q&amp;A）は、フォーム送信後すぐにご覧いただけます。
+                    </p>
+                    <a
+                      href="#download-form-section"
+                      class="btn btn--black btn--sm pdf-lock-overlay__btn"
+                      id="pdf-lock-cta"
+                    >
+                      無料でダウンロードする →
+                    </a>
+                  </div>
+                </div>
+                <figcaption class="pdf-stack__badge" id="pdf-page-badge">
+                  1 / {pdfPages.length} ページ（{pdfPages[0].label}）
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="pdf-thumbs-wrap">
+              <p class="pdf-thumbs-label">
+                全7ページの構成（1〜2ページは閲覧可／3〜7ページはダウンロード後に公開）
+              </p>
+              <div class="pdf-thumbs" role="tablist" aria-label="PDFページ切替サムネイル">
+                {
+                  pdfPages.map((page, idx) => (
+                    <button
+                      type="button"
+                      class:list={[
+                        'pdf-thumb',
+                        { 'is-active': idx === 0, 'is-locked': page.locked },
+                      ]}
+                      role="tab"
+                      aria-selected={idx === 0 ? 'true' : 'false'}
+                      aria-label={`${page.num}ページ目：${page.label}${page.locked ? '（ダウンロード後に公開）' : ''}`}
+                      data-pdf-thumb
+                      data-src={page.src}
+                      data-num={page.num}
+                      data-label={page.label}
+                      data-locked={page.locked ? 'true' : 'false'}
+                    >
+                      <img
+                        src={page.src}
+                        alt=""
+                        width="320"
+                        height="180"
+                        loading={idx < 4 ? 'eager' : 'lazy'}
+                      />
+                      {page.locked && (
+                        <span class="pdf-thumb__lock" aria-hidden="true">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                          </svg>
+                        </span>
+                      )}
+                      <span class="pdf-thumb__num">{page.num}</span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="pdf-meta">
+              <span class="pdf-meta__badge">PDF形式</span>
+              <span class="pdf-meta__badge">A4横サイズ</span>
+              <span class="pdf-meta__badge">全7ページ</span>
+              <span class="pdf-meta__badge pdf-meta__badge--accent">ダウンロード無料</span>
+            </div>
+          </div>
+
+          <!-- Table of Contents -->
+          <div class="toc-block">
+            <h2 class="toc-block__title">この資料でわかること</h2>
+            <ul class="toc-list">
+              {
+                tocItems.map((item) => (
+                  <li class="toc-item">
+                    <span class="toc-item__num">{item.num}</span>
+                    <div class="toc-item__body">
+                      <p class="toc-item__title">{item.title}</p>
+                      <p class="toc-item__desc">{item.desc}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <p class="reassurance-note">
+            ※ フォームご入力後、すぐに資料をダウンロードいただけます。また、自動返信メールでもダウンロードURLをお送りします。
+          </p>
+        </div>
+
+        <!-- Right Column: Lead Capture Form -->
+        <aside class="download-form-col" id="download-form-section">
+          <div class="download-form-card">
+            <div id="download-success" class="dl-success" hidden>
+              <PenguinLogo kind="character" size={58} class="dl-success__penguin" />
+              <p class="dl-success__eyebrow">Thank you</p>
+              <h2 class="dl-success__title">資料のご請求ありがとうございます</h2>
+              <p class="dl-success__body">
+                以下のボタンから「{SERVICE_GUIDE_TITLE}（PDF）」をご覧・保存いただけます。ご入力いただいたメールアドレス宛にも、ダウンロードリンク付きの自動返信メールをお送りしております。
+              </p>
+
+              <div class="dl-success__primary-actions">
+                <a
+                  href={SERVICE_GUIDE_PDF_PATH}
+                  download={SERVICE_GUIDE_PDF_FILENAME}
+                  class="btn btn--black dl-success__btn"
+                  id="direct-download-btn"
+                  data-ga-cta-location="download_complete_save_btn"
+                >
+                  PDFをダウンロードする（保存） ↓
+                </a>
+                <a
+                  href={SERVICE_GUIDE_PDF_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline-teal dl-success__btn"
+                  data-ga-cta-location="download_complete_open_btn"
+                >
+                  新しいタブで資料を開く ↗
+                </a>
+              </div>
+
+              <div class="dl-success__next">
+                <p class="dl-success__next-title">
+                  資料を見ながら、現状の壁打ちをしませんか？
+                </p>
+                <p class="dl-success__next-desc">
+                  「どの工程から手をつけるべきか」「自社の規模だとどのプランが合うか」など、代表の{AUTHOR.name}が無料でお話を伺います。
+                </p>
+                <a
+                  href="/contact/?from=/downloads/&label=サービス資料ダウンロード完了後"
+                  class="dl-success__next-link"
+                  data-ga-cta-location="download_complete_to_contact"
+                >
+                  無料で壁打ち・法人相談へ進む →
+                </a>
+              </div>
+            </div>
+
+            <form id="service-guide-form" class="dl-form" novalidate>
+              <!-- Bot対策ハニーポット -->
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="dl-website-url">Website URL（入力しないでください）</label>
+                <input
+                  type="text"
+                  id="dl-website-url"
+                  name="website_url"
+                  tabindex="-1"
+                  autocomplete="off"
+                  value=""
+                />
+              </div>
+
+              <div class="dl-form__head">
+                <h2 class="dl-form__title">資料ダウンロードフォーム</h2>
+                <p class="dl-form__subtitle">
+                  必須項目は<strong>お名前・メール・貴社名の3点</strong>です。
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="dl-name">
+                  お名前 <span class="form-required">必須</span>
+                </label>
+                <input
+                  type="text"
+                  id="dl-name"
+                  name="name"
+                  class="form-input"
+                  maxlength="100"
+                  required
+                  placeholder="例：山田 太郎"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="dl-email">
+                  メールアドレス <span class="form-required">必須</span>
+                </label>
+                <input
+                  type="email"
+                  id="dl-email"
+                  name="email"
+                  class="form-input"
+                  maxlength="254"
+                  required
+                  placeholder="例：taro@example.co.jp"
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="dl-company">
+                  貴社名・医療機関名・団体名 <span class="form-required">必須</span>
+                </label>
+                <input
+                  type="text"
+                  id="dl-company"
+                  name="company"
+                  class="form-input"
+                  maxlength="150"
+                  required
+                  placeholder="例：〇〇クリニック／株式会社〇〇"
+                  autocomplete="organization"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="dl-interest">
+                  いま一番関心のあるテーマ <span class="form-note-inline">（任意）</span>
+                </label>
+                <select id="dl-interest" name="interest" class="form-input form-select">
+                  <option value="">選択してください（任意）</option>
+                  {interestOptions.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div class="form-group form-group--consent">
+                <label class="consent-box" for="dl-privacy-consent">
+                  <input
+                    type="checkbox"
+                    id="dl-privacy-consent"
+                    name="privacyConsent"
+                    required
+                  />
+                  <span>
+                    <a
+                      href={PRIVACY_POLICY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      プライバシーポリシー
+                    </a>
+                    を確認し、個人情報の取り扱いに同意する
+                  </span>
+                </label>
+              </div>
+
+              <div
+                id="dl-error-box"
+                class="form-error"
+                role="alert"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <button
+                type="submit"
+                id="dl-submit-btn"
+                class="btn btn--black dl-submit"
+                data-ga-cta-location="downloads_form_submit"
+              >
+                サービス資料をダウンロード（無料） →
+              </button>
+
+              <p class="dl-form__alt">
+                具体的なご相談・壁打ちをご希望の方は
+                <a href="/contact/">法人相談フォームへ →</a>
+              </p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  is:inline
+  define:vars={{
+    gasEndpoint: GAS_CONTACT_ENDPOINT,
+    siteUrl: SITE_URL,
+    pdfPath: SERVICE_GUIDE_PDF_PATH,
+    pdfFilename: SERVICE_GUIDE_PDF_FILENAME,
+    documentTitle: SERVICE_GUIDE_TITLE,
+  }}
+>
+  (function () {
+    // PDF page thumbnail switcher
+    var mainImage = document.getElementById('pdf-main-image');
+    var pageBadge = document.getElementById('pdf-page-badge');
+    var lockOverlay = document.getElementById('pdf-lock-overlay');
+    var lockTitle = document.getElementById('pdf-lock-title');
+    var lockCta = document.getElementById('pdf-lock-cta');
+    var thumbButtons = document.querySelectorAll('[data-pdf-thumb]');
+    if (lockCta) {
+      lockCta.addEventListener('click', function (e) {
+        var section = document.getElementById('download-form-section');
+        var nameInput = document.getElementById('dl-name');
+        if (section) {
+          e.preventDefault();
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (nameInput) {
+            setTimeout(function () {
+              nameInput.focus();
+            }, 400);
+          }
+        }
+      });
+    }
+    if (mainImage && thumbButtons.length > 0) {
+      thumbButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-src');
+          var num = btn.getAttribute('data-num');
+          var label = btn.getAttribute('data-label') || '';
+          var isLocked = btn.getAttribute('data-locked') === 'true';
+          if (src) {
+            mainImage.setAttribute('src', src);
+            mainImage.setAttribute(
+              'alt',
+              documentTitle + ' ' + num + 'ページ目（' + label + (isLocked ? '・ぼかしプレビュー' : '') + '）'
+            );
+          }
+          if (pageBadge) {
+            pageBadge.textContent =
+              num + ' / 7 ページ（' + label + (isLocked ? '・要DL' : '') + '）';
+          }
+          if (lockOverlay) {
+            lockOverlay.hidden = !isLocked;
+          }
+          if (lockTitle && isLocked) {
+            lockTitle.textContent = num + 'ページ目「' + label + '」は資料DLで公開';
+          }
+          thumbButtons.forEach(function (other) {
+            other.classList.remove('is-active');
+            other.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+        });
+      });
+    }
+
+    var form = document.getElementById('service-guide-form');
+    var successBox = document.getElementById('download-success');
+    var errorBox = document.getElementById('dl-error-box');
+    var submitBtn = document.getElementById('dl-submit-btn');
+
+    if (!form || !submitBtn) return;
+
+    function normalizeSourceUrl(rawFrom) {
+      if (!rawFrom) return '';
+      var trimmed = String(rawFrom).trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed.slice(0, 500);
+      if (trimmed.startsWith('/')) return (siteUrl + trimmed).slice(0, 500);
+      return (siteUrl + '/articles/' + trimmed.replace(/^\/+|\/+$/g, '') + '/').slice(0, 500);
+    }
+
+    function resolveAttribution() {
+      var params = new URLSearchParams(window.location.search);
+      var queryFrom = params.get('from');
+      var queryLabel = params.get('label');
+
+      var sourceUrl = normalizeSourceUrl(queryFrom);
+      var sourceLabel = queryLabel ? String(queryLabel).trim().slice(0, 200) : '';
+
+      if (!sourceUrl || !sourceLabel) {
+        try {
+          var rawStored = sessionStorage.getItem('hr_last_article');
+          if (rawStored) {
+            var parsed = JSON.parse(rawStored);
+            if (!sourceUrl && parsed && parsed.url) {
+              sourceUrl = normalizeSourceUrl(parsed.url);
+            }
+            if (!sourceLabel && parsed && parsed.label) {
+              sourceLabel = ('サービス資料DL（直前閲覧：' + String(parsed.label).trim() + '）').slice(0, 200);
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!sourceUrl) sourceUrl = window.location.href.slice(0, 500);
+      if (!sourceLabel) sourceLabel = 'サービス資料ダウンロードページ';
+
+      return { sourceUrl: sourceUrl, sourceLabel: sourceLabel };
+    }
+
+    var attribution = resolveAttribution();
+
+    function clearFieldInvalid(el) {
+      if (!el) return;
+      el.classList.remove('is-invalid');
+      var consentWrap = el.closest('.consent-box');
+      if (consentWrap) consentWrap.classList.remove('is-invalid');
+    }
+
+    function markFieldInvalid(el) {
+      if (!el) return;
+      var consentWrap = el.closest('.consent-box');
+      if (consentWrap) {
+        consentWrap.classList.add('is-invalid');
+      } else {
+        el.classList.add('is-invalid');
+      }
+    }
+
+    function showError(msg, targetEl) {
+      if (targetEl) markFieldInvalid(targetEl);
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    }
+
+    function clearError() {
+      Array.prototype.forEach.call(
+        form.querySelectorAll('.is-invalid'),
+        function (el) {
+          el.classList.remove('is-invalid');
+        }
+      );
+      if (!errorBox) return;
+      errorBox.textContent = '';
+      errorBox.hidden = true;
+    }
+
+    ['input', 'change'].forEach(function (evtName) {
+      form.addEventListener(evtName, function (evt) {
+        var t = evt.target;
+        if (t instanceof Element) clearFieldInvalid(t);
+        if (errorBox && !errorBox.hidden) {
+          errorBox.textContent = '';
+          errorBox.hidden = true;
+        }
+      });
+    });
+
+    function triggerDownload() {
+      try {
+        var link = document.createElement('a');
+        link.href = pdfPath;
+        link.setAttribute('download', pdfFilename);
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } catch (e) {}
+    }
+
+    var isSubmitting = false;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (isSubmitting) return;
+      clearError();
+
+      var nameInput = form.querySelector('#dl-name');
+      var emailInput = form.querySelector('#dl-email');
+      var companyInput = form.querySelector('#dl-company');
+      var interestInput = form.querySelector('#dl-interest');
+      var consentInput = form.querySelector('#dl-privacy-consent');
+      var honeypotInput = form.querySelector('#dl-website-url');
+
+      var name = nameInput ? nameInput.value.trim().slice(0, 100) : '';
+      var email = emailInput ? emailInput.value.trim().slice(0, 254) : '';
+      var company = companyInput ? companyInput.value.trim().slice(0, 150) : '';
+      var interest = interestInput ? String(interestInput.value).trim().slice(0, 200) : '';
+      var websiteUrl = honeypotInput ? honeypotInput.value : '';
+
+      if (!name) {
+        showError('お名前をご入力ください。', nameInput);
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('有効なメールアドレスをご入力ください。', emailInput);
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      if (!company) {
+        showError('貴社名・医療機関名・団体名をご入力ください。', companyInput);
+        if (companyInput) companyInput.focus();
+        return;
+      }
+      if (!consentInput || !consentInput.checked) {
+        showError('プライバシーポリシーへの同意にチェックを入れてください。', consentInput);
+        if (consentInput) consentInput.focus();
+        return;
+      }
+
+      var sourceSite = window.location.hostname || 'hr.yhk-career.com';
+      var inquiryCategory = interest
+        ? '【資料DL】' + interest
+        : '【資料DL】支援内容・料金プラン案内';
+      var messageLines = [
+        'サービス資料「' + documentTitle + '」のダウンロード申請がありました。',
+      ];
+      if (interest) {
+        messageLines.push('関心テーマ：' + interest);
+      }
+
+      var payload = {
+        formType: 'document_download',
+        company: company,
+        name: name,
+        email: email,
+        inquiryCategory: inquiryCategory.slice(0, 300),
+        message: messageLines.join('\n'),
+        documentTitle: documentTitle,
+        downloadUrl: siteUrl + pdfPath,
+        sourceSite: sourceSite,
+        sourceUrl: attribution.sourceUrl,
+        sourceLabel: attribution.sourceLabel,
+        website_url: websiteUrl,
+      };
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      var originalBtnText = submitBtn.textContent;
+      submitBtn.textContent = '送信・準備中です…';
+
+      try {
+        var response = await fetch(gasEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        var rawText = await response.text();
+        var parsed = null;
+        var parseSyntaxError = false;
+
+        try {
+          parsed = JSON.parse(rawText);
+        } catch (err) {
+          if (err instanceof SyntaxError) parseSyntaxError = true;
+        }
+
+        if (parsed && parsed.ok === false) {
+          showError(
+            parsed.error || '送信に失敗しました。時間をおいて再度お試しください。'
+          );
+          return;
+        }
+
+        if (response.ok && ((parsed && parsed.ok === true) || parseSyntaxError)) {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', {
+              service_name: 'hr_adoption_support_document',
+              source_site: sourceSite,
+              inquiry_category: inquiryCategory,
+            });
+            window.gtag('event', 'document_download_complete', {
+              document_name: 'saiyo_penguin_service_guide',
+              source_site: sourceSite,
+              inquiry_category: inquiryCategory,
+              page_path: window.location.pathname,
+              source_article: attribution.sourceLabel || attribution.sourceUrl,
+            });
+          }
+
+          form.hidden = true;
+          if (successBox) {
+            successBox.hidden = false;
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          triggerDownload();
+          return;
+        }
+
+        showError(
+          '送信処理中にエラーが発生しました（HTTP ' +
+            response.status +
+            '）。お手数ですが時間をおいて再度お試しください。'
+        );
+      } catch (networkErr) {
+        showError(
+          '通信エラーが発生しました。インターネット接続をご確認の上、再度お試しください。'
+        );
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .download-page {
+    padding-block: 36px 84px;
+    background-color: var(--color-bg);
+  }
+
+  @media (min-width: 768px) {
+    .download-page {
+      padding-block: 44px 104px;
+    }
+  }
+
+  .download-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: start;
+    margin-top: 20px;
+  }
+
+  @media (min-width: 960px) {
+    .download-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+    }
+  }
+
+  /* Left Info Column */
+  .download-info__title {
+    margin: 0 0 14px;
+    font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .download-info__title-sub {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--color-teal-dark);
+  }
+
+  .download-info__lead {
+    margin: 0 0 28px;
+    font-size: 0.96875rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  /* Actual PDF Showcase (A4 Landscape + 7-page Stack & Thumbnails) */
+  .pdf-showcase {
+    margin-bottom: 32px;
+  }
+
+  .pdf-stack {
+    position: relative;
+    padding-right: 12px;
+    padding-bottom: 12px;
+  }
+
+  .pdf-stack__sheet {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    pointer-events: none;
+  }
+
+  .pdf-stack__sheet--back2 {
+    top: 10px;
+    left: 10px;
+    right: 0;
+    bottom: 0;
+    background-color: #edf1f4;
+    box-shadow: 0 4px 12px rgba(27, 46, 64, 0.06);
+  }
+
+  .pdf-stack__sheet--back1 {
+    top: 5px;
+    left: 5px;
+    right: 6px;
+    bottom: 6px;
+    background-color: #f6f8fa;
+    box-shadow: 0 4px 14px rgba(27, 46, 64, 0.07);
+  }
+
+  .pdf-stack__main {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-strong);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-mock);
+    aspect-ratio: 16 / 9;
+  }
+
+  .pdf-stack__main img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdf-stack__badge {
+    position: absolute;
+    z-index: 4;
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(27, 46, 64, 0.86);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(4px);
+  }
+
+  .pdf-lock-overlay {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(2px);
+  }
+
+  .pdf-lock-overlay[hidden] {
+    display: none;
+  }
+
+  .pdf-lock-overlay__card {
+    max-width: 340px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 10px 28px rgba(27, 46, 64, 0.14);
+    text-align: center;
+  }
+
+  .pdf-lock-overlay__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background-color: var(--color-teal-soft);
+    color: var(--color-teal-dark);
+  }
+
+  .pdf-lock-overlay__title {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .pdf-lock-overlay__desc {
+    margin: 0 0 12px;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .pdf-lock-overlay__btn {
+    font-size: 0.78rem;
+  }
+
+  .pdf-thumb__lock {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: rgba(27, 46, 64, 0.78);
+    color: #ffffff;
+  }
+
+  .pdf-thumb.is-locked img {
+    opacity: 0.88;
+  }
+
+  .pdf-thumbs-wrap {
+    margin-top: 16px;
+  }
+
+  .pdf-thumbs-label {
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .pdf-thumbs {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  @media (max-width: 520px) {
+    .pdf-thumbs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+  }
+
+  .pdf-thumb {
+    position: relative;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+    background-color: #ffffff;
+    cursor: pointer;
+    aspect-ratio: 16 / 9;
+    transition:
+      border-color var(--transition-fast),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .pdf-thumb:hover {
+    border-color: var(--color-teal);
+    transform: translateY(-1px);
+  }
+
+  .pdf-thumb.is-active {
+    border-color: var(--color-teal-dark);
+    box-shadow: 0 0 0 2px rgba(31, 95, 97, 0.22);
+  }
+
+  .pdf-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdf-thumb__num {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background-color: rgba(27, 46, 64, 0.78);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .pdf-thumb.is-active .pdf-thumb__num {
+    background-color: var(--color-teal-dark);
+  }
+
+  .pdf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .pdf-meta__badge {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .pdf-meta__badge--accent {
+    background-color: var(--color-teal-soft);
+    border-color: var(--color-teal-border);
+    color: var(--color-teal-dark);
+  }
+
+  /* Table of Contents */
+  .toc-block {
+    padding: 26px 24px;
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .toc-block__title {
+    margin: 0 0 18px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--color-text);
+  }
+
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .toc-item__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin-top: 2px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-teal-soft);
+    color: var(--color-teal-dark);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .toc-item__body {
+    min-width: 0;
+  }
+
+  .toc-item__title {
+    margin: 0 0 2px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .toc-item__desc {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+  }
+
+  .reassurance-note {
+    margin: 18px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--color-text-subtle);
+  }
+
+  /* Right Form Column */
+  @media (min-width: 960px) {
+    .download-form-col {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+    }
+  }
+
+  .download-form-card {
+    position: relative;
+    padding: 32px 24px;
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 640px) {
+    .download-form-card {
+      padding: 38px 34px;
+    }
+  }
+
+  .honeypot-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .dl-form__head {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .dl-form__title {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--color-text);
+  }
+
+  .dl-form__subtitle {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+  }
+
+  .dl-form__subtitle strong {
+    color: var(--color-teal-dark);
+  }
+
+  .form-group {
+    margin: 0 0 18px;
+  }
+
+  .form-group--consent {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 0.84375rem;
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .form-note-inline {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-text-subtle);
+  }
+
+  .form-required {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber-dark);
+    font-size: 0.66rem;
+    font-weight: 800;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: #f7f8f9;
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .form-input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(44, 122, 123, 0.12);
+  }
+
+  .form-input.is-invalid {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-soft);
+  }
+
+  .form-select {
+    cursor: pointer;
+  }
+
+  .consent-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    background-color: #f7f8f9;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .consent-box.is-invalid {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-soft);
+  }
+
+  .consent-box input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-teal);
+    flex-shrink: 0;
+  }
+
+  .consent-box a {
+    font-weight: 700;
+    color: var(--color-teal-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .form-error {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    background-color: var(--color-danger-soft);
+    border: 1px solid var(--color-danger-border);
+    border-radius: 10px;
+    color: var(--color-danger);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .dl-submit {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 0.95rem;
+  }
+
+  .dl-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .dl-form__alt {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--color-text-subtle);
+  }
+
+  .dl-form__alt a {
+    font-weight: 700;
+    color: var(--color-teal-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Success Panel */
+  .dl-success {
+    text-align: center;
+  }
+
+  .dl-success__penguin {
+    margin-inline: auto;
+    margin-bottom: 10px;
+  }
+
+  .dl-success__eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-teal-dark);
+  }
+
+  .dl-success__title {
+    margin: 0 0 12px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+
+  .dl-success__body {
+    margin: 0 0 22px;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+    text-align: left;
+  }
+
+  .dl-success__primary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .dl-success__btn {
+    width: 100%;
+    padding: 14px 18px;
+  }
+
+  .dl-success__next {
+    padding: 18px;
+    background-color: var(--color-teal-soft);
+    border: 1px solid var(--color-teal-border);
+    border-radius: var(--radius-md);
+    text-align: left;
+  }
+
+  .dl-success__next-title {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--color-teal-dark);
+  }
+
+  .dl-success__next-desc {
+    margin: 0 0 10px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  .dl-success__next-link {
+    font-size: 0.84375rem;
+    font-weight: 800;
+    color: var(--color-teal-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

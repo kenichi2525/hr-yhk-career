@@ -10,6 +10,8 @@ const SHEET_NAME = 'ペンギン問合せ';
 const ADMIN_EMAIL = 'kenichi.career@gmail.com';
 const SITE_NAME = '採用ペンギン｜医療職の採用・定着ラボ';
 const SITE_URL = 'https://hr.yhk-career.com';
+const SERVICE_GUIDE_URL = 'https://hr.yhk-career.com/downloads/saiyo-penguin-service-guide.pdf';
+const SERVICE_GUIDE_TITLE = '採用ペンギン｜支援内容・料金プラン案内';
 const RATE_LIMIT_SECONDS = 600;
 
 const HEADERS = [
@@ -78,20 +80,35 @@ function doPost(e) {
       return jsonResponse_({ ok: true });
     }
 
+    const formType = sanitizeText_(data.formType, 50);
+    const isDocumentDownload = formType === 'document_download';
     const company = sanitizeText_(data.company, 150);
     const name = sanitizeText_(data.name, 100);
     const email = sanitizeText_(data.email, 254);
     const inquiryCategory = sanitizeText_(data.inquiryCategory, 300);
     const message = sanitizeText_(data.message, 3000);
+    const documentTitle = sanitizeText_(data.documentTitle, 200) || SERVICE_GUIDE_TITLE;
+    const rawDownloadUrl = sanitizeText_(data.downloadUrl, 500);
+    const downloadUrl = /^https:\/\/hr\.yhk-career\.com\//.test(rawDownloadUrl)
+      ? rawDownloadUrl
+      : SERVICE_GUIDE_URL;
     const sourceLabel = sanitizeText_(data.sourceLabel, 200);
     const sourceUrl = sanitizeText_(data.sourceUrl, 500);
 
-    if (!name || !email || !message) {
+    if (!name || !email || (isDocumentDownload ? !company : !message)) {
       return jsonResponse_({
         ok: false,
-        error: 'お名前・メールアドレス・ご相談内容をご入力ください。',
+        error: isDocumentDownload
+          ? 'お名前・メールアドレス・貴社名（医療機関名・団体名）をご入力ください。'
+          : 'お名前・メールアドレス・ご相談内容をご入力ください。',
       });
     }
+
+    const storedMessage =
+      message ||
+      (isDocumentDownload
+        ? 'サービス資料「' + documentTitle + '」のダウンロード申請がありました。'
+        : '');
 
     if (!isValidEmail_(email)) {
       return jsonResponse_({
@@ -114,12 +131,12 @@ function doPost(e) {
 
     const row = [
       timestamp,
-      '未対応',
+      isDocumentDownload ? '資料DL' : '未対応',
       escapeFormulaInjection_(company),
       escapeFormulaInjection_(name),
       escapeFormulaInjection_(email),
       escapeFormulaInjection_(inquiryCategory),
-      escapeFormulaInjection_(message),
+      escapeFormulaInjection_(storedMessage),
       escapeFormulaInjection_(sourceLabel),
       escapeFormulaInjection_(sourceUrl),
     ];
@@ -137,12 +154,16 @@ function doPost(e) {
     cache.put(rateKey, '1', RATE_LIMIT_SECONDS);
 
     sendNotificationEmails_({
+      formType: formType,
+      isDocumentDownload: isDocumentDownload,
       timestamp: timestamp,
       company: company,
       name: name,
       email: email,
       inquiryCategory: inquiryCategory,
-      message: message,
+      message: storedMessage,
+      documentTitle: documentTitle,
+      downloadUrl: downloadUrl,
       sourceLabel: sourceLabel,
       sourceUrl: sourceUrl,
     });
@@ -252,19 +273,25 @@ function formatTimestamp_(date) {
  * 管理者通知メールと自動返信メールを送信（メール失敗でフォーム登録自体は失敗扱いにしない）
  */
 function sendNotificationEmails_(entry) {
-  const adminSubject = '【' + SITE_NAME + '】新規お問い合わせ（' + (entry.company || entry.name) + '）';
+  const isDoc = Boolean(entry.isDocumentDownload);
+  const adminSubject = isDoc
+    ? '【' + SITE_NAME + '】資料ダウンロード（' + (entry.company || entry.name) + '）'
+    : '【' + SITE_NAME + '】新規お問い合わせ（' + (entry.company || entry.name) + '）';
   const adminBody = [
-    SITE_NAME + ' より新しいお問い合わせがありました。',
+    isDoc
+      ? SITE_NAME + ' のサービス資料がダウンロードされました。'
+      : SITE_NAME + ' より新しいお問い合わせがありました。',
     '',
     '受付日時: ' + entry.timestamp,
+    '種別: ' + (isDoc ? 'サービス資料ダウンロード' : 'お問い合わせ・壁打ち相談'),
     '貴社名・団体名: ' + (entry.company || '（未入力）'),
     'お名前: ' + entry.name,
     'メールアドレス: ' + entry.email,
-    'ご相談種別: ' + (entry.inquiryCategory || '（未選択）'),
+    'ご相談種別・関心テーマ: ' + (entry.inquiryCategory || '（未選択）'),
     '参照ページ: ' + (entry.sourceLabel || '（不明）'),
     '参照URL: ' + (entry.sourceUrl || SITE_URL),
     '',
-    '--- お問い合わせ内容 ---',
+    isDoc ? '--- 申請内容 ---' : '--- お問い合わせ内容 ---',
     entry.message,
     '------------------------',
     '',
@@ -283,32 +310,65 @@ function sendNotificationEmails_(entry) {
     Logger.log('Admin email send failed: ' + adminMailErr);
   }
 
-  const replySubject = '【' + SITE_NAME + '】お問い合わせありがとうございます';
-  const replyBody = [
-    entry.name + ' 様',
-    '',
-    SITE_NAME + ' へお問い合わせいただき、誠にありがとうございます。',
-    '以下の内容でお問い合わせを受け付けいたしました。',
-    '内容を確認のうえ、通常1〜2営業日以内に担当者よりご連絡いたします。',
-    '',
-    '====================================',
-    '受付日時: ' + entry.timestamp,
-    '貴社名・団体名: ' + (entry.company || '（未入力）'),
-    'お名前: ' + entry.name,
-    'メールアドレス: ' + entry.email,
-    'ご相談種別: ' + (entry.inquiryCategory || '（未選択）'),
-    'お問い合わせ内容:',
-    entry.message,
-    '====================================',
-    '',
-    '※本メールは送信専用システムより自動送信されています。',
-    '※お心当たりのない場合は、お手数ですが本メールを破棄していただきますようお願いいたします。',
-    '',
-    '------------------------------------',
-    SITE_NAME,
-    SITE_URL,
-    '------------------------------------',
-  ].join('\n');
+  const replySubject = isDoc
+    ? '【' + SITE_NAME + '】サービス資料ダウンロードのご案内'
+    : '【' + SITE_NAME + '】お問い合わせありがとうございます';
+
+  const replyBody = isDoc
+    ? [
+        entry.name + ' 様',
+        '',
+        SITE_NAME + ' のサービス資料をご請求いただき、誠にありがとうございます。',
+        '以下のURLより、PDF資料をご覧・ダウンロードいただけます。',
+        '',
+        '====================================',
+        '■ 資料名：' + entry.documentTitle,
+        '■ ダウンロードURL（PDF）：',
+        entry.downloadUrl,
+        '====================================',
+        '',
+        'ご検討の中で「自社の状況に合うプランを知りたい」「採用の課題を一度整理したい」といった点がございましたら、ぜひ無料の壁打ち・法人相談をご活用ください。',
+        '',
+        '▼ 無料の壁打ち・法人相談はこちら',
+        SITE_URL + '/contact/',
+        '',
+        '※本メールは送信専用システムより自動送信されています。',
+        '※ご返信いただくことも可能です。お気軽にご連絡ください。',
+        '※お心当たりのない場合は、お手数ですが本メールを破棄していただきますようお願いいたします。',
+        '',
+        '------------------------------------',
+        SITE_NAME,
+        SITE_URL,
+        '------------------------------------',
+      ].join('\n')
+    : [
+        entry.name + ' 様',
+        '',
+        SITE_NAME + ' へお問い合わせいただき、誠にありがとうございます。',
+        '以下の内容でお問い合わせを受け付けいたしました。',
+        '内容を確認のうえ、通常1〜2営業日以内に担当者よりご連絡いたします。',
+        '',
+        '====================================',
+        '受付日時: ' + entry.timestamp,
+        '貴社名・団体名: ' + (entry.company || '（未入力）'),
+        'お名前: ' + entry.name,
+        'メールアドレス: ' + entry.email,
+        'ご相談種別: ' + (entry.inquiryCategory || '（未選択）'),
+        'お問い合わせ内容:',
+        entry.message,
+        '====================================',
+        '',
+        'なお、支援内容や料金プランの詳細は下記ページからもご覧いただけます。',
+        SITE_URL + '/downloads/',
+        '',
+        '※本メールは送信専用システムより自動送信されています。',
+        '※お心当たりのない場合は、お手数ですが本メールを破棄していただきますようお願いいたします。',
+        '',
+        '------------------------------------',
+        SITE_NAME,
+        SITE_URL,
+        '------------------------------------',
+      ].join('\n');
 
   try {
     MailApp.sendEmail({

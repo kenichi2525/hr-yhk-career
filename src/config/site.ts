@@ -23,6 +23,10 @@ export const GAS_CONTACT_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxM7RU-_gtGyAh6hVrf_-QKRTCHMrRdsIwCt4avPFR5zjnkxbDCkhWRZgLLy4HLFFVn/exec';
 
 export const PRIVACY_POLICY_URL = '/privacy/';
+export const SERVICE_GUIDE_PAGE_PATH = '/downloads/';
+export const SERVICE_GUIDE_PDF_PATH = '/downloads/saiyo-penguin-service-guide.pdf';
+export const SERVICE_GUIDE_PDF_FILENAME = '採用ペンギン｜支援内容・料金プラン案内.pdf';
+export const SERVICE_GUIDE_TITLE = '採用ペンギン｜支援内容・料金プラン案内';
 
 /** 著者・運営者情報（独立法人サービスとして自サイト内で完結） */
 export const AUTHOR = {

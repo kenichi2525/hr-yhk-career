@@ -108,6 +108,13 @@ const serviceProcesses = [
             >
               まずは壁打ち相談
             </a>
+            <a
+              href="/downloads/"
+              class="btn btn--outline-teal"
+              data-ga-cta-location="hero_download_guide"
+            >
+              資料ダウンロード
+            </a>
             <a href="/services/" class="btn btn--secondary">
               支援内容を見る
             </a>
@@ -211,6 +218,13 @@ const serviceProcesses = [
       <div class="services-more">
         <a href="/services/" class="btn btn--outline-teal">
           サービス・採用PDCAを詳しく見る →
+        </a>
+        <a
+          href="/downloads/"
+          class="btn btn--secondary"
+          data-ga-cta-location="home_services_download_guide"
+        >
+          支援内容・料金プラン資料（PDF）
         </a>
       </div>
     </div>
@@ -625,6 +639,10 @@ const serviceProcesses = [
   }
 
   .services-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
     text-align: center;
   }
 
