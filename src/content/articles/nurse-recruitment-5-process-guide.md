@@ -186,4 +186,4 @@ faq:
 - **プロセス2（興味関心・初期対応）**：[いきなり本面接はハードルが高い？看護師が思わず連絡したくなる「見学・カジュアル面談」と初期対応の設計](/articles/medical-casual-interview-and-response/)
 - **プロセス3（検討・見学・面接）**：[看護師の辞退は「見学・面接の体験」で決まる——承諾率を上げる当日進行と質問設計](/articles/medical-tour-interview-experience/)
 - **プロセス4（入社・内定承諾）**：[内定後に迷わせない——中小病院・クリニック・訪問看護のための「オファー面談」と条件提示の型](/articles/medical-offer-interview-guide/)
-- **プロセス5（継続・定着）**：[看護師の早期離職を防ぐ「入社1・2・3ヶ月面談」——外部キャリコン面談が採用PDCAに効く理由](/articles/medical-onboarding-external-counseling/)
+- **プロセス5（継続・定着）**：[医療職の企業入社後「3ヶ月の壁」をどう越えるか——臨床とビジネスの文化ギャップを埋めるオンボーディング設計](/articles/medical-onboarding-retention/)
