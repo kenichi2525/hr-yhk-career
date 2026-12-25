@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import {
   AUTHOR,
   BRAND_POLICY_SHORT,
+  PUBLIC_PAGES,
   SITE_DESCRIPTION,
   SITE_ENGLISH_NAME,
   SITE_FULL_TITLE,
@@ -30,13 +31,19 @@ export const GET: APIRoute = async () => {
     `- **支援スタイル**: 月額伴走アドバイザリー ／ 法人向け研修・ワークショップ・講演`,
     '',
     '## 主要ページ',
-    `- [トップページ](${SITE_URL}/): ビジョン・採用課題の整理・最新ノウハウ記事・法人相談導線`,
+    `- [トップページ](${SITE_URL}/): ビジョン・採用課題の整理・最新ノウハウ記事`,
     `- [代表の想い・ビジョン](${SITE_URL}/articles/why-saiyo-penguin/): なぜ「採用ペンギン」を立ち上げたのか（両軸の採用・定着設計と世界観）`,
-    `- [支援内容・メニュー](${SITE_URL}/services/): 人材紹介と併用できる採用土台設計、2つの関わり方（月額伴走／法人研修・WS）、4つの支援領域`,
-    `- [サービス資料ダウンロード](${SITE_URL}/downloads/): 支援内容・料金プラン案内（PDF・全7ページ）の無料ダウンロード窓口`,
+    ...(PUBLIC_PAGES.services
+      ? [`- [支援内容・メニュー](${SITE_URL}/services/): 人材紹介と併用できる採用土台設計、2つの関わり方（月額伴走／法人研修・WS）、4つの支援領域`]
+      : []),
+    ...(PUBLIC_PAGES.downloads
+      ? [`- [サービス資料ダウンロード](${SITE_URL}/downloads/): 支援内容・料金プラン案内（PDF・全7ページ）の無料ダウンロード窓口`]
+      : []),
     `- [運営者プロフィール](${SITE_URL}/profile/): 代表・成瀬 健一の経歴（看護職支援・約30名マネジメント・エンジニア人材紹介立ち上げ・事業部長・コメディカル求人サイト立ち上げ等）`,
     `- [ノウハウ記事一覧](${SITE_URL}/articles/): 看護職を中心とした医療職の採用・スカウト・選考・定着ノウハウ記事`,
-    `- [法人相談・お問い合わせ](${SITE_URL}/contact/): 壁打ち・採用設計に関する法人向け相談フォーム`,
+    ...(PUBLIC_PAGES.contact
+      ? [`- [法人相談・お問い合わせ](${SITE_URL}/contact/): 壁打ち・採用設計に関する法人向け相談フォーム`]
+      : []),
     `- [プライバシーポリシー](${SITE_URL}/privacy/): 個人情報およびアクセス情報の取り扱い方針`,
     `- [詳細版 llms-full.txt](${SITE_URL}/llms-full.txt): 各記事の要点・全文を含むAI検索向けドキュメント`,
     '',

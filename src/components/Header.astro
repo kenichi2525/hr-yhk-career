@@ -1,13 +1,13 @@
 ---
 import PenguinLogo from './PenguinLogo.astro';
-import { SITE_NAME, SITE_SUBTITLE } from '../config/site';
+import { PUBLIC_PAGES, SITE_NAME, SITE_SUBTITLE } from '../config/site';
 
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { label: 'ノウハウ記事', href: '/articles/' },
-  { label: 'サービス', href: '/services/' },
-  { label: '資料ダウンロード', href: '/downloads/' },
+  ...(PUBLIC_PAGES.services ? [{ label: 'サービス', href: '/services/' }] : []),
+  ...(PUBLIC_PAGES.downloads ? [{ label: '資料ダウンロード', href: '/downloads/' }] : []),
   { label: '運営者', href: '/profile/' },
 ];
 ---
@@ -44,13 +44,17 @@ const navLinks = [
           })
         }
       </ul>
-      <a
-        href="/contact/"
-        class="btn btn--primary btn--sm"
-        data-ga-cta-location="header_nav"
-      >
-        壁打ち・法人相談
-      </a>
+      {
+        PUBLIC_PAGES.contact && (
+          <a
+            href="/contact/"
+            class="btn btn--primary btn--sm"
+            data-ga-cta-location="header_nav"
+          >
+            壁打ち・法人相談
+          </a>
+        )
+      }
     </nav>
 
     <button
@@ -91,13 +95,17 @@ const navLinks = [
       })
     }
   </ul>
-  <a
-    href="/contact/"
-    class="btn btn--black mobile-drawer__cta"
-    data-ga-cta-location="header_mobile_nav"
-  >
-    壁打ち・法人相談へ →
-  </a>
+  {
+    PUBLIC_PAGES.contact && (
+      <a
+        href="/contact/"
+        class="btn btn--black mobile-drawer__cta"
+        data-ga-cta-location="header_mobile_nav"
+      >
+        壁打ち・法人相談へ →
+      </a>
+    )
+  }
 </div>
 
 <script is:inline>

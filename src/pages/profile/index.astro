@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactCtaBand from '../../components/ContactCtaBand.astro';
-import { AUTHOR, CONTACT_EMAIL, SITE_URL } from '../../config/site';
+import { AUTHOR, CONTACT_EMAIL, PUBLIC_PAGES, SITE_URL } from '../../config/site';
 import { buildWebSiteGraph } from '../../utils/jsonld';
 
 const pageTitle = `運営者プロフィール｜${AUTHOR.name}`;
@@ -262,6 +262,7 @@ const factRows = [
             なぜ「採用ペンギン」を立ち上げたのか、ビジョンや価値観はこちらにまとめています。
           </span>
         </a>
+        {PUBLIC_PAGES.services && (
         <a href="/services/" class="related-link-card">
           <span class="related-link-card__label">SERVICES</span>
           <span class="related-link-card__title">支援内容を見る →</span>
@@ -269,6 +270,7 @@ const factRows = [
             採用の5プロセス支援や月額伴走・法人向け研修の進め方をご案内しています。
           </span>
         </a>
+        )}
       </div>
     </div>
   </section>

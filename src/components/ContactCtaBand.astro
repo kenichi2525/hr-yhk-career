@@ -1,6 +1,6 @@
 ---
 import PenguinLogo from './PenguinLogo.astro';
-import { SITE_URL } from '../config/site';
+import { PUBLIC_PAGES, SITE_URL } from '../config/site';
 
 interface Props {
   ctaLocation: string;
@@ -27,8 +27,10 @@ if (articleSlug && articleTitle) {
   });
   contactHref = `/contact/?${params.toString()}`;
 }
+const showCtaBand = PUBLIC_PAGES.contact || PUBLIC_PAGES.services || PUBLIC_PAGES.downloads;
 ---
 
+{showCtaBand && (
 <section class="cta-band" aria-label="法人向け採用相談">
   <div class="container">
     <div class="cta-card">
@@ -49,26 +51,33 @@ if (articleSlug && articleTitle) {
         </ul>
       </div>
       <div class="cta-card__actions">
-        <a
-          href={contactHref}
-          class="btn btn--black cta-card__btn"
-          data-ga-cta-location={ctaLocation}
-          data-ga-article-slug={articleSlug || undefined}
-        >
-          壁打ち・法人相談へ進む →
-        </a>
-        <a href="/services/" class="cta-card__sublink">支援内容・関わり方を見る</a>
-        <a
-          href="/downloads/"
-          class="cta-card__sublink"
-          data-ga-cta-location={`${ctaLocation}_download`}
-        >
-          サービス資料（PDF）をダウンロード
-        </a>
+        {PUBLIC_PAGES.contact && (
+          <a
+            href={contactHref}
+            class="btn btn--black cta-card__btn"
+            data-ga-cta-location={ctaLocation}
+            data-ga-article-slug={articleSlug || undefined}
+          >
+            壁打ち・法人相談へ進む →
+          </a>
+        )}
+        {PUBLIC_PAGES.services && (
+          <a href="/services/" class="cta-card__sublink">支援内容・関わり方を見る</a>
+        )}
+        {PUBLIC_PAGES.downloads && (
+          <a
+            href="/downloads/"
+            class="cta-card__sublink"
+            data-ga-cta-location={`${ctaLocation}_download`}
+          >
+            サービス資料（PDF）をダウンロード
+          </a>
+        )}
       </div>
     </div>
   </div>
 </section>
+)}
 
 <style>
   .cta-band {

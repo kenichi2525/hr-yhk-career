@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PenguinLogo from '../components/PenguinLogo.astro';
 import QuickContactForm from '../components/QuickContactForm.astro';
-import { AUTHOR, SITE_NAME } from '../config/site';
+import { AUTHOR, PUBLIC_PAGES, SITE_NAME } from '../config/site';
 import { buildWebSiteGraph } from '../utils/jsonld';
 
 const allArticles = await getCollection('articles');
@@ -101,23 +101,41 @@ const serviceProcesses = [
           </p>
 
           <div class="hero__actions">
-            <a
-              href="#quick-contact"
-              class="btn btn--black hero__cta-main"
-              data-ga-cta-location="hero_quick_contact"
-            >
-              まずは壁打ち相談
-            </a>
-            <a
-              href="/downloads/"
-              class="btn btn--outline-teal"
-              data-ga-cta-location="hero_download_guide"
-            >
-              資料ダウンロード
-            </a>
-            <a href="/services/" class="btn btn--secondary">
-              支援内容を見る
-            </a>
+            {PUBLIC_PAGES.contact ? (
+              <a
+                href="#quick-contact"
+                class="btn btn--black hero__cta-main"
+                data-ga-cta-location="hero_quick_contact"
+              >
+                まずは壁打ち相談
+              </a>
+            ) : (
+              <a
+                href="/articles/"
+                class="btn btn--black hero__cta-main"
+                data-ga-cta-location="hero_articles"
+              >
+                ノウハウ記事を読む →
+              </a>
+            )}
+            {PUBLIC_PAGES.downloads && (
+              <a
+                href="/downloads/"
+                class="btn btn--outline-teal"
+                data-ga-cta-location="hero_download_guide"
+              >
+                資料ダウンロード
+              </a>
+            )}
+            {PUBLIC_PAGES.services ? (
+              <a href="/services/" class="btn btn--secondary">
+                支援内容を見る
+              </a>
+            ) : (
+              <a href="/profile/" class="btn btn--outline-teal">
+                運営者プロフィール
+              </a>
+            )}
           </div>
         </div>
 
@@ -186,6 +204,7 @@ const serviceProcesses = [
   </section>
 
   <!-- 4. Services -->
+  {PUBLIC_PAGES.services && (
   <section class="section section--white" id="services">
     <div class="container">
       <div class="section-head section-head--center">
@@ -219,16 +238,19 @@ const serviceProcesses = [
         <a href="/services/" class="btn btn--outline-teal">
           サービス・採用PDCAを詳しく見る →
         </a>
-        <a
-          href="/downloads/"
-          class="btn btn--secondary"
-          data-ga-cta-location="home_services_download_guide"
-        >
-          支援内容・料金プラン資料（PDF）
-        </a>
+        {PUBLIC_PAGES.downloads && (
+          <a
+            href="/downloads/"
+            class="btn btn--secondary"
+            data-ga-cta-location="home_services_download_guide"
+          >
+            支援内容・料金プラン資料（PDF）
+          </a>
+        )}
       </div>
     </div>
   </section>
+  )}
 
   <!-- 5. Operator -->
   <section class="section section--surface" id="operator">
@@ -255,6 +277,7 @@ const serviceProcesses = [
   </section>
 
   <!-- 6. Quick Contact Band -->
+  {PUBLIC_PAGES.contact && (
   <section class="section section--white" id="quick-contact">
     <div class="container">
       <div class="contact-band">
@@ -289,6 +312,7 @@ const serviceProcesses = [
       </div>
     </div>
   </section>
+  )}
 
   <!-- 7. Know-how Articles (Bottom for SEO) -->
   <section class="section section--surface" id="articles">

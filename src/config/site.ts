@@ -24,6 +24,16 @@ export const GAS_CONTACT_ENDPOINT =
 
 export const CONTACT_EMAIL = 'contact@yhk-career.com';
 export const PRIVACY_POLICY_URL = '/privacy/';
+
+/**
+ * 段階公開フラグ（true のページのみ一般公開ナビ・CTA・llms.txt 等に表示）
+ * false のページは src/worker.ts 側で Basic認証 + noindex 保護される
+ */
+export const PUBLIC_PAGES = {
+  services: false,
+  downloads: false,
+  contact: false,
+} as const;
 export const SERVICE_GUIDE_PAGE_PATH = '/downloads/';
 export const SERVICE_GUIDE_PDF_PATH = '/downloads/saiyo-penguin-service-guide.pdf';
 export const SERVICE_GUIDE_PDF_FILENAME = '採用ペンギン｜支援内容・料金プラン案内.pdf';

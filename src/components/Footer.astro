@@ -3,6 +3,7 @@ import PenguinLogo from './PenguinLogo.astro';
 import {
   AUTHOR,
   PRIVACY_POLICY_URL,
+  PUBLIC_PAGES,
   SITE_ENGLISH_NAME,
   SITE_NAME,
   SITE_SUBTITLE,
@@ -12,10 +13,10 @@ const year = new Date().getFullYear();
 
 const mainLinks = [
   { label: 'ノウハウ記事', href: '/articles/' },
-  { label: 'サービス', href: '/services/' },
-  { label: '資料ダウンロード', href: '/downloads/' },
+  ...(PUBLIC_PAGES.services ? [{ label: 'サービス', href: '/services/' }] : []),
+  ...(PUBLIC_PAGES.downloads ? [{ label: '資料ダウンロード', href: '/downloads/' }] : []),
   { label: '運営者', href: '/profile/' },
-  { label: '壁打ち・法人相談', href: '/contact/' },
+  ...(PUBLIC_PAGES.contact ? [{ label: '壁打ち・法人相談', href: '/contact/' }] : []),
 ];
 
 const quietLinks = [

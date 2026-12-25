@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { AUTHOR, CONTACT_EMAIL, SITE_FULL_TITLE, SITE_NAME, SITE_URL } from '../../config/site';
+import { AUTHOR, CONTACT_EMAIL, PUBLIC_PAGES, SITE_FULL_TITLE, SITE_NAME, SITE_URL } from '../../config/site';
 import { buildWebSiteGraph } from '../../utils/jsonld';
 
 const jsonLd = buildWebSiteGraph([
@@ -81,7 +81,9 @@ const jsonLd = buildWebSiteGraph([
           <li>事業者名・運営責任者：{SITE_NAME}（運営責任者：{AUTHOR.name}）</li>
           <li>連絡先メールアドレス：<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
           <li>所在地・電話番号：ご請求をいただいた際に、遅滞なく電子メール等にて開示いたします。</li>
-          <li>お問い合わせ窓口：<a href="/contact/">壁打ち・法人相談フォーム</a></li>
+          {PUBLIC_PAGES.contact && (
+            <li>お問い合わせ窓口：<a href="/contact/">壁打ち・法人相談フォーム</a></li>
+          )}
         </ul>
 
         <h2>7. 免責事項</h2>

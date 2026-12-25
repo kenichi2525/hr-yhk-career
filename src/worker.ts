@@ -1,5 +1,19 @@
 const ROBOTS_NOINDEX = 'noindex, nofollow';
 
+/** Basic認証＋noindex で保護するパス（準備中ページ・資料PDF・プレビュー画像） */
+const PROTECTED_PREFIXES = [
+  '/services',
+  '/downloads',
+  '/contact',
+  '/images/service-guide',
+] as const;
+
+function isProtectedPath(pathname: string): boolean {
+  return PROTECTED_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+}
+
 /**
  * Hash both values to fixed SHA-256 digests before timingSafeEqual
  * so length mismatches cannot leak via short-circuit timing.
@@ -60,6 +74,11 @@ function misconfiguredResponse(): Response {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const pathname = new URL(request.url).pathname;
+
+    // 公開対象パス（トップ・ノウハウ記事・プロフィール・プライバシーポリシー・robots/sitemap/llms 等）は認証なしで配信
+    if (!isProtectedPath(pathname)) {
+      return env.ASSETS.fetch(request);
+    }
 
     try {
       const expectedUser = env.BASIC_AUTH_USER;
