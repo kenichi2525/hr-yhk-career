@@ -19,16 +19,22 @@ const walls = [
     code: 'Wall 01',
     title: '母集団形成の壁',
     desc: '自社にマッチした医療職の母集団がなかなか集まらず、紹介会社に頼らざるを得ないまま採用コストばかりがかさんでしまう。',
+    image: '/images/walls/wall-01.png',
+    alt: '遠く離れた候補者ペンギンを見つめるマフラーペンギンのイラスト',
   },
   {
     code: 'Wall 02',
-    title: '見極め・選考体制の壁',
-    desc: '採用専属の担当者がおらず、初期対応や面接に素早く時間をかけられないことで、候補者が他社・他院へ流れたり選考辞退が起きてしまう。',
+    title: '選考プロセスの壁',
+    desc: '応募があっても面接に進まなかったり、面接をしても内定を承諾してもらえなかったりして、選考の途中で候補者が他院・他社へ流れてしまう。',
+    image: '/images/walls/wall-02.png',
+    alt: '離れた2つの氷の間で選考のつながりが途切れ、他方向へ離れるペンギンのイラスト',
   },
   {
     code: 'Wall 03',
-    title: '入社後90日・定着の壁',
-    desc: '入社前のイメージと現場のギャップなどから早期離職になってしまい、採用側・働く側の双方が苦しい結果になってしまう。',
+    title: '入社後・早期離職の壁',
+    desc: '入社前のイメージと現場のギャップなどから早期離職が多く、新たな採用コストと現場の教育コストが重なり、採用側・働く側の双方が苦しい結果になってしまう。',
+    image: '/images/walls/wall-03.png',
+    alt: '既存チームと新しいペンギンの間にギャップが生まれ、離れようとしているイラスト',
   },
 ];
 
@@ -163,7 +169,7 @@ const serviceProcesses = [
           こんな<span class="title-underline">お悩み</span>、ありませんか？
         </h2>
         <p class="section-lead">
-          医療職の採用には、一般職とは異なる「3つの構造的な壁」があります。
+          応募から定着まで、採用の各プロセスにはつまずきやすい「3つの壁」があります。
         </p>
       </div>
 
@@ -171,9 +177,20 @@ const serviceProcesses = [
         {
           walls.map((w) => (
             <article class="wall-card">
-              <span class="wall-card__code">{w.code}</span>
-              <h3 class="wall-card__title">{w.title}</h3>
-              <p class="wall-card__desc">{w.desc}</p>
+              <div class="wall-card__visual">
+                <img
+                  src={w.image}
+                  alt={w.alt}
+                  width="960"
+                  height="510"
+                  loading="lazy"
+                />
+              </div>
+              <div class="wall-card__body">
+                <span class="wall-card__code">{w.code}</span>
+                <h3 class="wall-card__title">{w.title}</h3>
+                <p class="wall-card__desc">{w.desc}</p>
+              </div>
             </article>
           ))
         }
@@ -467,9 +484,28 @@ const serviceProcesses = [
   }
 
   .wall-card {
-    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background-color: var(--color-bg);
     border-radius: var(--radius-md);
+  }
+
+  .wall-card__visual {
+    aspect-ratio: 960 / 510;
+    overflow: hidden;
+    background-color: #f2f8f7;
+  }
+
+  .wall-card__visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .wall-card__body {
+    padding: 24px 26px 30px;
   }
 
   .wall-card__code {
