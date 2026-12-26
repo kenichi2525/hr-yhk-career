@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PenguinLogo from '../components/PenguinLogo.astro';
 import QuickContactForm from '../components/QuickContactForm.astro';
-import { AUTHOR, PUBLIC_PAGES, SITE_NAME } from '../config/site';
+import { PUBLIC_PAGES, SITE_NAME } from '../config/site';
 import { buildWebSiteGraph } from '../utils/jsonld';
 
 const allArticles = await getCollection('articles');
@@ -251,30 +251,6 @@ const serviceProcesses = [
     </div>
   </section>
   )}
-
-  <!-- 5. Operator -->
-  <section class="section section--surface" id="operator">
-    <div class="container container--narrow">
-      <div class="operator-box">
-        <div class="operator-box__layout">
-          <PenguinLogo kind="profile" size={76} class="operator-box__penguin" />
-          <div class="operator-box__content">
-            <p class="eyebrow">Operator</p>
-            <h2 class="operator-box__name">{AUTHOR.name}</h2>
-            <p class="operator-box__role">国家資格キャリアコンサルタント ／ 採用ペンギン代表</p>
-            <p class="operator-box__bio">
-              看護師の人材紹介や2020年から続く医療職キャリア支援を通じて、10年以上一次情報に向き合ってきました。エンジニア人材紹介事業の立ち上げ・事業部長、コメディカル求人サイトの立ち上げ経験も活かし、医療職側と企業側の両軸から採用土台を伴走設計しています。
-            </p>
-            <div style="margin-top: 20px;">
-              <a href="/profile/" class="btn btn--outline-teal btn--sm">
-                詳しいプロフィールを見る →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 6. Quick Contact Band -->
   {PUBLIC_PAGES.contact && (
