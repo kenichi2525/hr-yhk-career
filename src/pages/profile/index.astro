@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactCtaBand from '../../components/ContactCtaBand.astro';
-import { AUTHOR, CONTACT_EMAIL, PUBLIC_PAGES, SITE_URL } from '../../config/site';
+import { AUTHOR, PUBLIC_PAGES, SITE_URL } from '../../config/site';
 import { buildWebSiteGraph } from '../../utils/jsonld';
 
 const pageTitle = `運営者プロフィール｜${AUTHOR.name}`;
@@ -106,36 +106,6 @@ const timeline = [
     ],
   },
 ];
-
-const factRows = [
-  {
-    label: '氏名',
-    value: `${AUTHOR.name}（なるせ けんいち）`,
-  },
-  {
-    label: '保有資格',
-    value: '国家資格キャリアコンサルタント（2019年取得）',
-  },
-  {
-    label: '主な経歴・役職',
-    value:
-      '株式会社エス・エム・エス（約10年・約30名マネジメント・マッチングプロセス改善）／ 複数社経験（エンジニア人材紹介事業の事業部長・コメディカル向け求人サイト立ち上げ・医療職向けコミュニティ立ち上げ）／ 事業企画・マーケティング・コミュニティ運営 ／ ArchNurse代表',
-  },
-  {
-    label: '得意・対応テーマ',
-    value:
-      '看護師・保健師・助産師の採用戦略・JD翻訳 ／ 求人サイト・採用広報・導線設計 ／ スカウト・カジュアル面談設計 ／ 選考・オファー体験改善 ／ 入社後90日オンボーディング設計 ／ 受け入れマネジメント研修・WS',
-  },
-  {
-    label: '連絡先メール',
-    value: CONTACT_EMAIL,
-  },
-  {
-    label: '人材紹介に対する立場',
-    value:
-      '人材紹介（送客）は行いません。紹介・スカウト・自社広報すべての成果を高める「自走型の採用・定着基盤」を伴走設計します。',
-  },
-];
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
@@ -230,27 +200,9 @@ const factRows = [
     </div>
   </section>
 
-  <!-- Facts Table -->
+  <!-- Related Links -->
   <section class="section section--surface" id="summary">
     <div class="container container--narrow">
-      <div class="section-head">
-        <p class="eyebrow">Overview</p>
-        <h2 class="section-title">プロフィール概要・対応領域</h2>
-      </div>
-
-      <div class="facts-table-card">
-        <dl class="facts-dl">
-          {
-            factRows.map((row) => (
-              <div class="facts-dl__row">
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-
       <div class="related-links">
         <a
           href="/articles/why-saiyo-penguin/"
