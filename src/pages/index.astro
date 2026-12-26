@@ -16,21 +16,21 @@ const jsonLd = buildWebSiteGraph();
 
 const walls = [
   {
-    code: 'Wall 01',
+    num: '1',
     title: '母集団形成の壁',
     desc: '自社にマッチした医療職の母集団がなかなか集まらず、紹介会社に頼らざるを得ないまま採用コストばかりがかさんでしまう。',
     image: '/images/walls/wall-01.png',
     alt: '遠く離れた候補者ペンギンを見つめるマフラーペンギンのイラスト',
   },
   {
-    code: 'Wall 02',
+    num: '2',
     title: '選考プロセスの壁',
     desc: '応募があっても面接に進まなかったり、面接をしても内定を承諾してもらえなかったりして、選考の途中で候補者が他院・他社へ流れてしまう。',
     image: '/images/walls/wall-02.png',
     alt: '離れた2つの氷の間で選考のつながりが途切れ、他方向へ離れるペンギンのイラスト',
   },
   {
-    code: 'Wall 03',
+    num: '3',
     title: '入社後・早期離職の壁',
     desc: '入社前のイメージと現場のギャップなどから早期離職が多く、新たな採用コストと現場の教育コストが重なり、採用側・働く側の双方が苦しい結果になってしまう。',
     image: '/images/walls/wall-03.png',
@@ -187,8 +187,10 @@ const serviceProcesses = [
                 />
               </div>
               <div class="wall-card__body">
-                <span class="wall-card__code">{w.code}</span>
-                <h3 class="wall-card__title">{w.title}</h3>
+                <div class="wall-card__head">
+                  <span class="wall-card__num">{w.num}</span>
+                  <h3 class="wall-card__title">{w.title}</h3>
+                </div>
                 <p class="wall-card__desc">{w.desc}</p>
               </div>
             </article>
@@ -508,21 +510,31 @@ const serviceProcesses = [
     padding: 24px 26px 30px;
   }
 
-  .wall-card__code {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
+  .wall-card__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .wall-card__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
     background-color: var(--color-amber-soft);
     color: var(--color-amber-dark);
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.85rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    line-height: 1;
   }
 
   .wall-card__title {
-    margin: 0 0 12px;
+    margin: 0;
     font-size: 1.15rem;
     font-weight: 900;
     color: var(--color-text);
