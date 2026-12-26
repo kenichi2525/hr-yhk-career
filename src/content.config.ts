@@ -17,6 +17,7 @@ const articles = defineCollection({
     readingMinutes: z.number().int().positive(),
     tags: z.array(z.string()).min(1),
     featured: z.boolean().default(false),
+    ogImage: z.string().optional(),
     keyTakeaways: z.array(z.string()).optional(),
     faq: z
       .array(
