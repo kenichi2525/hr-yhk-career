@@ -116,21 +116,6 @@ const jsonLd = buildArticleGraph({
     <div class="container article-layout">
       <div class="article-main">
         {
-          article.data.ogImage && (
-            <figure class="article-eyecatch">
-              <img
-                src={article.data.ogImage}
-                alt={article.data.title}
-                width="1200"
-                height="630"
-                loading="eager"
-                decoding="async"
-              />
-            </figure>
-          )
-        }
-
-        {
           article.data.keyTakeaways && article.data.keyTakeaways.length > 0 && (
             <section class="takeaways" aria-label="この記事の要点">
               <p class="takeaways__title">この記事の要点</p>
@@ -438,22 +423,6 @@ const jsonLd = buildArticleGraph({
     background-color: #ffffff;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-soft);
-  }
-
-  .article-eyecatch {
-    margin: 0 0 32px;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: var(--shadow-soft);
-    background-color: #ffffff;
-  }
-
-  .article-eyecatch img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1200 / 630;
-    object-fit: cover;
   }
 
   .takeaways__title {
