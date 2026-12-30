@@ -13,6 +13,7 @@ tags:
   - "医療機関採用"
   - "看護師採用"
 featured: false
+ogImage: "/images/og/medical-tour-interview-experience.png"
 keyTakeaways:
   - "売り手市場の医療職採用では、面接は『選ぶ場』であると同時に『選ばれる場』。当日の体験の質が内定承諾率を大きく左右する。"
   - "見学中の看護師がもっともよく見ているのは豪華な設備ではなく、『挨拶・スタッフ同士の空気感・忙しさの質』の3点。"

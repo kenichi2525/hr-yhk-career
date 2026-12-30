@@ -12,6 +12,7 @@ tags:
   - "求人設計"
   - "カジュアル面談"
 featured: true
+ogImage: "/images/og/nurse-business-hiring.png"
 keyTakeaways:
   - "看護師が企業転職をためらう最大要因は「ビジネス経験がない自分でも通用するのか」という不確実性にある。"
   - "一般企業で当たり前の用語（KPI・CS・Slack等）や評価軸が、臨床出身の候補者には判断不能なブラックボックスになりやすい。"

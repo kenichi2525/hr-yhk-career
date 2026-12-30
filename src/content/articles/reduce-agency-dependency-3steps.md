@@ -13,6 +13,7 @@ tags:
   - "直接応募"
   - "医療機関採用"
 featured: false
+ogImage: "/images/og/reduce-agency-dependency-3steps.png"
 keyTakeaways:
   - "看護部長（現場・見学）と事務長（条件・数字）で面接・見学の役割を分けることで、選考の長期化とミスマッチを防げる。"
   - "SNSや新媒体を増やす前に、まず自院サイトの「応募導線」を整えて直接応募の受け皿をつくることが、自走型の採用資産への第一歩になる。"

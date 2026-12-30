@@ -13,6 +13,7 @@ tags:
   - "公式LINE"
   - "医療機関採用"
 featured: false
+ogImage: "/images/og/medical-casual-interview-and-response.png"
 keyTakeaways:
   - "シフト勤務や現職の忙しさを抱える看護師にとって、『履歴書を用意して本面接へ応募』は想像以上にハードルが高い。"
   - "本面接の前に『見学だけ』『オンライン15分相談』『LINEで質問』といった中間ステップを置くだけで、接触できる候補者層が広がる。"

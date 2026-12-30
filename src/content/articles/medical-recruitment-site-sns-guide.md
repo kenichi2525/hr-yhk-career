@@ -13,6 +13,7 @@ tags:
   - "医療機関採用"
   - "看護師採用"
 featured: false
+ogImage: "/images/og/medical-recruitment-site-sns-guide.png"
 keyTakeaways:
   - "紹介会社経由の看護師も、面接前に必ず自院の採用サイトやSNSを見ており「つくりっぱなし」は安心感の低下や辞退の原因になる。"
   - "バズる動画やきれいな広告写真より、『1日の流れ・スタッフの声・よくある質問』といった一次情報の鮮度が選ばれる決め手になる。"

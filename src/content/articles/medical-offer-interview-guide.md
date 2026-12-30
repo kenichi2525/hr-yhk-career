@@ -13,6 +13,7 @@ tags:
   - "内定辞退防止"
   - "医療機関採用"
 featured: false
+ogImage: "/images/og/medical-offer-interview-guide.png"
 keyTakeaways:
   - "内定辞退の多くは『迷っている間に放置された』ことと『条件・入職後の不安が解消されないまま返答を迫られた』ことから起きる。"
   - "通知や労働条件通知書（案）の提示が遅れるほど、候補者の不安は大きくなり、スピード感のある他院へ流れやすい。"

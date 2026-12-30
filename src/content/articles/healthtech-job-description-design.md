@@ -12,6 +12,7 @@ tags:
   - "スカウト文面"
   - "採用広報"
 featured: true
+ogImage: "/images/og/healthtech-job-description-design.png"
 keyTakeaways:
   - "IT・スタートアップ業界の共通語（CS、SaaS、グロース等）をそのまま書くと、医療職候補者は自分の仕事として想像できない。"
   - "「何でもできる人」を求める網羅的な必須要件は、誠実で慎重な医療職ほど応募を自己辞退する原因になる。"

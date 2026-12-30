@@ -14,6 +14,7 @@ tags:
   - "AI評価"
   - "PoC"
 featured: false
+ogImage: "/images/og/enterprise-healthcare-nurse-insight.png"
 keyTakeaways:
   - "2025〜2026年の大手参入は「単発の健康アプリ」から「AI × 現場専門職の思考 × 生活から医療への一気通貫」へ移っている。"
   - "医師を否定するのではなく役割の違いで見ると、患者や家族と接している「時間」が長い看護職だからこそ、生活のリアルや本音への解像度が高い。"
